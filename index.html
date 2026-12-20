@@ -2534,7 +2534,7 @@ $('#manage').onclick=()=>{
  const forgot=action('관리자 키를 잊으셨나요?',()=>{
   const modal=pop('관리자 키 재발급')
   modal.classList.add('unlock','recovery')
-  modal.insertAdjacentHTML('beforeend','<form><p>등록된 이메일 두 곳에 같은 인증번호를 보내요. 인증을 완료하면 기존 키는 사용할 수 없어요.</p><input hidden aria-label="인증번호" placeholder="인증번호 6자리" inputmode=numeric maxlength=6 autocomplete=one-time-code><small role=status></small><button>번호 받기</button></form>')
+  modal.insertAdjacentHTML('beforeend','<form><p>등록된 이메일로 인증번호를 보내요. 인증을 완료하면 기존 키는 사용할 수 없어요.</p><input hidden aria-label="인증번호" placeholder="인증번호 6자리" inputmode=numeric maxlength=6 autocomplete=one-time-code><small role=status></small><button>번호 받기</button></form>')
   const f=modal.querySelector('form'),field=f.querySelector('input'),note=f.querySelector('p'),msg=f.querySelector('small'),submit=f.querySelector('button')
   const cancel=action('취소',()=>modal.close())
   f.append(cancel)
@@ -2550,10 +2550,10 @@ $('#manage').onclick=()=>{
    msg.textContent=type==='sendCode'?'발송 중…':'확인 중…'
    try{
     const res=await fetch('https://ieum.jinnjooh27.chatgpt.site/api/manage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,code:field.value})})
-    if(!res.ok)throw Error(({503:'메일 발송 서비스 연결 전이라 인증번호를 보내지 못했어요.',429:'잠시 후 다시 요청해 주세요. 1분에 한 번, 15분에 최대 5회까지 보낼 수 있어요.',403:'번호가 틀렸거나 만료됐어요. 5회 오류 시 새 번호를 받아 주세요.'})[res.status]||'처리하지 못했어요. 잠시 후 다시 시도해 주세요.')
+    if(!res.ok)throw Error(({503:'복구 메일 설정을 먼저 완료해 주세요.',429:'잠시 후 다시 요청해 주세요. 1분에 한 번, 15분에 최대 5회까지 보낼 수 있어요.',403:'번호가 틀렸거나 만료됐어요. 5회 오류 시 새 번호를 받아 주세요.'})[res.status]||'처리하지 못했어요. 잠시 후 다시 시도해 주세요.')
     msg.textContent=''
     if(type==='sendCode'){
-     note.textContent='두 메일함 중 한 곳에서 최신 인증번호를 확인해 주세요. 10분 안에 입력하면 기존 키가 교체돼요.'
+     note.textContent='등록된 메일함에서 최신 인증번호를 확인해 주세요. 10분 안에 입력하면 기존 키가 교체돼요.'
      field.hidden=resend.hidden=false
      field.value=''
      submit.textContent='키 재발급'
