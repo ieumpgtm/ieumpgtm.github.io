@@ -1387,9 +1387,9 @@ body dialog.picker h2+.ends{margin-top:16px}
 @media(min-width:821px){#aid .aidPanel :is(article>h2,.leavePane>h3){font-size:19px}}
 dialog.sheet.manage form select{width:100%;height:42px;border-radius:10px;padding:0 12px;font-size:16px;background:white;color:inherit}dialog.sheet.manage main:not(:empty){margin-top:16px;text-align:left}
 dialog.sheet.adminOpen[open]{display:flex;flex-direction:column;width:min(480px,94vw);max-height:86dvh;padding:18px;overflow:auto}
-.adminOpen .adminFilters{display:grid;grid-template-columns:1fr 1.3fr;gap:9px;margin-top:14px}
+.adminOpen .adminFilters{display:grid;grid-template-columns:minmax(132px,42%) minmax(0,1fr);gap:9px;margin-top:8px}
 .adminOpen .adminFilters :is(input,select){width:100%;min-width:0;font-size:16px;color:#222;height:44px;padding:0 10px;background:#f5f6f8;border:1px solid #e6e7eb;border-radius:10px}
-.adminFilters input,.adminFilters div{grid-column:1/-1}
+.adminFilters .adminTabs,.adminFilters div{grid-column:1/-1}
 .adminFilters div,.adminOpen article div{display:flex;align-items:center;gap:10px;font-size:13px}
 .adminFilters output{font-weight:700}
 .adminOpen .adminFilters button{margin-left:auto;font-size:13px}
@@ -1401,6 +1401,10 @@ dialog.adminOpen main article{border:1px solid #e7e8ea;border-radius:14px;paddin
 .adminOpen article time{white-space:nowrap;color:#696d75;font-size:12px}
 dialog.adminOpen article button{flex:none;margin-left:auto;background:#fff2ef;color:#b92e21;font-size:13px;font-weight:600;border-radius:9px;padding:9px 13px}
 .adminOpen article p{margin-top:6px;white-space:pre-wrap;color:#35373c}
+.adminOpen .adminTabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e7e8ea;margin-bottom:6px}
+.adminOpen .adminTabs button{border-radius:0;width:100%;padding:12px 0;font-weight:600;font-size:15px;color:#76777b;border-bottom:2px solid transparent}
+.adminOpen .adminTabs button[aria-pressed=true]{color:#222;border-color:#222;font-weight:700}
+@media(max-width:360px){.adminOpen .adminFilters{grid-template-columns:minmax(0,1fr)}}
 #fqPreview,#faq{min-width:0;color:#232429;letter-spacing:-.025em}
 #fqPreview{margin:18px 0;padding:10px 14px 6px;background:white;border-radius:14px;grid-column:1/-1}
 #fqPreview>div:first-child,#faq .fqRefs a,#faq .fqFind{display:flex;align-items:center;justify-content:space-between}
@@ -2503,21 +2507,21 @@ centerTab()
 $('#manage').onclick=()=>{
  const d=pop('공개 글 관리')
  d.classList.add('manage','unlock')
- d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><select aria-label="관리할 글"><option value=memo>메모장</option><option value=survey>함께기록</option></select><small role=status></small><button>조회</button></form><main></main>')
- const pwd=d.querySelector('input'),kind=d.querySelector('select'),list=d.querySelector('main'),status=d.querySelector('[role=status]')
+ d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><small role=status></small><button>조회</button></form><main></main>')
+ const pwd=d.querySelector('input'),list=d.querySelector('main'),status=d.querySelector('[role=status]')
  d.querySelector('form').append(action('취소',()=>d.close()))
  const cleanKey=()=>pwd.value.replace(/[\s\u200B-\u200D\u2060]/gu,'')
- pwd.oninput=()=>{pwd.value=cleanKey();kind.onchange()}
+ pwd.oninput=()=>{pwd.value=cleanKey();request++;status.textContent=''}
  const query=async (type,data={})=>{
  const res=await fetch('https://ieum.jinnjooh27.chatgpt.site/api/manage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:key||cleanKey(),type,...data})})
  if(!res.ok)throw Error(res.status===403?'관리자 키를 확인해 주세요.':'목록을 다시 조회해 주세요.')
  return res.json()
  }
- let request=0,rows=[],key=''
+ let request=0,rows=[],key='',currentBoard='memo'
  const form=d.querySelector('form')
  const filters=document.createElement('section')
  filters.className='adminFilters'
- filters.innerHTML='<select aria-label="날짜 선택"><option value="">전체 날짜</option></select><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
+ filters.innerHTML='<section class="adminTabs" aria-label="게시판"><button value=memo aria-pressed=true>메모장</button><button value=survey aria-pressed=false>함께보기</button></section><select aria-label="날짜 선택"><option value="">전체 날짜</option></select><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
  const date=filters.querySelector('select'),name=filters.querySelector('input'),count=filters.querySelector('output')
  const render=()=>{
   const term=name.value.trim().toLowerCase()
@@ -2534,7 +2538,7 @@ $('#manage').onclick=()=>{
    item.querySelector('time').textContent=stamp(updated)
    item.querySelector('p').textContent=[title||[hospitals[hospital],topics[stage]?.[0]].filter(Boolean).join(' · '),tip].filter(Boolean).join('\n')
    const remove=action('삭제',async()=>{
-    const version=request,type=kind.value
+    const version=request,type=currentBoard
     if(!await confirmErase('공개 글 삭제',(nickname||'익명')+'님의 '+stamp(updated)+' 글을 삭제할까요? 삭제 후에는 복구할 수 없어요.'))return
     remove.disabled=true
     try{
@@ -2561,7 +2565,7 @@ $('#manage').onclick=()=>{
   if(days.has(prev))date.value=prev
  }
  date.onchange=name.oninput=render
- filters.querySelector('button').onclick=()=>{date.value=name.value='';render()}
+ filters.querySelector('div button').onclick=()=>{date.value=name.value='';render()}
  async function load(){
   const version=++request
   rows=[]
@@ -2571,16 +2575,16 @@ $('#manage').onclick=()=>{
   date.disabled=name.disabled=true
   count.textContent=''
   try{
-   const result=await query(kind.value)
+   const result=await query(currentBoard)
    if(version!==request||!d.open)return
    if(!key){
     key=cleanKey()
     pwd.value=''
-    filters.prepend(kind)
+
     form.replaceWith(filters,status)
     d.classList.remove('unlock')
     d.classList.add('adminOpen')
-    kind.focus()
+    filters.querySelector('[aria-pressed=true]').focus({preventScroll:true})
    }
    rows=result
    status.textContent=''
@@ -2589,7 +2593,12 @@ $('#manage').onclick=()=>{
    render()
   }catch(err){if(version===request)status.textContent=err.message}
  }
- kind.onchange=()=>{if(key)load();else{request++;status.textContent=''}}
+ const tabs=filters.querySelectorAll('.adminTabs button')
+ tabs.forEach(tab=>tab.onclick=()=>{
+  currentBoard=tab.value
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===tab)))
+  load()
+ })
  form.onsubmit=e=>{e.preventDefault();if(cleanKey())load()}
  d.addEventListener('close',()=>{request++;key=pwd.value='';rows=[]})
  d.showModal()
