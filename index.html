@@ -1306,7 +1306,8 @@ body dialog.eraseBox{text-align:center}
 .ruleFold{margin-left:auto;min-width:34px;height:36px;background:transparent}.ruleFold:after{content:'';display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-3px)}.ruleFold[aria-expanded=true]:after{transform:rotate(225deg)}
 #policy .count{padding:14px 16px;margin-top:12px;gap:6px}#policy .count h3{display:flex;justify-content:space-between;align-items:center;margin:0}#policy .count h3 b{font-size:26px;margin:0;line-height:1.2}#policy .count p{font-size:12px;line-height:1.6;margin:8px 0}
 .hero .art.reel{overflow:hidden}.hero .art.reel img{scale:1.4}
-#toStart{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));border-radius:50%;width:44px;height:44px;background:#303137;color:white;font:24px/1 sans-serif;box-shadow:0 4px 16px #0002;z-index:30}
+#toStart{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:grid;place-items:center;border:0;padding:0;border-radius:50%;width:40px;height:40px;background:#303137;color:white;box-shadow:0 5px 12px #16171c24;z-index:30}
+#toStart:before{content:"";position:absolute;inset:-3px;border-radius:50%}
 @media(max-width:820px){header.tucked{transform:translateY(calc(-100% - 8px))}}
 @media(max-width:820px) and (prefers-reduced-motion:no-preference){header{transition:transform .26s cubic-bezier(.22,.61,.36,1)}}
 #memo #editor .noteActions button{height:44px;box-sizing:border-box;align-self:center;padding-block:0;font-weight:600}
@@ -2419,7 +2420,8 @@ $('#manage').onclick=()=>{
 }
 
 ;(()=>{
- const top=action('↑',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))
+ const top=action('',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))
+ top.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.8 9.5 10 4.3l5.2 5.2M10 4.3V16"/></svg>'
  top.id='toStart';top.setAttribute('aria-label','맨 위로');document.body.append(top)
  const header=$('header')
  let anchor=0
