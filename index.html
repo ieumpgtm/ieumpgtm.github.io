@@ -1385,6 +1385,7 @@ body dialog.picker h2+.ends{margin-top:16px}
 #aid .leavePane>ul li+li{margin-top:8px}
 #aid .leavePane>ul li::marker{color:#ef7634}
 @media(min-width:821px){#aid .aidPanel :is(article>h2,.leavePane>h3){font-size:19px}}
+dialog.sheet.manage form select{width:100%;height:42px;border-radius:10px;padding:0 12px;font-size:16px;background:white;color:inherit}dialog.sheet.manage main:not(:empty){margin-top:16px;text-align:left}
 #fqPreview,#faq{min-width:0;color:#232429;letter-spacing:-.025em}
 #fqPreview{margin:18px 0;padding:10px 14px 6px;background:white;border-radius:14px;grid-column:1/-1}
 #fqPreview>div:first-child,#faq .fqRefs a,#faq .fqFind{display:flex;align-items:center;justify-content:space-between}
@@ -2486,11 +2487,14 @@ centerTab()
 
 $('#manage').onclick=()=>{
  const d=pop('공개 글 관리')
- d.classList.add('manage')
- d.insertAdjacentHTML('beforeend','<form><input type=password required placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><select aria-label="관리할 글"><option value=memo>메모장</option><option value=survey>함께기록</option></select><button>조회</button></form><p role=status></p><main></main>')
- const pwd=d.querySelector('input'),kind=d.querySelector('select'),list=d.querySelector('main'),status=d.querySelector('p')
+ d.classList.add('manage','unlock')
+ d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><select aria-label="관리할 글"><option value=memo>메모장</option><option value=survey>함께기록</option></select><small role=status></small><button>조회</button></form><main></main>')
+ const pwd=d.querySelector('input'),kind=d.querySelector('select'),list=d.querySelector('main'),status=d.querySelector('[role=status]')
+ d.querySelector('form').append(action('취소',()=>d.close()))
+ const cleanKey=()=>pwd.value.replace(/[\s\u200B-\u200D\u2060]/gu,'')
+ pwd.oninput=()=>{pwd.value=cleanKey();kind.onchange()}
  const query=async (type,data={})=>{
- const res=await fetch('https://ieum.jinnjooh27.chatgpt.site/api/manage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:pwd.value,type,...data})})
+ const res=await fetch('https://ieum.jinnjooh27.chatgpt.site/api/manage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:cleanKey(),type,...data})})
  if(!res.ok)throw Error(res.status===403?'관리자 키를 확인해 주세요.':'목록을 다시 조회해 주세요.')
  return res.json()
  }
@@ -2498,6 +2502,7 @@ $('#manage').onclick=()=>{
  kind.onchange=()=>{request++;list.replaceChildren();status.textContent=''}
  d.querySelector('form').onsubmit=async e=>{
  e.preventDefault()
+ if(!cleanKey()){status.textContent='관리자 키를 입력해 주세요.';pwd.focus();return}
  const version=++request,type=kind.value
  list.replaceChildren();status.textContent='불러오는 중…'
  try{
