@@ -1441,6 +1441,7 @@ body:has(#faq:not([hidden])),body:has(#faq:not([hidden])) main,#faq,#fqChips but
 #faq #fqToggle[aria-expanded=true]{color:#d65510;background:#fff5ee}
 #faq #fqFind[hidden]{display:none}
 #faq #fqFind{margin:6px 0 12px}
+#faq .fqInjection a{border-bottom:1px solid #0001;padding:10px 0;line-height:1.5;word-break:keep-all}#faq .fqInjection span{color:#bd5018}#faq .fqInjection small{display:block;margin-top:12px}
 </style></head><body><header><button onclick="show(0)" class=logo aria-label="IEUM 홈"><svg viewBox="0 0 246 77" aria-hidden="true" fill="#ff823d"><path d="M0 0H19V76H0ZM30 0H76V15.5H49V30H73V45H49V61H76V76H30ZM85.5 0H104.5V46Q104.5 59.5 117.5 59.5Q130.5 59.5 130.5 46V0H149.5V46C149.5 66 137 77 117.5 77S85.5 66 85.5 46ZM159.5 0H182L202.6 52L223.6 0H245.7V76H227V31L209 76H196L178.5 31V76H159.5Z"/></svg></button><nav><div class=inner><button>PGT-M</button><button>진행병원</button><button>함께기록</button><button>메모</button><button>지원사업</button></div></nav><button id=menuOpen aria-label="전체 메뉴 열기"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 5.5H21M3 12H21M3 18.5H21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg></button></header>
 <main><section><div class=hero><article><h1><span class=wideCopy>당신의 경험이,<br>누군가의 길이 됩니다.</span><span class=shortCopy>당신의 경험이<br>길이 됩니다.</span></h1><p><span class=wideCopy>PGT-M을 진행하며 경험한 검사 과정과 비용, 소요 기간을 기록해 주세요. 하나하나의 경험이 모여 다음 사람을 위한 정보가 됩니다.</span><span class=shortCopy>PGT-M 과정과 비용을 함께 나눠요.</span></p><button class=cta onclick="writeNow()">함께 기록하기</button> <button onclick="show(1)">진행병원 보기</button></article><div class="art reel"><img src="./walk-v4.png" alt="주황색 배경에 두 아이를 안고 강아지와 산책하는 가족"><img class="scene sky" src="./lift-v4.png" alt="하늘색 배경에 아이를 들어 올리는 부모">
 
@@ -2594,11 +2595,17 @@ const questions=[
 [6,'난임치료휴가는 며칠까지 쓸 수 있나요?','고용노동부 안내에 따르면 연간 최대 6일이며 2026년 11월 27일부터 6일 중 4일이 유급이에요. 회사에 휴가를 신청하는 절차와 고용보험 급여 신청 요건은 안내문에 첨부된 가이드를 확인하세요.',7]
 ]
 refs.push(['영국 국민보건서비스(NHS) · 인공수정','https://www.nhs.uk/tests-and-treatments/intrauterine-insemination-iui/'])
+const injectionLinks=[
+ ['레코벨','https://m.site.naver.com/1ZezY'],
+ ['퍼고베리스','http://m.site.naver.com/0QPjM'],
+ ['퓨레곤','http://m.site.naver.com/19y5f'],
+ ['가니레버 · IVF-M · 폴리트롭 · 유트로핀','https://m.site.naver.com/1Oixa']
+]
 const seoul=refs.push(['서울의료원 가임센터 · 난임 진료와 시술 FAQ','https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000005/list.do?menuNo=200019'])-1
 questions.push(
 [2,'직장을 다니면서 시험관 시술을 받을 수 있나요?','네. 서울의료원은 한 주기에 약 3~5회 방문하는 경우를 예로 들어요. 난포 성장에 따라 일정이 바뀔 수 있어요. 난자 채취 날에는 마취 후 회복 시간을 고려해 휴가를 계획하고, 업무 복귀 시점은 병원에 확인하세요.',seoul],
 [4,'과배란 주사를 맞으면 폐경이 빨라지나요?','과배란 주사가 폐경을 앞당긴다는 근거는 없어요. 그 주기에 자라기 시작한 난포 중 자연적으로 퇴화할 난포도 함께 자라도록 돕는 방식이에요.',seoul],
-[4,'난임클리닉 자가주사 교육은 어디에서 확인하나요?','세브란스 난임클리닉의 주사 교육 안내판에서 처방받은 약 이름과 일치하는 QR 코드를 확인하세요. 레코벨, 퍼고베리스, 퓨레곤은 각각 별도 코드이고 가니레버·IVF-M·폴리트롭·유트로핀은 같은 코드에 모여 있어요. 제제와 주사기 종류에 따라 사용법이 달라요. 용량이나 시간이 불확실하면 투여 전에 처방 병원에 문의하세요.'],
+[4,'난임클리닉 자가주사 교육은 어디에서 확인하나요?','세브란스 난임클리닉 주사 교육 QR코드로 연결되는 링크예요. 아래에서 처방받은 약 이름을 선택하세요. 용량이나 시간이 불확실하면 투여 전에 처방 병원에 문의하세요.'],
 [5,'배아 이식 후 질정이나 주사는 매일 같은 시간에 사용해야 하나요?','약의 효과를 유지하려면 처방받은 시간 간격을 지키는 게 중요해요. 시간을 놓쳤다면 임의로 두 번 사용하지 말고 처방한 병원에 확인하세요.',seoul],
 [5,'한 번에 이식할 수 있는 배아 수가 정해져 있나요?','다태임신 위험을 줄이기 위해 연령과 배아 발달 단계에 따라 이식 수를 제한해요. 서울의료원이 인용한 2016년 보건복지부 기준에서 35세 미만은 분할기 최대 2개, 포배기 최대 1개이고, 35세 이상은 각각 최대 3개와 2개예요. 이는 권장 개수가 아닌 당시 상한이에요. 현재 적용 기준과 적합한 이식 수는 담당 의료진에게 확인하세요.',seoul]
 )
@@ -2614,11 +2621,11 @@ const icons=[
 const rail=$('#fqCards'),page=$('#faq'),chips=$('#fqChips'),search=$('#fqSearch'),answers=$('#fqAnswers')
 const colors=['#8194af','#7788df','#39b79d','#409dea','#eea42a','#f77d70','#a283d9']
 let category=0
-const sources=ids=>ids.length===0?'<div class="fqRefs"><small>출처 · 세브란스 난임클리닉 주사 교육 안내판</small></div>':'<div class="fqRefs">'+ids.map(i=>'<small>참고 자료 · '+refs[i][0]+'</small><a href="'+refs[i][1]+'" aria-label="참고 링크 바로가기 · '+refs[i][0]+' (새 창)" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 15l6-6m-5 0 5-5a4 4 0 0 1 6 6l-5 5m-2 0-5 5a4 4 0 0 1-6-6l5-5"/></svg>참고 링크 바로가기 <span>↗</span></a>').join('')+'<small>최종 업데이트 · <time datetime="2026-12-21">2026. 12. 21.</time></small></div>'
+const sources=ids=>ids.length===0?'<div class="fqRefs fqInjection">'+injectionLinks.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+name+' 주사 교육 (새 창)">'+name+'<span aria-hidden="true">↗</span></a>').join('')+'<small>출처 · 세브란스 난임클리닉 주사 교육 안내판</small></div>':'<div class="fqRefs">'+ids.map(i=>'<small>참고 자료 · '+refs[i][0]+'</small><a href="'+refs[i][1]+'" aria-label="참고 링크 바로가기 · '+refs[i][0]+' (새 창)" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 15l6-6m-5 0 5-5a4 4 0 0 1 6 6l-5 5m-2 0-5 5a4 4 0 0 1-6-6l5-5"/></svg>참고 링크 바로가기 <span>↗</span></a>').join('')+'<small>최종 업데이트 · <time datetime="2026-12-21">2026. 12. 21.</time></small></div>'
 const norm=v=>v.toLowerCase().replace(/[\s·/-]/g,'')
 function paint(){
  const q=norm(search.value)
- const list=questions.filter(([c,t,a])=>(!category||category===c)&&norm(cats[c]+t+a).includes(q))
+ const list=questions.filter(([c,t,a,...ids])=>(!category||category===c)&&norm(cats[c]+t+a+(ids.length?'':injectionLinks.map(([name])=>name).join(' ')+' 피고베리스')).includes(q))
  $('#fqCount').textContent=list.length+'개 질문'
  answers.innerHTML=list.map(([c,t,a,...ids])=>'<details name="faqItem"><summary><small>'+cats[c]+'</small><b>Q.</b>'+t+'</summary><div class="fqAnswer">'+a+sources(ids)+'</div></details>').join('')||'<p>검색 결과가 없어요. 다른 단어를 입력하거나 전체 질문을 확인해 보세요.</p><button type="button">전체 질문 보기</button>'
  if(!list.length)answers.querySelector('button').onclick=()=>select(0,true)
