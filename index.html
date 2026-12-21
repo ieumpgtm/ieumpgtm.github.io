@@ -1758,7 +1758,10 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 #profile .responseGrid .personal{margin:0;min-width:0;container-type:inline-size;border:1px solid #e2e3e5;border-radius:15px;background:white}
 #profile .responseGrid .personHead{background:white;gap:9px;padding:18px 20px 12px;align-items:flex-start}
 #profile .responseGrid .personHead>div{margin-right:auto}
-#profile .responseGrid .personHead .faceBadge{align-self:flex-start}
+#profile .responseGrid .personHead{--face-size:47px}
+#profile .responseGrid .personHead .faceBadge{align-self:flex-start;width:var(--face-size);height:var(--face-size);flex-basis:var(--face-size)}
+#profile .responseGrid .personHead p{margin-top:2px}
+@media(max-width:540px){#profile .responseGrid .personHead{--face-size:44px}}
 #profile .responseGrid .personHead .manageCase{margin:0;position:relative}
 #profile .responseGrid .manageCase summary{margin:-8px -12px 0 -6px;width:36px;height:36px}
 #profile .responseGrid .manageCase summary:before{width:2px;height:2px;box-shadow:0 -7px currentColor,0 7px currentColor}
@@ -1773,7 +1776,7 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 #profile .responseGrid .comment b{color:#505054;margin-top:8px}
 @container(max-width:310px){
  #profile .responseGrid .personHead,#profile .responseGrid .plots{padding-inline:12px;gap:10px 6px}
- #profile .responseGrid .personHead .faceBadge{width:30px;height:30px;flex-basis:30px;font-size:18px}
+ #profile .responseGrid .personHead .faceBadge{width:42.5px;height:42.5px;flex-basis:42.5px;font-size:22px}
  #profile .responseGrid .personHead strong{font-size:13px}
  #profile .responseGrid .personHead p{font-size:11px}
 }
