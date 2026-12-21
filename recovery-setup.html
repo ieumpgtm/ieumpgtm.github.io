@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IEUM · 복구 메일 설정</title>
+ <style>*{box-sizing:border-box}body{background:#f3f4f6;color:#25262b;font:15px/1.6 system-ui;margin:0;padding:24px 14px;word-break:keep-all}main{max-width:420px;margin:5vh auto;padding:24px;background:white;border-radius:20px}b{color:#ee721b;font-size:21px}h1{font-size:20px;margin:8px 0}p,small{color:#61656d;font-size:14px}label{display:block;font-weight:600;margin-top:16px}input,button{width:100%;padding:13px;border-radius:10px;border:none;font-size:16px}input{margin-top:6px;background:#f5f6f8}button{margin-top:20px;background:#ff7315;color:white;font-weight:bold;border-radius:24px}button:disabled{opacity:.65}output{display:block;color:#b13d18;margin-top:16px}a{display:block;text-align:center;margin-top:16px;color:#444}</style>
+ <main><b>IEUM</b><h1>관리자 복구 메일 설정</h1><p>Resend 가입 이메일 한 곳으로만 인증번호를 보내요. 확인 메일 발송 요청이 승인되면 설정을 저장해요.</p><small>발신자 · 이음 IEUM &lt;onboarding@resend.dev&gt;</small>
+ <form autocomplete="off" method="post"><label>기존 관리자 키<input required type="password" id="admin" autocomplete="off"></label>
+ <label>Resend 가입 이메일<input required type="email" id="recipient" autocapitalize="none"></label>
+ <label>Resend API 키<input required type="password" id="token" placeholder="re_…" autocomplete="off"></label>
+ <button>확인 메일 보내고 저장하기</button></form><output role="status"></output><a href="./">이음 홈으로</a></main>
+ <script>function ieumRequest(path,options={}){
+ const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
+ const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
+ const headers=new Headers(options.headers)
+ headers.set('Authorization','Bearer '+anon)
+ headers.set('apikey',anon)
+ return fetch('https://pwcixpqjxntuscpxeypu.supabase.co/functions/v1/'+fn+path,{...options,headers,redirect:'error'})
+}
+
+ const form=document.querySelector('form'),out=document.querySelector('output'),btn=form.querySelector('button')
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ btn.disabled=true
+ out.textContent='Resend에 확인 중이에요.'
+ try{
+ const [admin,email,token]=form.querySelectorAll('input')
+ const res=await ieumRequest('/api/manage',{method:'POST',redirect:'manual',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'setupMail',key:admin.value.replace(/[\\s\\u200B-\\u200D\\u2060]/gu,''),email:email.value.trim(),token:token.value.trim()})})
+ if(res.ok){form.reset();form.hidden=true;out.textContent='저장했어요. 받은편지함과 스팸함에서 확인 메일을 찾아보세요. 이제 관리자 키 재발급 화면에서 번호를 받을 수 있어요.'}
+ else out.textContent=({451:'서버에서 Resend 접속이 제한됐어요.',502:'서버에서 Resend 발송을 확인하지 못했어요. (502)',503:'서버의 메일 설정을 확인해 주세요.',504:'Resend 응답이 늦어졌어요. 잠시 후 다시 시도해 주세요.',500:'서버에서 설정을 처리하지 못했어요. (500)',400:'이메일과 API 키 형식을 확인해 주세요.',403:'기존 관리자 키를 확인해 주세요.',401:'Resend API 키를 확인해 주세요.',422:'Resend 가입 주소와 메일 발송 권한을 확인해 주세요.',429:'요청이 많아요. 최대 15분 뒤 다시 시도해 주세요.'})[res.status]||'연결에 실패했어요. 설정을 저장하지 못했어요.'
+ }catch{out.textContent='연결 상태를 확인해 주세요.'}finally{btn.disabled=false}
+ }
+ </script></html>
