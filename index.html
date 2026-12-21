@@ -1855,6 +1855,7 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
  #write #mine .record{padding-block:2px;border-top:1px solid #eee;border-bottom:0}
  #write #mine .record>div{min-height:44px;padding-block:8px}
 }
+@media(max-width:820px){#fqCards small .fqCopyMobile{font-size:13px}}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -3379,7 +3380,7 @@ cats.forEach((name,i)=>{
  const chip=action(name,()=>select(i,false));chips.append(chip)
  const card=action('',()=>{show(5);select(i,true)})
  card.style.setProperty('--tint',colors[i])
- card.innerHTML='<strong>'+name+'</strong><small><span class="fqCopyMobile">'+['모든 질문 한눈에','검사 진행과 결과 안내','시술 과정과 준비','상담과 준비 서류','약과 채취 일정','검사와 임신 확인','지원금과 휴가'][i]+'</span><span class="fqCopyDesktop">'+['모든 질문 한눈에','검사 종류와 허용 질환','시험관 과정과 소요 기간','유전상담·채혈·검사 키트','과배란 주사와 채취 일정','배아 검사·이식·임신 확인','시술비 지원과 치료휴가'][i]+'</span></small><svg width="31" height="31" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">'+icons[i]+'</svg>'
+ card.innerHTML='<strong>'+name+'</strong><small><span class="fqCopyMobile">'+['모든 질문 한눈에','검사 진행과 결과 안내','시술 과정과 준비','유전상담과 기간','과배란약과 채취','검사 방법과 진행','지원금과 휴가'][i]+'</span><span class="fqCopyDesktop">'+['모든 질문 한눈에','검사 종류와 허용 질환','시험관 과정과 소요 기간','유전상담·채혈·검사 키트','과배란 주사와 채취 일정','배아 검사·이식·임신 확인','시술비 지원과 치료휴가'][i]+'</span></small><svg width="31" height="31" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor">'+icons[i]+'</svg>'
  if(i)rail.append(card)
 })
 $('#fqMore').onclick=()=>{show(5);select(0,true)}
