@@ -1639,6 +1639,9 @@ main section .hero.shared .art{background:#dfe3e6}
  #memo #notes .paper button.dotsMenu{font-size:0}
  #memo #notes .paper button.dotsMenu::before{content:'';position:absolute;top:var(--note-top);left:calc(50% - 1px);width:2px;height:2px;background:currentColor;border-radius:50%;box-shadow:0 5px,0 10px}
 }
+@media(min-width:821px){
+ main section>.hero+:is(.two,.clinicIntro),main #aid .aidPanel,main #memo .memoPanel,main #results+#write{margin-top:29px}
+}
 </style></head><body><header><button onclick="show(0)" class=logo aria-label="IEUM 홈"><svg viewBox="0 0 246 77" aria-hidden="true" fill="#ff823d"><path d="M0 0H19V76H0ZM30 0H76V15.5H49V30H73V45H49V61H76V76H30ZM85.5 0H104.5V46Q104.5 59.5 117.5 59.5Q130.5 59.5 130.5 46V0H149.5V46C149.5 66 137 77 117.5 77S85.5 66 85.5 46ZM159.5 0H182L202.6 52L223.6 0H245.7V76H227V31L209 76H196L178.5 31V76H159.5Z"/></svg></button><nav><div class=inner><button>PGT-M</button><button>진행병원</button><button>함께기록</button><button>메모</button><button>지원사업</button></div></nav><button id=menuOpen aria-label="전체 메뉴 열기"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 5.5H21M3 12H21M3 18.5H21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg></button></header>
 <main><section><div class=hero><article><h1><span class=wideCopy>당신의 경험이,<br>누군가의 길이 됩니다.</span><span class=shortCopy>당신의 경험이<br>길이 됩니다.</span></h1><p><span class=wideCopy>PGT-M을 진행하며 경험한 검사 과정과 비용, 소요 기간을 기록해 주세요. 하나하나의 경험이 모여 다음 사람을 위한 정보가 됩니다.</span><span class=shortCopy>PGT-M 과정과 비용을 함께 나눠요.</span></p><button class=cta onclick="writeNow()">함께 기록하기</button> <button onclick="show(1)">진행병원 보기</button></article><div class="art reel"><img src="./walk-v4.png" alt="주황색 배경에 두 아이를 안고 강아지와 산책하는 가족"><img class="scene sky" src="./lift-v4.png" alt="하늘색 배경에 아이를 들어 올리는 부모">
 
