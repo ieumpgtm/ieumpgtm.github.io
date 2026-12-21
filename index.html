@@ -1718,7 +1718,9 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
  #profile .responsePages button[aria-current]{background:#292f38;color:white}
  .responsePages button:disabled{opacity:.35}
 }
- .manageCase summary{list-style:none;cursor:pointer;letter-spacing:3px;font-size:16px;padding:6px 0;color:#444}
+ .manageCase summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#444}
+ .manageCase summary::before{content:"";background:currentColor;width:3px;height:3px;border-radius:50%;box-shadow:-9px 0 currentColor,9px 0 currentColor}
+ .manageCase summary:is(:hover,:focus-visible),.manageCase[open] summary{background:#f5f6f8}
  .manageCase summary::-webkit-details-marker{display:none}
  .manageCase[open]>div{position:absolute;z-index:3;bottom:100%;left:0;padding:5px;background:white;border:1px solid #eee;border-radius:10px;box-shadow:0 4px 16px #0002}
  #profile .personHead .manageCase button{display:flex;align-items:center;gap:8px;padding:9px 14px;color:#333;font-size:14px}
@@ -1729,7 +1731,10 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 @media(max-width:820px){
  #profile .personal .datum b.rating{font-size:16px}
  #profile .personHead .manageCase{position:relative;margin-left:auto}
- #profile .personHead .manageCase summary{padding:10px 6px}
+ #profile .personal .personHead{background:white;padding:16px 12px 10px;gap:9px}
+ #profile .personHead .manageCase summary{width:40px;height:40px;margin:-8px -8px 0 0}
+ #profile .personHead .manageCase{align-self:flex-start}
+ #profile .manageCase summary::before{width:2px;height:2px;box-shadow:0 -7px currentColor,0 7px currentColor}
  #profile .manageCase[open]>div{top:100%;bottom:auto;left:auto;right:0}
 }
 @media(min-width:821px) and (max-width:1050px){
@@ -1999,7 +2004,7 @@ function profile(){
  const start=desktopCases.matches?caseIdx-caseIdx%4:caseIdx
  const c=pub[start]
  if(!c)out+='<p class=note>이 주제에 공개된 응답이 없어요. 초진 연도가 없는 기록은 전체 연도에서 볼 수 있어요.</p>'
- else out+=pageNav(pub.length)+pub.slice(start,start+(desktopCases.matches?4:1)).map((c,i)=>'<article class=personal data-index='+(start+i)+'><div class=personHead><span class=faceBadge>'+ (faces[JSON.parse(c.metrics).avatar]||'👤')+'</span><div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+(c.rid?'<details class=manageCase><summary aria-label=응답관리>•••</summary><div><button data-action=edit><svg viewBox="0 0 24 24"><path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>수정</button><button data-action=delete><svg viewBox="0 0 24 24"><path d="M2 6h20M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>삭제</button></div></details>':'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>Number(k.startsWith('opinion'))-Number(l.startsWith('opinion'))).map(([k,v])=>{
+ else out+=pageNav(pub.length)+pub.slice(start,start+(desktopCases.matches?4:1)).map((c,i)=>'<article class=personal data-index='+(start+i)+'><div class=personHead><span class=faceBadge>'+ (faces[JSON.parse(c.metrics).avatar]||'👤')+'</span><div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+(c.rid?'<details class=manageCase><summary aria-label="응답 관리"></summary><div><button data-action=edit><svg viewBox="0 0 24 24"><path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>수정</button><button data-action=delete><svg viewBox="0 0 24 24"><path d="M2 6h20M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>삭제</button></div></details>':'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>Number(k.startsWith('opinion'))-Number(l.startsWith('opinion'))).map(([k,v])=>{
  if(!match(k))return ''
  if(+k>=65)return '<div class=datum>만족도<b class=rating>★ '+ Number(v).toFixed(1)+'</b></div>';if(k.startsWith('opinion'))return '<div class="datum comment">기타 의견<b>'+safeText(v)+'</b></div>'
  const [i,j]=k.split('_'),f=fields[i]
