@@ -1703,11 +1703,11 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 @media(min-width:821px){
  #profile .caseTools>span{display:none}
  #profile .responses .personal{display:grid;grid-template-columns:23% minmax(0,1fr);background:white;border:1px solid #dedfe2;border-radius:18px;margin:0 0 16px;overflow:visible}
- #profile .personal .personHead{background:none;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:22px 12px 20px 24px;border:0;min-width:0}
+ #profile .personal .personHead{background:none;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:14px 12px 14px 24px;border:0;min-width:0}
  #profile .personHead .faceBadge{align-self:flex-start;width:52px;height:52px;flex-basis:52px;font-size:30px}
  #profile .personHead>div{max-width:100%}
  #profile .personHead .manageCase{margin:auto 0 0;position:relative}
- #profile .personal .plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 22px 12px 10px;gap:0 16px}
+ #profile .personal .plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 22px 6px 10px;gap:0 16px}
  #profile .personal .datum{min-width:0;overflow-wrap:anywhere;border:0;border-top:1px solid #eee;padding:13px 0}
  #profile .personal .datum:nth-child(-n+3):not(.comment){border-top:0}
  #profile .personal .datum b{font-size:17px}
@@ -1744,6 +1744,16 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
  #profile .personal .plots{grid-template-columns:repeat(2,minmax(0,1fr))}
  #profile .personal .datum:nth-child(3){border-top:1px solid #eee}
  #profile .responsePages{gap:1px}
+}
+.savedRx{display:none}
+@media(min-width:821px){
+ #profile .personal .comment b,#survey .savedRx b{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+ #profile .personal .comment b:not(.expanded),#survey .savedRx b:not(.expanded){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ #survey .savedRx:not(:empty){display:block;padding:14px;background:#f6f7f8;border-radius:12px}
+ #survey .savedRx:not(:empty)+#prescription{display:none}
+ #survey .savedRx b{display:block}
+ #profile .comment .answerToggle,#survey .savedRx button{background:none;border:0;color:#65666b;font-size:13px;font-weight:600;padding:6px 12px 0 0}
+ .answerToggle[hidden]{display:none!important}
 }
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
@@ -1979,7 +1989,28 @@ function chart(i,data){
  const segments=values.map((v,j)=>{const a=start;start+=v;return colors[j]+' '+a+'% '+start+'%'}).join(',')
  return head+'<div class=pieRow><div class=pie style="background:conic-gradient('+segments+')"></div><div>'+f.opts.map((name,j)=>'<div><i style="background:'+colors[j]+'"></i>'+name+' <b>'+Number(values[j].toFixed(1))+'%</b></div>').join('')+'</div></div></div>'
 }
+const answerSizes=new ResizeObserver(entries=>{
+ for(const {target} of entries){
+  if(!target.classList.contains('expanded'))target.nextElementSibling.hidden=target.scrollHeight<=target.clientHeight+1
+ }
+})
+function foldAnswer(text){
+ const toggle=document.createElement('button')
+ toggle.type='button'
+ toggle.className='answerToggle'
+ toggle.hidden=true
+ toggle.textContent='더보기'
+ toggle.setAttribute('aria-expanded','false')
+ toggle.onclick=()=>{
+  const open=text.classList.toggle('expanded')
+  toggle.textContent=open?'접기':'더보기'
+  toggle.setAttribute('aria-expanded',String(open))
+ }
+ text.after(toggle)
+ answerSizes.observe(text)
+}
 function profile(){
+ document.querySelectorAll('#profile .personal .comment b').forEach(el=>answerSizes.unobserve(el))
  const h=current,[address,tel]=contacts[h],ys=years.filter(x=>x.h===h)
  if(lastH!==h){mode=caseIdx=categoryIdx=0;period='';lastH=h}
  const options=[...new Set(['2026',stamp(Date.now()).slice(0,4),...ys.map(x=>x.y).filter(Boolean)])].sort().reverse()
@@ -2013,6 +2044,7 @@ function profile(){
  }).join('')+'</div></article>').join('')+(desktopCases.matches?responsePages(pub.length):'')
  }
  $('#profile').innerHTML=out+'</div><div class=clinicStrip>'+hospitals.map((name,i)=>'<a href="#hospital-'+i+'" '+(h===i?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'
+ if(desktopCases.matches)document.querySelectorAll('#profile .personal .comment b').forEach(foldAnswer)
  const switcher=document.createElement('select')
  switcher.className='clinicSwitch'
  switcher.setAttribute('aria-label','다른 병원 보기')
@@ -2094,8 +2126,21 @@ prescriptionField.className='field prescriptionField'
 prescriptionField.innerHTML='<div class=countLine><label for=prescription>처방</label><output id=rxCount for=prescription>0/100</output></div><textarea id=prescription maxlength=100 rows=3 placeholder="처방 내용을 100자 이내로 적어 주세요."></textarea>'
 transfer.prepend($('#field64').closest('.field'),$('#field54').closest('.field'),prescriptionField)
 const rx=$('#prescription')
+const savedRx=document.createElement('div')
+savedRx.className='savedRx'
+rx.before(savedRx)
+function previewRx(value){
+ if(savedRx.firstChild)answerSizes.unobserve(savedRx.firstChild)
+ savedRx.replaceChildren()
+ if(!value)return
+ const text=document.createElement('b')
+ text.textContent=value
+ const edit=action('처방 수정',()=>{previewRx('');rx.focus()})
+ savedRx.append(text,edit)
+ foldAnswer(text)
+}
 function countRx(){$('#rxCount').textContent=rx.value.length+'/100'}
-rx.oninput=countRx
+rx.oninput=()=>{previewRx("");countRx()}
 $('#survey').addEventListener('reset',()=>queueMicrotask(countRx))
 const flatRate=document.createElement('div')
 flatRate.className='flatRate'
@@ -2643,7 +2688,7 @@ document.querySelectorAll('[data-info]').forEach((b,i)=>b.onclick=()=>{
 let editingRecord=null
 function finishEdit(){
  document.querySelectorAll("#questions option[data-original]").forEach(o=>o.remove())
- $('#pinLabel').hidden=$('#pin').disabled=false;editingRecord=null;receipt=null;scores.fill(0);drawStars();allCheck.indeterminate=false
+ $('#pinLabel').hidden=$('#pin').disabled=false;editingRecord=null;previewRx('');receipt=null;scores.fill(0);drawStars();allCheck.indeterminate=false
  $('#stopEdit').classList.remove('editing'); $('#stopEdit').textContent='지우기';$('#submitRecord').textContent='기록하기'
  Array.from($('#choices').children).forEach(b=>b.disabled=false)
 }
@@ -2700,7 +2745,7 @@ function loadRecord(auth,{data,h,t,topic}){
   if(([2,9].includes(+id)&&v>5)||(+id===64&&v>3)){const opt=new Option(v+fields[id].u+" (기존 기록)",v);opt.dataset.original="";el.add(opt)}
   el.value=j??(!data.days&&[15,16].includes(+id)?v*30:v)
  }
- rx.value=data.prescription||'';countRx()
+ rx.value=data.prescription||'';countRx();previewRx(stage===3?rx.value:'')
  drafts[stage]=data['opinion'+stage]||''
  scores[stage]=data[65+stage]||0
  activeTopic=stage;$('#opinion').value=drafts[stage];pick(stage)
