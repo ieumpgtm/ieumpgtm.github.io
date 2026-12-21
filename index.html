@@ -1839,6 +1839,11 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
  #mine .record strong,#mine .record time{font-size:12px}
  #mine .record strong span:before{margin:0 4px}
 }
+.metricNum .averageHint{font-size:13px;color:#949aa4;font-weight:400}
+.peopleSplit{display:flex;gap:5px;margin:6px 0 14px}
+.peopleSplit i{height:10px;border-radius:10px}
+.metricScale.costScale{background:linear-gradient(90deg,#ffca8a,#ffd253 45%,#ff873e)}
+.costScale+.metricRange>div:nth-child(2){color:#e85e12;font-weight:600}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -2071,7 +2076,7 @@ function chart(i,data,samples){
  const fmt=v=>Number(v).toLocaleString('ko',{maximumFractionDigits:2})
  const palette=['#fa792e','#ffc896','#96999f','#dadce0','#ab5123']
  const pct=v=>Math.round(1000*v/n)/10
- const number='<div class="metricNum"><span>평균</span> '+fmt(avg)+' <span>'+unit+'</span></div>'
+ const number='<div class="metricNum">'+fmt(avg)+' <span>'+unit+'</span>'+(unit==='만원'&&complete?'':' <span class="averageHint">(평균)</span>')+'</div>'
  let body=number
  if(f.opts){
   let end=0
@@ -2104,11 +2109,14 @@ function chart(i,data,samples){
    if(modes.length===1&&top>1)body+='<div class="metricHighlight">가장 많은 응답 <b>'+modes[0]+'일</b> · '+top+'건</div>'
    body+='</div>'
   }else if(i===2){
-   const counts=new Map()
-   for(const v of values)counts.set(v,(counts.get(v)||0)+1)
-   body+='<div class="metricBottom">'+[...counts].sort(([a],[b])=>a-b).map(([people,num])=>'<div class="metricLine">'+people+'명<div class="scoreTrack"><div style="width:'+pct(num)+'%"></div></div><b>'+num+'건</b><span>'+pct(num)+'%</span></div>').join('')+'</div>'
+   const groups=[1,2,3].map(size=>({
+    label:size===3?'3명 이상':size+'명',
+    color:['#ffce8a','#ffae10','#ff7421'][size-1],
+    count:values.filter(v=>size===3?v>=3:v===size).length
+   })).filter(g=>g.count)
+   body+='<div class="metricBottom"><div class="peopleSplit" aria-hidden="true">'+groups.map(g=>'<i style="flex:'+g.count+';background:'+g.color+'"></i>').join('')+'</div>'+groups.map(g=>'<div class="metricLine"><i style="background:'+g.color+'"></i>'+g.label+'<b>'+g.count+'건</b><span>'+pct(g.count)+'%</span></div>').join('')+'</div>'
   }else{
-   body+='<div class="metricBottom"><div class="metricScale"><i style="left:'+(min===max?50:Math.min(100,Math.max(0,100*(avg-min)/(max-min))))+'%"></i></div><div class="metricRange">'+[min,avg,max].map((v,j)=>'<div>'+['최소','평균','최대'][j]+'<b>'+fmt(v)+unit+'</b></div>').join('')+'</div></div>'
+   body+='<div class="metricBottom"><div class="metricScale'+(unit==='만원'?' costScale':'')+'"><i style="left:'+(min===max?50:Math.min(100,Math.max(0,100*(avg-min)/(max-min))))+'%"></i></div><div class="metricRange">'+[min,avg,max].map((v,j)=>'<div>'+['최소','평균','최대'][j]+'<b>'+fmt(v)+unit+'</b></div>').join('')+'</div></div>'
   }
  }
  return '<div class="metricCard"><div class="metricTitle">'+f.name+'<span>'+n+'건</span></div>'+body+'</div>'
