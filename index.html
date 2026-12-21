@@ -1816,6 +1816,29 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 .metricCard{border-radius:16px;color:#222;gap:17px}
 .metricScale[style]{background:linear-gradient(90deg,#ff833d var(--median),#ffe5d4 var(--median))}
 .metricScale[style]+.metricRange div:nth-child(2),.metricScale[style]+.metricRange div:nth-child(2) b{color:#c84f09}
+#mine:not(:empty){background:white;padding:0;margin-top:18px;border-radius:0;container-type:inline-size}
+#mine .record{padding:6px 0;border-bottom:1px solid #eee}
+#mine .record+.record{border-top:none}
+#mine .record>div{position:relative;display:flex;flex-wrap:wrap;gap:4px 10px;padding:13px 42px 13px 12px;min-height:50px;border-radius:9px;cursor:pointer;color:#21242a}
+#mine .record>div:active,#mine .record>div:has(details[open]){background:#f2f4f6}
+#mine .record strong{font-size:14px;word-break:keep-all}
+#mine .record strong span{border:0;margin:0;padding:0;color:#30333b}
+#mine .record strong span:before{content:'·';color:#949aa4;margin:0 7px}
+#mine .record time{color:#828894;font-size:13px;white-space:nowrap}
+#mine .manageCase{position:absolute;right:3px;top:50%;transform:translateY(-50%)}
+#mine .manageCase[open]{z-index:6}
+#mine .manageCase summary{color:#929aa6;width:40px;height:40px}
+#mine .manageCase summary:before{box-shadow:0 -6px currentColor,0 6px currentColor}
+#mine .manageCase[open]>div{left:auto;right:0;bottom:auto;top:100%}
+#mine .manageCase button{display:flex;align-items:center;gap:8px;padding:0 14px;height:38px;font-size:14px;color:#333;white-space:nowrap}
+#mine .manageCase button:last-child{color:#d94747}
+#mine .manageCase button:hover{background:#f6f6f6}
+#mine .manageCase svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7}
+@container(max-width:360px){
+ #mine .record>div{padding:10px 36px 10px 6px;column-gap:6px}
+ #mine .record strong,#mine .record time{font-size:12px}
+ #mine .record strong span:before{margin:0 4px}
+}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -2167,7 +2190,7 @@ function profile(){
  const start=desktopCases.matches?caseIdx-caseIdx%4:caseIdx
  const c=pub[start]
  if(!c)out+='<p class=note>이 주제에 공개된 응답이 없어요.</p>'
- else out+=pageNav(pub.length)+'<div class=responseGrid>'+pub.slice(start,start+(desktopCases.matches?4:1)).map((c,i)=>'<article class=personal data-topic="'+categoryIdx+'" data-index='+(start+i)+'><div class=personHead><span class=faceBadge>'+ (faces[JSON.parse(c.metrics).avatar]||'👤')+'</span><div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+responseScore(c)+(c.rid?'<details class=manageCase><summary aria-label="응답 관리"></summary><div><button data-action=edit><svg viewBox="0 0 24 24"><path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>수정</button><button data-action=delete><svg viewBox="0 0 24 24"><path d="M2 6h20M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>삭제</button></div></details>':'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>Number(k.startsWith('opinion'))-Number(l.startsWith('opinion'))).map(([k,v])=>{
+ else out+=pageNav(pub.length)+'<div class=responseGrid>'+pub.slice(start,start+(desktopCases.matches?4:1)).map((c,i)=>'<article class=personal data-topic="'+categoryIdx+'" data-index='+(start+i)+'><div class=personHead><span class=faceBadge>'+ (faces[JSON.parse(c.metrics).avatar]||'👤')+'</span><div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+responseScore(c)+(c.rid?recordMenu():'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>Number(k.startsWith('opinion'))-Number(l.startsWith('opinion'))).map(([k,v])=>{
  if(!match(k))return ''
  if(+k>=65)return '';if(k.startsWith('opinion'))return '<div class="datum comment"><span>기타의견</span><b>'+safeText(v)+'</b></div>'
  const [i,j]=k.split('_'),f=fields[i]
@@ -2182,7 +2205,7 @@ function profile(){
  hospitals.forEach((name,i)=>switcher.add(new Option(name,i,false,i===h)))
  switcher.onchange=()=>{location.hash='hospital-'+switcher.value}
  $('#profile .clinicStrip').append(switcher)
- document.querySelectorAll('.manageCase button').forEach(b=>b.onclick=()=>manageRecord({rid:pub[b.closest(".personal").dataset.index].rid},b.dataset.action==='delete'))
+ document.querySelectorAll('#profile .manageCase button').forEach(b=>b.onclick=()=>manageRecord({rid:pub[b.closest(".personal").dataset.index].rid},b.dataset.action==='delete'))
 }
 function writeNow(){show(2);setTimeout(()=>$('#write').scrollIntoView(),80)}
 function surveyFor(h){$('#where').value=h;writeNow()}
@@ -2329,10 +2352,11 @@ async function post(obj){
  if(!res.ok||!result.ok)throw Error(res.status===429?'15분 후 다시 시도해 주세요.':'비밀번호 또는 기록을 확인해 주세요.')
  return result
 }
+function recordMenu(){return '<details class=manageCase><summary aria-label="응답 관리"></summary><div><button data-action=edit><svg viewBox="0 0 24 24"><path d="M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg>수정</button><button data-action=delete><svg viewBox="0 0 24 24"><path d="M2 6h20M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>삭제</button></div></details>'}
 function records(){
  const box=$('#mine');box.replaceChildren()
  try{get().forEach(({token,h,t,topic,pending})=>{
- const item=document.createElement('div'),button=document.createElement('button')
+ const item=document.createElement('div')
  item.className='record';const info=document.createElement('div'),name=document.createElement('strong'),date=document.createElement('time')
  const label=i=>name.innerHTML=hospitals[h]+(topics[i]?'<span>'+topics[i][0]+'</span>':'')
  label(topic);info.append(name,date);item.append(info)
@@ -2342,10 +2366,15 @@ function records(){
  date.textContent=r.t?stamp(r.t):'등록일 확인 불가'
  if(r.t)localStorage.setItem(key,JSON.stringify(get().map(x=>x.token===token?{...x,t:r.t,topic:r.topic}:x)))
  }).catch(()=>date.textContent='등록일 확인 불가')
- button.textContent='삭제';button.setAttribute('aria-label',hospitals[h]+' 응답 삭제')
- button.onclick=()=>manageRecord({token},true)
- const tools=document.createElement('span')
- tools.className='recordTools';tools.append(action('편집',()=>manageRecord({token},false)),' | ',button);info.append(tools);box.append(item)
+ info.insertAdjacentHTML('beforeend',recordMenu().replace('수정','편집'))
+ const menu=info.querySelector('details')
+ menu.querySelector('summary').setAttribute('aria-label',hospitals[h]+' 기록 관리')
+ menu.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+  menu.open=false
+  manageRecord({token},btn.dataset.action==='delete')
+ })
+ info.onclick=e=>{if(!menu.contains(e.target)){e.stopPropagation();document.querySelectorAll('#mine details[open]').forEach(d=>{if(d!==menu)d.open=false});menu.open=!menu.open}}
+ box.append(item)
  })}catch{$('#msg').textContent='삭제 키를 보관할 수 있도록 브라우저 저장소를 허용해 주세요.'}
 }
 let receipt
