@@ -1845,7 +1845,8 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 .costScale+.metricRange>div:nth-child(2){color:#ac5225;font-weight:600}
 .metricChoice.consultChart{flex-direction:column;gap:12px}
 .consultChart .metricRing{width:clamp(104px,39%,132px)}
-.consultChart .metricRing b{width:88%;height:88%;font-size:19px;font-weight:700}
+.consultChart .metricRing b{width:88%;height:88%;align-content:center;gap:3px;font-size:24px;line-height:1.15;font-weight:700}
+#profile .consultChart .metricRing b small{font-size:12px;font-weight:500;color:#72757b;letter-spacing:0}
 .consultChart>div:last-child{width:100%;flex:none}
 .consultChart .metricLine+.metricLine{border-top:1px solid #f2f2f2}
 .consultChart .metricLine span{border-left:1px solid #eee;min-width:51px;padding-left:6px}
@@ -2110,7 +2111,7 @@ function chart(i,data,samples){
    end+=v
    return {name,v,count,color,arc:color+' '+start+'% '+end+'%'}
   })
-  const center=consult?'총 '+n+'건':fmt(Math.max(...segments.map(s=>s.v)))+'%'
+  const center=consult?fmt(n)+'<small>Total</small>':fmt(Math.max(...segments.map(s=>s.v)))+'%'
   const ring=Math.abs(end-100)<1?'<div class="metricRing" style="background:conic-gradient('+segments.map(s=>s.arc).join(',')+')"><b>'+center+'</b></div>':''
   body='<div class="metricChoice'+(consult?' consultChart':'')+'">'+ring+'<div>'+segments.map(s=>'<div class="metricLine"><i style="background:'+s.color+'"></i>'+s.name+(consult&&s.count!==null?'<b>'+s.count+'건</b><span>'+fmt(s.v)+'%</span>':'<b>'+fmt(s.v)+'%</b>')+'</div>').join('')+'</div></div>'
  }else if(i>=65){
