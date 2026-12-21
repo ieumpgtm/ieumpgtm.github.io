@@ -1787,21 +1787,21 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 .metricTitle span{margin-left:auto;white-space:nowrap;padding:4px 10px;border-radius:18px;background:#f3f4f6;color:#565f6e;font-size:12px;font-weight:600}
 .metricNum{font-size:34px;font-weight:800;line-height:1.2}
 .metricNum span{font-size:15px;color:#727988;font-weight:600}
-.metricNum em{color:#fa771b;font-style:normal}
+.metricNum em{color:#e88644;font-style:normal}
 .metricBottom{margin-top:auto}
 .metricLine{color:#515a69;min-height:28px}
 .metricLine b{margin-left:auto;color:#202634}
 .metricLine span{min-width:42px;text-align:right;color:#747e8d}
 .scoreTrack{background:#f2f3f5;flex:1;margin:0 8px}
-.scoreTrack div{background:#fb771a}
+.scoreTrack div{background:#8296ae}
 .scoreTrack+b{min-width:42px;text-align:right}
 .metricNote{color:#697486;margin-top:9px;font-size:12px}
 .metricChoice{flex:1;justify-content:space-around;gap:20px}
 .metricChoice>div:last-child{flex:1}
 .metricRing{width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
 .metricRing b{display:grid;place-items:center;width:74%;height:74%;background:white;border-radius:50%;font-size:clamp(14px,6cqw,23px)}
-.metricScale{position:relative;background:#ffe0c9;margin:8px 6px 16px}
-.metricScale i{position:absolute;left:var(--median,50%);top:50%;transform:translate(-50%,-50%);width:19px;height:19px;background:white;border:3px solid #ef610e;border-radius:50%}
+.metricScale{position:relative;background:#dae4e6;margin:8px 6px 16px}
+.metricScale i{position:absolute;left:var(--median,50%);top:50%;transform:translate(-50%,-50%);width:19px;height:19px;background:white;border:3px solid #447b79;border-radius:50%}
 .metricRange{justify-content:space-between;border-top:1px solid #eee;padding-top:10px;font-size:12px;color:#788393}
 .metricRange b{display:block;font-size:14px;color:#202633;margin-top:4px}
 .metricRange div:nth-child(2){text-align:center}
@@ -1809,13 +1809,13 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 @container(max-width:265px){.metricChoice{flex-direction:column}.metricChoice>div:last-child{width:100%}.metricRange b{font-size:12px}}
 .scoreTrack,.scoreTrack div,.metricScale{height:9px;border-radius:10px}
 .metricLine i{width:9px;height:9px;flex:none;border-radius:50%}
-.metricHighlight{margin-top:14px;background:#fff5ec;padding:10px 12px;border-radius:9px;color:#634431;font-size:13px}
-.metricHighlight b{color:#bb4908;margin-left:4px}
+.metricHighlight{margin-top:14px;background:#f2f6f6;padding:10px 12px;border-radius:9px;color:#4c5b60;font-size:13px}
+.metricHighlight b{color:#326864;margin-left:4px}
 .metricNum{font-size:31px;font-weight:750;color:#222}
 .metricNum span{font-size:14px;font-weight:500;color:#686868}
 .metricCard{border-radius:16px;color:#222;gap:17px}
-.metricScale[style]{background:linear-gradient(90deg,#ff833d var(--median),#ffe5d4 var(--median))}
-.metricScale[style]+.metricRange div:nth-child(2),.metricScale[style]+.metricRange div:nth-child(2) b{color:#c84f09}
+.metricScale[style]{background:linear-gradient(90deg,#79a6a0 var(--median),#e4edeb var(--median))}
+.metricScale[style]+.metricRange div:nth-child(2),.metricScale[style]+.metricRange div:nth-child(2) b{color:#356d68}
 #mine:not(:empty){background:white;padding:0;margin-top:18px;border-radius:0;container-type:inline-size}
 #mine .record{padding:6px 0;border-bottom:1px solid #eee}
 #mine .record+.record{border-top:none}
@@ -1841,14 +1841,15 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 }
 .peopleSplit{display:flex;gap:5px;margin:6px 0 14px}
 .peopleSplit i{height:10px;border-radius:10px}
-.metricScale.costScale{background:linear-gradient(90deg,#ffca8a,#ffd253 45%,#ff873e)}
-.costScale+.metricRange>div:nth-child(2){color:#e85e12;font-weight:600}
+.metricScale.costScale{background:linear-gradient(90deg,#e6e9eb,#f6decd 45%,#eda57a)}
+.costScale+.metricRange>div:nth-child(2){color:#ac5225;font-weight:600}
 .metricChoice.consultChart{flex-direction:column;gap:12px}
 .consultChart .metricRing{width:clamp(104px,39%,132px)}
 .consultChart .metricRing b{width:88%;height:88%;font-size:19px;font-weight:700}
 .consultChart>div:last-child{width:100%;flex:none}
 .consultChart .metricLine+.metricLine{border-top:1px solid #f2f2f2}
 .consultChart .metricLine span{border-left:1px solid #eee;min-width:51px;padding-left:6px}
+.metricScale.costScale i{border-color:#da7942}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -2079,13 +2080,13 @@ function chart(i,data,samples){
  const values=samples.map(m=>m[i]).filter(Number.isFinite)
  const complete=values.length===+n
  const fmt=v=>Number(v).toLocaleString('ko',{maximumFractionDigits:2})
- const palette=['#fa792e','#ffc896','#96999f','#dadce0','#ab5123']
+ const palette=['#598e8b','#efb18b','#8594ac','#c1d9d4','#ae795e']
  const pct=v=>Math.round(1000*v/n)/10
  const number='<div class="metricNum">'+fmt(avg)+' <span>'+unit+'</span></div>'
  let body=number
  if(f.opts){
   const consult=i===6
-  const tones=consult?['#f57827','#ff9a59','#ffbf96','#ffe7d7']:palette
+  const tones=palette
   const answers=samples.filter(m=>f.opts.some((_,j)=>Number(m[i+'_'+j])===1))
   let end=0
   const segments=f.opts.map((name,j)=>{
@@ -2122,7 +2123,7 @@ function chart(i,data,samples){
   }else if(i===2){
    const groups=[1,2,3].map(size=>({
     label:size===3?'3명 이상':size+'명',
-    color:['#ffce8a','#ffae10','#ff7421'][size-1],
+    color:['#93a1b7','#f2b58f','#649996'][size-1],
     count:values.filter(v=>size===3?v>=3:v===size).length
    })).filter(g=>g.count)
    body+='<div class="metricBottom"><div class="peopleSplit" aria-hidden="true">'+groups.map(g=>'<i style="flex:'+g.count+';background:'+g.color+'"></i>').join('')+'</div>'+groups.map(g=>'<div class="metricLine"><i style="background:'+g.color+'"></i>'+g.label+'<b>'+g.count+'건</b><span>'+pct(g.count)+'%</span></div>').join('')+'</div>'
