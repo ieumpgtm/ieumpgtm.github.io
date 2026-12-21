@@ -2114,11 +2114,16 @@ function setFace(i){
  const el=$('#avatar')
  el.textContent=faces[i];el.style.background=['#ffc4be','#ffe095','#b6e5ff','#ddcaff','#c2d4ff','#a9ede4'][i%6]
 }
+let unusedFaces=[]
 function randomAlias(){
- let i
- do{i=Math.floor(Math.random()*animals.length)}while(i===face)
+ if(!unusedFaces.length)unusedFaces=faces.map((_,i)=>i)
+ if(unusedFaces.length===1&&unusedFaces[0]===face)unusedFaces=faces.map((_,i)=>i)
+ const choices=unusedFaces.filter(i=>i!==face)
+ const i=choices[Math.floor(Math.random()*choices.length)]
+ unusedFaces.splice(unusedFaces.indexOf(i),1)
  setFace(i)
- $('#alias').value=['씩씩한','따뜻한','활기찬','반가운','즐거운','포근한'][Math.floor(Math.random()*6)]+animals[i]
+ const animal=animals[i]??animals[Math.floor(Math.random()*animals.length)]
+ $('#alias').value=['씩씩한','따뜻한','활기찬','반가운','즐거운','포근한'][Math.floor(Math.random()*6)]+animal
 }
 $('#shuffle').onclick=randomAlias
 $('#avatar').onclick=()=>{
