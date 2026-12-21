@@ -1650,6 +1650,57 @@ main .hero h1 :is(.wideCopy,.shortCopy){color:inherit}
  #hRail .directory.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
  #hRail .directory.dragging button{cursor:grabbing}
 }
+
+@media(min-width:821px){
+ main section>.hero,#results .hero.shared{min-height:290px}
+ main section>.hero:has(>.art)>article,#results .hero.shared>article{padding-block:24px}
+ main #aid .hero.shared .art img{scale:.9}
+ main #guide li h3{font-size:17px!important}
+ #profile .personal .datum b{font-weight:500}
+ #aid .aidPanel>:is(.aidInfo,.aidAmounts,.two,article){padding-inline:clamp(40px,5vw,64px);min-width:0}
+ #aid .aidPanel .aidInfo{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(30px,5vw,64px)}
+ #aid .aidPanel .aidInfo article{min-width:0;overflow-wrap:anywhere}
+ #aid .aidPanel .aidInfo li{width:auto;word-break:keep-all;white-space:normal}
+}
+@media(max-width:820px){
+ main section .hero:has(>.art)>article,#results .hero.shared>article{padding-left:18px!important}
+ main .hero article h1{left:0}
+}
+body #toStart,#hRail #hNext,main .cmpRail>button{
+ width:40px;height:40px;border-radius:50%;padding:0;background:white;color:#222;
+ border:1px solid #e6e6e6;box-shadow:0 3px 12px #0002;font-size:0
+}
+#toStart svg{display:none}
+body #toStart:before,#hNext:before,.cmpRail>button:before,.caseTools summary:after,.caseTools span button:before{
+ content:'';display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);vertical-align:middle;margin-right:3px
+}
+body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;margin:5px 0 0}
+#hNext[aria-label^="처음"]:before,.cmpRail>.cmpPrev:before,.caseTools span button:first-child:before{transform:rotate(225deg);margin:0 0 0 3px}
+#profile .caseTools,.caseTools span{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+#profile .caseTools{margin:6px 0 10px}
+.caseTools details{position:relative}
+.caseTools summary{list-style:none;cursor:pointer;padding:10px 4px;font-weight:600}
+.caseTools summary::-webkit-details-marker{display:none}
+.caseTools summary:after{width:7px;height:7px;transform:rotate(135deg);margin:0 0 5px 10px}
+.caseTools details div{position:absolute;left:0;top:100%;background:white;padding:5px;border:1px solid #eee;border-radius:12px;box-shadow:0 5px 20px #0002;z-index:5}
+#profile .caseTools button{padding:0;background:transparent;color:#555;border:none;height:38px;width:34px;font-size:14px}
+#profile .caseTools details button{display:block;width:116px;text-align:left;padding:0 10px;border-radius:8px}
+#profile .caseTools button[aria-pressed=true]{background:#fff5ee;color:#c14c0b}
+.caseTools button[aria-pressed=true]:after{content:'✓';float:right}
+.caseTools span{color:#777;gap:5px}
+.caseTools span strong{color:#f56b1d}
+.caseTools span button:before{width:8px;height:8px;border-width:1.5px 1.5px 0 0}
+.caseTools button:disabled{opacity:.28}
+.adminOpen .adminFilters button.adminDate{margin:0;width:100%;height:44px;border-radius:10px;border:1px solid #e6e7eb;background:#f5f6f8;color:#222;font-size:15px}
+.adminDate:after{content:'⌄';margin-left:6px}
+.adminFilters .adminCal:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);align-items:center;text-align:center;padding:8px;border:1px solid #eee;border-radius:14px;font-size:14px}
+.adminCal b{grid-column:span 5}
+.adminCal span{font-size:12px;color:#777;padding:6px}
+.adminOpen .adminFilters .adminCal button{margin:0;width:100%;height:34px;padding:0;color:#c54b05;border-radius:9px;background:#fff4eb}
+.adminOpen .adminFilters .adminCal button:disabled{background:white;color:#aaa}
+.adminOpen .adminFilters .adminCal button[aria-pressed=true]{color:white;background:#f67423}
+#survey .chooseHospital .bday #typed{background:white;border:1px solid #dedfe1;border-radius:8px;padding-right:50px}
+#survey .chooseHospital .bday #vyDisplay{right:4px;top:0;height:100%;border:0;background:transparent;box-shadow:none}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -1824,11 +1875,17 @@ function directory(){
  document.querySelectorAll('.areas button').forEach((b,i)=>b.setAttribute('aria-pressed',i===area))
  $('.directory').innerHTML=[0,1,3,2,4,5,6].map(i=>area&&area!==(i<5?1:2)?'':'<button onclick="location.hash=\'hospital-'+i+'\'"><span class="tile tile'+i+'">'+brand(i)+'</span><b>'+hospitals[i]+'</b><span class=specialty>'+['희귀유전질환 · 다학제 협진','유전진단 · 난임센터 협진','PGT-M/SR · KTX 접근성','의학유전학센터 · 난임','난임 · 유전진단','영남권 PGT · 난임 진료','유전자 검사 · 난임 상담'][i]+'</span>'+clinicStats(i)+'<em>자세히 보기</em></button>').join('')
 }
+let oldest=false
+const caseTime=c=>Number(JSON.parse(c.metrics).created||c.t)
 function pageNav(n){
- const btn=(i,label,aria)=>'<button aria-label="'+aria+'" '+(i<0||i>=n?'disabled':i===caseIdx?'aria-current="page"':'')+' onclick="caseIdx='+i+';profile()">'+label+'</button>'
- const nums=Array.from({length:n},(_,i)=>i).filter(i=>i===0||i===n-1||Math.abs(i-Math.min(n-2,Math.max(1,caseIdx)))<=1)
- return '<div class=pager>'+btn(caseIdx-1,'‹','이전')+nums.map((i,k)=>(i-nums[k-1]>1?'…':'')+btn(i,i+1,(i+1)+'번 응답')).join('')+btn(caseIdx+1,'›','다음')+'</div>'
+ const labels=['최신순','오래된순']
+ const turn=(step,label)=>'<button aria-label="'+label+' 응답" '+(caseIdx+step<0||caseIdx+step>=n?'disabled':'')+' onclick="caseIdx+='+step+';profile()"></button>'
+ return '<div class="caseTools"><details><summary>'+labels[+oldest]+'</summary><div>'+labels.map((label,i)=>'<button aria-pressed="'+(i===+oldest)+'" onclick="oldest='+!!i+';caseIdx=0;profile()">'+label+'</button>').join('')+'</div></details><span>'+turn(-1,'이전')+'<strong aria-current="page">'+(caseIdx+1)+'</strong> / '+n+turn(1,'다음')+'</span></div>'
 }
+document.addEventListener('click',e=>{
+ const menu=document.querySelector('.caseTools details[open]')
+ if(menu&&!menu.contains(e.target))menu.open=false
+})
 const safeText=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 async function refresh(){
  const id=++seq
@@ -1881,15 +1938,16 @@ function profile(){
  const plots=fields.map((_,i)=>match(String(i))?chart(i,data):'').join('')
  out+=plots?'<div class=topicResult><div class=plots>'+plots+'</div></div>':'<p class=note>항목별 응답이 3건 이상 모이면 통계를 표시해요.</p>'
  }else{
+ pub.sort((a,b)=>(caseTime(a)-caseTime(b))*(oldest?1:-1))
  caseIdx=Math.max(0,Math.min(caseIdx,pub.length-1))
  const c=pub[caseIdx]
  if(!c)out+='<p class=note>이 주제에 공개된 응답이 없어요. 초진 연도가 없는 기록은 전체 연도에서 볼 수 있어요.</p>'
- else out+='<article class=personal><div class=personHead><span class=faceBadge>'+ (faces[JSON.parse(c.metrics).avatar]||'👤')+'</span><div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+(c.rid?'<span class=manageCase><button data-action=edit>편집</button> | <button data-action=delete>삭제</button></span>':'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>Number(k.startsWith('opinion'))-Number(l.startsWith('opinion'))).map(([k,v])=>{
+ else out+=pageNav(pub.length)+'<article class=personal><div class=personHead><span class=faceBadge>'+ (faces[JSON.parse(c.metrics).avatar]||'👤')+'</span><div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+(c.rid?'<span class=manageCase><button data-action=edit>편집</button> | <button data-action=delete>삭제</button></span>':'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>Number(k.startsWith('opinion'))-Number(l.startsWith('opinion'))).map(([k,v])=>{
  if(!match(k))return ''
  if(+k>=65)return '<div class=datum>만족도<b class=rating>★ '+ Number(v).toFixed(1)+'</b></div>';if(k.startsWith('opinion'))return '<div class="datum comment">기타 의견<b>'+safeText(v)+'</b></div>'
  const [i,j]=k.split('_'),f=fields[i]
  return f.opts&&!v?'':'<div class=datum>'+f.name+'<b>'+(f.opts?f.opts[j]:v+f.u)+'</b></div>'
- }).join('')+'</div></article>'+pageNav(pub.length)
+ }).join('')+'</div></article>'
  }
  $('#profile').innerHTML=out+'</div><div class=clinicStrip>'+hospitals.map((name,i)=>'<a href="#hospital-'+i+'" '+(h===i?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'
  const switcher=document.createElement('select')
@@ -2538,7 +2596,7 @@ function savedToast(h,stage,rid,shared){
  const go=action('기록 보러가기 >',async()=>{
  toast.remove();await refresh();location.hash='hospital-'+h;route()
  period='all';categoryIdx=stage;mode=+shared
- caseIdx=Math.max(0,cases.filter(c=>c.h===h&&JSON.parse(c.metrics).stage===stage).findIndex(c=>c.rid===rid))
+ caseIdx=Math.max(0,cases.filter(c=>c.h===h&&JSON.parse(c.metrics).stage===stage).sort((a,b)=>(caseTime(a)-caseTime(b))*(oldest?1:-1)).findIndex(c=>c.rid===rid))
  profile();requestAnimationFrame(()=>$('.responses').scrollIntoView({block:'center'}))
  })
  const close=action('×',()=>toast.remove());close.setAttribute('aria-label','닫기')
@@ -2771,8 +2829,8 @@ $('#manage').onclick=()=>{
  form.after(forgot)
  const filters=document.createElement('section')
  filters.className='adminFilters'
- filters.innerHTML='<section class="adminTabs" aria-label="게시판"><button value=memo aria-pressed=true>메모장</button><button value=survey aria-pressed=false>함께보기</button></section><select aria-label="날짜 선택"><option value="">전체 날짜</option></select><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
- const date=filters.querySelector('select'),name=filters.querySelector('input'),count=filters.querySelector('output')
+ filters.innerHTML='<section class="adminTabs" aria-label="게시판"><button value=memo aria-pressed=true>메모장</button><button value=survey aria-pressed=false>함께보기</button></section><button type=button class=adminDate aria-expanded=false>전체 날짜</button><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
+ const date=filters.querySelector('.adminDate'),name=filters.querySelector('input'),count=filters.querySelector('output')
  const render=()=>{
   const term=name.value.trim().toLowerCase()
   const found=rows.filter(r=>(!date.value||stamp(r.updated)===date.value)&&(r.nickname||'익명').toLowerCase().includes(term))
@@ -2808,20 +2866,55 @@ $('#manage').onclick=()=>{
    list.append(item)
   }
  }
- function updateDates(){
-  const prev=date.value,days=new Set(rows.map(r=>stamp(r.updated)))
-  date.replaceChildren(new Option('전체 날짜',''))
-  for(const day of days)date.add(new Option(day,day))
-  if(days.has(prev))date.value=prev
+ const cal=document.createElement('section')
+ cal.className='adminCal'
+ cal.hidden=true
+ name.after(cal)
+ let days=[],month
+ function choose(value){
+  date.value=value
+  date.textContent=value||'전체 날짜'
+  cal.hidden=true
+  date.setAttribute('aria-expanded','false')
  }
- date.onchange=name.oninput=render
- filters.querySelector('div button').onclick=()=>{date.value=name.value='';render()}
+ function updateDates(){
+  days=[...new Set(rows.map(r=>stamp(r.updated)))].sort()
+  choose(days.includes(date.value)?date.value:'')
+ }
+ function drawMonth(){
+  const y=month.getFullYear(),m=month.getMonth()
+  cal.innerHTML='<button aria-label="이전 달">‹</button><b>'+y+'년 '+(m+1)+'월</b><button aria-label="다음 달">›</button>'
+  cal.firstChild.onclick=()=>{month.setMonth(m-1);drawMonth()}
+  cal.lastChild.onclick=()=>{month.setMonth(m+1);drawMonth()}
+  for(const day of '일월화수목금토')cal.insertAdjacentHTML('beforeend','<span>'+day+'</span>')
+  for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
+   const key=[y,m+1,i].map(v=>String(v).padStart(2,'0')).join('.')
+   const btn=document.createElement('button')
+   btn.type='button'
+   btn.textContent=i
+   btn.disabled=!days.includes(key)
+   btn.setAttribute('aria-pressed',String(key===date.value))
+   if(i===1)btn.style.gridColumnStart=month.getDay()+1
+   btn.onclick=()=>{choose(key);render();date.focus()}
+   cal.append(btn)
+  }
+ }
+ date.onclick=()=>{
+  if(!cal.hidden)return choose(date.value)
+  const [y,m]=(date.value||days.at(-1)||stamp(Date.now())).split('.')
+  month=new Date(+y,m-1,1)
+  drawMonth()
+  cal.hidden=false
+  date.setAttribute('aria-expanded','true')
+ }
+ name.oninput=render
+ filters.querySelector('div button').onclick=()=>{choose('');name.value='';render()}
  async function load(){
   const version=++request
   rows=[]
   list.replaceChildren()
   status.textContent='불러오는 중…'
-  date.value=name.value=''
+  choose('');name.value=''
   date.disabled=name.disabled=true
   count.textContent=''
   try{
