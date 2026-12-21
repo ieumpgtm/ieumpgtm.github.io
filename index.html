@@ -1850,6 +1850,12 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 .consultChart .metricLine+.metricLine{border-top:1px solid #f2f2f2}
 .consultChart .metricLine span{border-left:1px solid #eee;min-width:51px;padding-left:6px}
 .metricScale.costScale i{border-color:#da7942}
+@media(max-width:820px){
+ #write #mine:not(:empty){margin-top:6px}
+ #write #mine .record{padding-block:2px}
+ #write #mine .record>div{min-height:44px;padding-block:8px}
+ #write .explain:has(#mine:not(:empty)) + #survey>.basic:first-child{border-top:0;margin-top:0;padding-top:16px}
+}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
