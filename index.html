@@ -1839,11 +1839,16 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
  #mine .record strong,#mine .record time{font-size:12px}
  #mine .record strong span:before{margin:0 4px}
 }
-.metricNum .averageHint{font-size:13px;color:#949aa4;font-weight:400}
 .peopleSplit{display:flex;gap:5px;margin:6px 0 14px}
 .peopleSplit i{height:10px;border-radius:10px}
 .metricScale.costScale{background:linear-gradient(90deg,#ffca8a,#ffd253 45%,#ff873e)}
 .costScale+.metricRange>div:nth-child(2){color:#e85e12;font-weight:600}
+.metricChoice.consultChart{flex-direction:column;gap:12px}
+.consultChart .metricRing{width:clamp(104px,39%,132px)}
+.consultChart .metricRing b{width:88%;height:88%;font-size:19px;font-weight:700}
+.consultChart>div:last-child{width:100%;flex:none}
+.consultChart .metricLine+.metricLine{border-top:1px solid #f2f2f2}
+.consultChart .metricLine span{border-left:1px solid #eee;min-width:51px;padding-left:6px}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -2076,17 +2081,23 @@ function chart(i,data,samples){
  const fmt=v=>Number(v).toLocaleString('ko',{maximumFractionDigits:2})
  const palette=['#fa792e','#ffc896','#96999f','#dadce0','#ab5123']
  const pct=v=>Math.round(1000*v/n)/10
- const number='<div class="metricNum">'+fmt(avg)+' <span>'+unit+'</span>'+(unit==='만원'&&complete?'':' <span class="averageHint">(평균)</span>')+'</div>'
+ const number='<div class="metricNum">'+fmt(avg)+' <span>'+unit+'</span></div>'
  let body=number
  if(f.opts){
+  const consult=i===6
+  const tones=consult?['#f57827','#ff9a59','#ffbf96','#ffe7d7']:palette
+  const answers=samples.filter(m=>f.opts.some((_,j)=>Number(m[i+'_'+j])===1))
   let end=0
   const segments=f.opts.map((name,j)=>{
    const v=Number(rows.find(x=>x.k===i+'_'+j)?.pct||0),start=end
+   const count=answers.length===+n?answers.filter(m=>Number(m[i+'_'+j])===1).length:null
+   const color=tones[j%tones.length]
    end+=v
-   return {name,v,color:palette[j%palette.length],arc:palette[j%palette.length]+' '+start+'% '+end+'%'}
+   return {name,v,count,color,arc:color+' '+start+'% '+end+'%'}
   })
-  const ring=Math.abs(end-100)<1?'<div class="metricRing" style="background:conic-gradient('+segments.map(s=>s.arc).join(',')+')"><b>'+fmt(Math.max(...segments.map(s=>s.v)))+'%</b></div>':''
-  body='<div class="metricChoice">'+ring+'<div>'+segments.map(s=>'<div class="metricLine"><i style="background:'+s.color+'"></i>'+s.name+'<b>'+fmt(s.v)+'%</b></div>').join('')+'</div></div>'
+  const center=consult?'총 '+n+'건':fmt(Math.max(...segments.map(s=>s.v)))+'%'
+  const ring=Math.abs(end-100)<1?'<div class="metricRing" style="background:conic-gradient('+segments.map(s=>s.arc).join(',')+')"><b>'+center+'</b></div>':''
+  body='<div class="metricChoice'+(consult?' consultChart':'')+'">'+ring+'<div>'+segments.map(s=>'<div class="metricLine"><i style="background:'+s.color+'"></i>'+s.name+(consult&&s.count!==null?'<b>'+s.count+'건</b><span>'+fmt(s.v)+'%</span>':'<b>'+fmt(s.v)+'%</b>')+'</div>').join('')+'</div></div>'
  }else if(i>=65){
   body='<div class="metricNum"><em>★</em> '+Number(avg).toFixed(1)+' <span>/ 5.0</span></div>'
   if(complete){
@@ -2119,7 +2130,7 @@ function chart(i,data,samples){
    body+='<div class="metricBottom"><div class="metricScale'+(unit==='만원'?' costScale':'')+'"><i style="left:'+(min===max?50:Math.min(100,Math.max(0,100*(avg-min)/(max-min))))+'%"></i></div><div class="metricRange">'+[min,avg,max].map((v,j)=>'<div>'+['최소','평균','최대'][j]+'<b>'+fmt(v)+unit+'</b></div>').join('')+'</div></div>'
   }
  }
- return '<div class="metricCard"><div class="metricTitle">'+f.name+'<span>'+n+'건</span></div>'+body+'</div>'
+ return '<div class="metricCard"><div class="metricTitle">'+f.name+(i===6&&body.includes('metricRing')?'':'<span>'+n+'건</span>')+'</div>'+body+'</div>'
 }
 const answerSizes=new ResizeObserver(entries=>{
  for(const {target} of entries)target.fitAnswer()
