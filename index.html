@@ -1281,8 +1281,6 @@ body dialog:is(.sheet:not(.menuDrawer),.picker,.eraseBox) h2{font-size:17px;line
 body dialog:is(.sheet:not(.menuDrawer),.picker,.eraseBox) p{font-size:13px;line-height:1.6}
 body dialog.sheet.unlock>div{display:block;text-align:center}
 body dialog.sheet.unlock>div>button{display:none}
-body dialog.sheet.unlock:before,body dialog.eraseBox:before{content:'';display:block;margin:0 auto 12px;width:42px;height:42px;border-radius:50%;background:#fff1e6 center/21px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ed7118' stroke-width='1.8'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3M12 14v3'/%3E%3C/svg%3E")}
-body dialog.sheet.unlock.deleteMode:before,body dialog.eraseBox:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ed7118' stroke-width='1.8'%3E%3Cpath d='M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'/%3E%3C/svg%3E")}
 body dialog.sheet.unlock form,body dialog.eraseBox form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center}
 body dialog.sheet.unlock form>:not(button){grid-column:1/-1;margin:0;min-width:0}
 body dialog.sheet.unlock form input{font-size:16px;height:42px;border:1px solid #ddd;outline:none}
@@ -1843,11 +1841,20 @@ body #toStart:before{position:static;transform:rotate(-45deg);border-radius:0;ma
 .peopleSplit i{height:10px;border-radius:10px}
 .metricScale.costScale{background:linear-gradient(90deg,#fceadc,#ffc09a 50%,#fc9554)}
 .costScale+.metricRange>div:nth-child(2){color:#ac5225;font-weight:600}
-.metricChoice.consultChart{flex-direction:column;gap:12px}
-.consultChart .metricRing{width:clamp(104px,39%,132px)}
-.consultChart .metricRing b{width:88%;height:88%;align-content:center;gap:3px;font-size:24px;line-height:1.15;font-weight:700}
+.metricChoice.consultChart{flex-direction:row;gap:clamp(9px,4cqw,16px)}
+.consultChart .metricRing{width:clamp(62px,28%,94px);flex:none}
+.consultChart .metricRing b{width:88%;height:88%;align-content:center;gap:1px;font-size:20px;line-height:1.15;font-weight:700}
 #profile .consultChart .metricRing b small{font-size:12px;font-weight:500;color:#72757b;letter-spacing:0}
-.consultChart>div:last-child{width:100%;flex:none}
+.consultChart>div:last-child{width:auto;min-width:0;flex:1}
+.consultChart .metricLine{gap:5px;font-size:13px}
+.consultChart .metricLine b{white-space:nowrap}
+@container(max-width:310px){
+ .consultChart .metricLine{font-size:12px;gap:4px}
+ .consultChart .metricLine i{width:6px;height:6px}
+ .metricChoice.consultChart .metricLine span{min-width:36px;padding-left:3px}
+ #profile .consultChart .metricRing b small{font-size:10px}
+}
+@media(max-width:820px){.metricGrid{gap:12px}.metricGrid .metricCard{gap:12px}}
 .consultChart .metricLine+.metricLine{border-top:1px solid #f2f2f2}
 .consultChart .metricLine span{border-left:1px solid #eee;min-width:51px;padding-left:6px}
 .metricScale.costScale i{border-color:#eb7225}
@@ -2204,6 +2211,9 @@ function profile(){
  if(!options.includes(period))period='all'
  const all=period==='all',r=all?summary.find(x=>x.h===h):ys.find(x=>x.y===period)
  const data=(all?stats:annual).filter(x=>x.h===h&&(all||x.y===period))
+ const formIds=Array.from(document.querySelectorAll('#questions [id^="field"], #prescription'),el=>el.id==='prescription'?59:Number(el.id.slice(5)))
+ const order=[...new Set([...formIds.filter(Number.isInteger),...fields.keys()])]
+ const rank=k=>k.startsWith('opinion')?order.length:order.indexOf(Number(k.split('_')[0]))
  const match=(k,group=categoryIdx)=>{if(k==='opinion'+group)return true;const i=+k.split('_')[0];return fields[i]&&!omit.includes(i)&&topicOf(i===59?4:fields[i].g)===group}
  const pub=cases.filter(x=>x.h===h&&Object.keys(JSON.parse(x.metrics)).some(k=>match(k)))
  const english=['Seoul National University Hospital','Severance Hospital','CHA Fertility Center Seoul Station','Asan Medical Center','Hamchoon Women’s Clinic','CHA Fertility Center Daegu','Miracle Fertility Clinic']
@@ -2216,8 +2226,7 @@ function profile(){
  if(!mode&&!all&&!r)out+='<p class=note>'+period+'년에 초진을 받은 기록이 아직 없어요.</p>'
  else if(!mode){
  const samples=pub.filter(c=>all||c.y===period).map(c=>JSON.parse(c.metrics))
- const order=[0,6,3,2,4]
- const plots=fields.map((_,i)=>i).sort((a,b)=>(order.includes(a)?order.indexOf(a):a+5)-(order.includes(b)?order.indexOf(b):b+5)).map(i=>match(String(i))?chart(i,data,samples):'').join('')
+ const plots=order.map(i=>match(String(i))?chart(i,data,samples):'').join('')
  out+=plots?'<div class=topicResult><div class=metricGrid>'+plots+'</div></div>':'<p class=note>항목별 응답이 3건 이상 모이면 통계를 표시해요.</p>'
  }else{
  pub.sort((a,b)=>(caseTime(a)-caseTime(b))*(oldest?1:-1))
@@ -2225,7 +2234,7 @@ function profile(){
  const start=desktopCases.matches?caseIdx-caseIdx%4:caseIdx
  const c=pub[start]
  if(!c)out+='<p class=note>이 주제에 공개된 응답이 없어요.</p>'
- else out+=pageNav(pub.length)+'<div class=responseGrid>'+pub.slice(start,start+(desktopCases.matches?4:1)).map((c,i)=>'<article class=personal data-topic="'+categoryIdx+'" data-index='+(start+i)+'><div class=personHead><span class=faceBadge>'+ (faces[JSON.parse(c.metrics).avatar]||'👤')+'</span><div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+responseScore(c)+(c.rid?recordMenu():'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>Number(k.startsWith('opinion'))-Number(l.startsWith('opinion'))).map(([k,v])=>{
+ else out+=pageNav(pub.length)+'<div class=responseGrid>'+pub.slice(start,start+(desktopCases.matches?4:1)).map((c,i)=>'<article class=personal data-topic="'+categoryIdx+'" data-index='+(start+i)+'><div class=personHead><span class=faceBadge>'+ (faces[JSON.parse(c.metrics).avatar]||'👤')+'</span><div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+responseScore(c)+(c.rid?recordMenu():'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>rank(k)-rank(l)).map(([k,v])=>{
  if(!match(k))return ''
  if(+k>=65)return '';if(k.startsWith('opinion'))return '<div class="datum comment"><span>기타의견</span><b>'+safeText(v)+'</b></div>'
  const [i,j]=k.split('_'),f=fields[i]
