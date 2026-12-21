@@ -3086,7 +3086,6 @@ function loadRecord(auth,{data,h,t,topic}){
  }catch{alert('이 기록을 불러오지 못했어요. 다시 확인해 주세요.')}
 }
 const deck=$('#notes'),wideNotes=$('#expandNotes')
-if(noteMobile.matches){deck.classList.add('expanded');wideNotes.setAttribute('aria-pressed','true');wideNotes.setAttribute('aria-label','가로형 보기')}
 wideNotes.onclick=()=>{
  const grid=deck.classList.toggle('expanded')
  wideNotes.setAttribute('aria-label',grid?'가로형 보기':'모아보기')
