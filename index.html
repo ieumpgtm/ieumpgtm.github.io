@@ -2025,7 +2025,7 @@ body main #profile :is(.contact h1,.responses h2),body main #survey h2.basic,bod
 }
 body main :is(#guide li,.rules,.aidPanel) h3,body main #memo #notes .paperTitle,
 body main #hRail .directory button>b{font-size:var(--item-size)!important;font-weight:600!important;line-height:1.45}
-body main :is(.process,.explain,.overview,.aidPanel,.compare,.contact) p,
+body main :is(.process,.explain,.overview,.aidPanel,.compare,.contact) p:not(:where(.process article>div>p)),
 body main #memo #notes .paper p,body main #faq #fqAnswers :is(summary,.fqAnswer){
  font-size:var(--copy-size)!important;font-weight:400;line-height:1.5
 }
@@ -2033,10 +2033,9 @@ body main #hRail .directory button :is(.specialty,.summaryLine),body main #memo 
 body main #faq #fqAnswers summary small,body main #profile .contact small{
  font-size:var(--caption-size);font-weight:450;line-height:1.5
 }
-body main :is(.overview,.process,.explain,.aidPanel) :is(h1,h2)+p{margin-top:var(--list-gap)}
+body main :is(.overview,.explain,.aidPanel) :is(h1,h2)+p{margin-top:var(--list-gap)}
 body main #faq .fqBox h1,body main #profile .responses h2{margin-bottom:var(--list-gap)}
 body main #guide li p,body main #policy .overview p{font-size:var(--copy-size)!important;font-weight:400}
-body main section .hero article p{font-size:var(--copy-size)!important}
 @media(max-width:820px){body main section .hero article p{font-size:13px!important}}
 body main #startPage h2{font-size:var(--section-size);line-height:1.4}
 #clinicPicker{display:none}
