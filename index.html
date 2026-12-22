@@ -2188,7 +2188,7 @@ body main .hero:has(.art) article button:not(.cta):after{content:"  ›";color:#
  #results .hero.shared .art.play{overflow:visible}
  #results .hero.shared .art.play img{max-width:252px;margin:auto;scale:1.16;translate:-7% 0}
 }
-body main .mono.m0{background:linear-gradient(155deg,#1b62ae,#429be1);color:white}
+body main .mono.m0{background:#ebeff5;color:#354966}
 #comparisonBody a.hospitalSite{color:#2369ab;overflow-wrap:anywhere}
 body main #hRail .directory:not(.expanded) button em{display:flex;align-items:center;justify-content:space-between;background:white;color:#515966;border:0;border-top:1px solid #eef0f2;border-radius:0;padding:11px 2px 0 0}
 #hRail .directory:not(.expanded) button em:after{content:"";width:6px;height:6px;border:solid #9198a1;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
@@ -2198,6 +2198,21 @@ body main #hRail .directory:not(.expanded) button em{display:flex;align-items:ce
  body main #hRail .directory:not(.expanded) button{flex:0 0 calc((100% - 20px)/2.5);min-width:0;padding:clamp(8px,2.6vw,14px)}
  body main #hRail .directory:not(.expanded) button b{font-size:clamp(11px,3.25vw,14px)!important;letter-spacing:-.065em}
  body main #hRail .directory:not(.expanded) button :is(em,.summaryLine,.specialty){font-size:clamp(10.5px,2.95vw,12px)!important}
+}
+body main section .hero.shared + .clinicIntro{margin:26px 0 4px!important}
+body main section .clinicIntro + .areaTop{margin-top:4px}
+#profile .contact.clinicSummary{padding:18px;display:block;text-align:left}
+.clinicSummary .summaryHead{display:flex;gap:11px;align-items:center}
+#profile .clinicSummary .summaryHead h1{font-size:clamp(15px,4vw,19px);margin:0;word-break:keep-all;letter-spacing:-.05em}
+.summaryAbbr{font-size:12px;color:#868d99;letter-spacing:.025em;margin-top:5px}
+.summaryTag{align-self:flex-start;margin-left:auto;white-space:nowrap;color:#bb581f;background:#fff3ea;padding:6px 10px;font-size:11px;font-weight:600;border-radius:30px}
+.summaryFeature{margin-top:16px;font-size:14px;line-height:1.5;word-break:keep-all}
+#profile .clinicSummary .clinicDetails{border-top:1px solid #eceef1;margin:18px 0 0;padding-top:18px;gap:8px 16px}
+#profile .clinicSummary .clinicDetails :is(p,a.clinicTel){margin:0;font-size:12px;letter-spacing:-.035em}
+@media(max-width:370px){
+ #profile .contact.clinicSummary{padding:14px}
+ .clinicSummary .summaryHead{gap:7px}
+ .summaryTag{padding:5px 6px;font-size:10px}
 }
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
@@ -2449,6 +2464,29 @@ function clinicStats(i){
  const rating=score?'★ '+score+' ('+count.toLocaleString('ko')+')':'평점 집계 중'
  return '<span class=summaryLine>'+rating+'</span>'
 }
+const hospitalRows=[
+ [0,'SNUH','희귀유전질환 · 다학제 협진 · 임상 경험',
+ ['희귀유전질환 진단과 맞춤형 검사 설계','여러 진료과가 참여하는 상담','검사 이후 산전 관리 연계'],
+ 'https://www.snuh.org/'],
+ [1,'SEVERANCE','유전상담 · 희귀질환 · 다학제 협진',
+ ['착상 전 유전진단 클리닉','임상유전과·산부인과·진단검사의학과 협진','소아와 성인의 희귀유전질환 진료'],
+ 'https://sev.severance.healthcare/sev/index.do'],
+ [3,'AMC','의학유전학 · 산전진단 · 연계 진료',
+ ['의학유전학센터 운영','난임클리닉의 착상 전 유전검사','산전진단과 유전질환 전문 진료 연계'],
+ 'https://www.amc.seoul.kr/'],
+ [2,'CHA · 서울역','난임 진료 · PGT · KTX 접근성',
+ ['PGT-M과 임상유전학 분야 의료진','PGT-A·PGT-M·PGT-SR 진료','서울역과 가까워 KTX로 방문하기 편리'],
+ 'https://seoul.chamc.co.kr/'],
+ [4,'HAMCHOON','유전진단 · 산전진단 · 난임 진료',
+ ['난임과 유전진단 상담','태아 이상 여부를 확인하는 산전진단'],
+ 'http://www.hamchoon.com/'],
+ [5,'CHA · 대구','영남권 · PGT · 난임 진료',
+ ['PGT-M 분야 의료진','PGT-A·PGT-M·PGT-SR 진료','대구·경북 지역에서 방문하기 편리'],
+ 'https://daegu.chamc.co.kr/'],
+ [6,'MIRACLE','영남권 · 유전자 검사 연계',
+ ['난임 진료와 착상 전 유전검사 상담','대구 도심에서 난임 진료와 검사 상담 가능'],
+ 'https://www.miracle-i.com/']
+ ]
 const clinicOrder=[0,1,3,2,4,5,6]
 let compared=0
 const monograms=['SNU','SV','CHA','AMC','HC','CHA','MR']
@@ -2662,8 +2700,13 @@ function profile(){
  const rank=k=>k.startsWith('opinion')?order.length:order.indexOf(Number(k.split('_')[0]))
  const match=(k,group=categoryIdx)=>{if(k==='opinion'+group)return true;const i=+k.split('_')[0];return fields[i]&&!omit.includes(i)&&topicOf(i===59?4:fields[i].g)===group}
  const pub=cases.filter(x=>x.h===h&&(all||x.y===period)&&Object.keys(JSON.parse(x.metrics)).some(k=>match(k)))
- const english=['Seoul National University Hospital','Severance Hospital','CHA Fertility Center Seoul Station','Asan Medical Center','Hamchoon Women’s Clinic','CHA Fertility Center Daegu','Miracle Fertility Clinic']
- let out='<div class=contact><div class=clinicBrand>'+brand(h)+'<span>'+(h===6?'난임 · 여성의학 전문':['종로 · 대학병원','신촌 · 대학병원','서울역 · 난임','잠실 · 종합병원','서초 · 난임','대구 · 난임'][h])+'</span></div><h1>'+hospitals[h]+'</h1><small>'+english[h]+'</small><div class=clinicDetails><p><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 23Q3 13 3 10a9 9 0 1 1 18 0Q21 13 12 23M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>'+address+'</p><a class=clinicTel href="tel:'+tel+'"><svg viewBox="0 0 24 24"><path d="M6 2l4 5-3 3q2 5 7 7l3-3 5 4-2 4C10 22 2 14 2 4Z"/></svg>'+tel+'</a></div></div>'
+ const [,abbr,feature]=hospitalRows.find(row=>row[0]===h)
+ const tag=(h===6?'난임 · 여성의학 전문':['종로 · 대학병원','신촌 · 대학병원','서울역 · 난임','잠실 · 종합병원','서초 · 난임','대구 · 난임'][h])
+ let out=`<div class="contact clinicSummary">
+ <div class="summaryHead"><b class="mono m${h}">${monograms[h]}</b>
+ <div><h1>${hospitals[h]}</h1><div class="summaryAbbr">${abbr}</div></div>
+ <span class="summaryTag">${tag}</span></div>
+ <div class="summaryFeature">${feature}</div>`+'<div class=clinicDetails><p><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 23Q3 13 3 10a9 9 0 1 1 18 0Q21 13 12 23M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>'+address+'</p><a class=clinicTel href="tel:'+tel+'"><svg viewBox="0 0 24 24"><path d="M6 2l4 5-3 3q2 5 7 7l3-3 5 4-2 4C10 22 2 14 2 4Z"/></svg>'+tel+'</a></div></div>'
  out+='<div class=responses>'+problem+'<h2>기록모아</h2>'
  const buttons=(names,variable,val)=>'<div class=tabRow>'+names.map((n,j)=>'<button aria-pressed="'+(val===j)+'" onclick="'+variable+'='+j+';caseIdx=0;profile()">'+n+'</button>').join('')+'</div>'
  out+='<div class=responseSwitch>'+buttons(['전체응답','개별응답'],'mode',mode)+'</div>'
@@ -3297,29 +3340,6 @@ document.querySelectorAll('.hero article').forEach(article=>{
  row.append(...buttons);article.append(row)
 })
 
-const hospitalRows=[
- [0,'SNUH','희귀유전질환 · 다학제 협진 · 임상 경험',
- ['희귀유전질환 진단과 맞춤형 검사 설계','여러 진료과가 참여하는 상담','검사 이후 산전 관리 연계'],
- 'https://www.snuh.org/'],
- [1,'SEVERANCE','유전상담 · 희귀질환 · 다학제 협진',
- ['착상 전 유전진단 클리닉','임상유전과·산부인과·진단검사의학과 협진','소아와 성인의 희귀유전질환 진료'],
- 'https://sev.severance.healthcare/sev/index.do'],
- [3,'AMC','의학유전학 · 산전진단 · 연계 진료',
- ['의학유전학센터 운영','난임클리닉의 착상 전 유전검사','산전진단과 유전질환 전문 진료 연계'],
- 'https://www.amc.seoul.kr/'],
- [2,'CHA · 서울역','난임 진료 · PGT · KTX 접근성',
- ['PGT-M과 임상유전학 분야 의료진','PGT-A·PGT-M·PGT-SR 진료','서울역과 가까워 KTX로 방문하기 편리'],
- 'https://seoul.chamc.co.kr/'],
- [4,'HAMCHOON','유전진단 · 산전진단 · 난임 진료',
- ['난임과 유전진단 상담','태아 이상 여부를 확인하는 산전진단'],
- 'http://www.hamchoon.com/'],
- [5,'CHA · 대구','영남권 · PGT · 난임 진료',
- ['PGT-M 분야 의료진','PGT-A·PGT-M·PGT-SR 진료','대구·경북 지역에서 방문하기 편리'],
- 'https://daegu.chamc.co.kr/'],
- [6,'MIRACLE','영남권 · 유전자 검사 연계',
- ['난임 진료와 착상 전 유전검사 상담','대구 도심에서 난임 진료와 검사 상담 가능'],
- 'https://www.miracle-i.com/']
- ]
 function clinicTag(h){
  return '<small class="hospitalKind">'+([0,1,3].includes(h)?'상급종합':'전문의원')+'</small>'
 }
