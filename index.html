@@ -972,7 +972,7 @@ dialog.menuDrawer{
   font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.035em;color:#262628
  }
  #write .explain h1{margin:0 0 8px}
- #write .explain p,main section article>p,main .process #guide li p,main .rules p,main .compare>p,#aid .aidAmounts p,#aid .aidInfo li,#aid .aidSteps p,#memo #notes .paper p{
+ #write .explain p,main section article>p,main .process #guide li p,main .rules p,main .compare>p,main .clinicHint,#aid .aidAmounts p,#aid .aidInfo li,#aid .aidSteps p,#memo #notes .paper p{
   font-size:14px;font-weight:400;line-height:1.55;color:#626266;letter-spacing:-.02em
  }
  #write .explain p{margin:0}
@@ -1073,10 +1073,10 @@ main section .hero article .heroBtns,#results .hero.shared article .heroBtns,#ai
   font-family:inherit;font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.035em;color:#262628;margin:0
  }
  main #policy .overview h2,main .process article h2{margin-top:8px}
- main :is(#policy .overview>div>p,.process article>div>p,.compare>p,#write .explain p,#aid .aidInfo li,#aid .aidAmounts>p,#aid .aidSteps p){
+ main :is(#policy .overview>div>p,.process article>div>p,.compare>p,.clinicHint,#write .explain p,#aid .aidInfo li,#aid .aidAmounts>p,#aid .aidSteps p){
   font-family:inherit;font-size:14px;font-weight:400;line-height:1.55;letter-spacing:-.02em;color:#626266
  }
- main :is(#policy .overview>div>p,.process article>div>p,.compare>p,#write .explain p,#aid .aidInfo ul,#aid .aidAmounts>h2+p,#aid .aidSteps){margin-top:8px}
+ main :is(#policy .overview>div>p,.process article>div>p,.compare>p,.clinicHint,#write .explain p,#aid .aidInfo ul,#aid .aidAmounts>h2+p,#aid .aidSteps){margin-top:8px}
 }
 @media(max-width:820px){
  main :is(#policy .overview,.process article)>div>small{display:block;line-height:1.5;letter-spacing:-.02em;margin-bottom:8px}
@@ -2032,7 +2032,7 @@ body main #profile :is(.contact h1,.responses h2),body main #survey h2.basic,bod
 }
 body main :is(#guide li,.rules,.aidPanel) h3,body main #memo #notes .paperTitle,
 body main #hRail .directory button>b{font-size:var(--item-size)!important;font-weight:600!important;line-height:1.45}
-body main :is(.process,.explain,.overview,.aidPanel,.compare,.contact) p:not(:where(.process article>div>p)),
+body main .clinicHint,body main :is(.process,.explain,.overview,.aidPanel,.compare,.contact) p:not(:where(.process article>div>p)),
 body main #memo #notes .paper p,body main #faq #fqAnswers :is(summary,.fqAnswer){
  font-size:var(--copy-size)!important;font-weight:400;line-height:1.5
 }
@@ -2159,7 +2159,7 @@ body main #hRail .expanded button:after{content:"";position:absolute;right:22px;
 body main .compare{background:transparent;padding:0;box-shadow:none;border:0}
 body main .compareTop button{display:none}
 body main .compareTop span{color:#687280;font-weight:600}
-body main .compare>p{font-size:13px;color:#505966;margin:8px 0 15px}
+body main .clinicHint,body main .compare>p{font-size:13px;color:#505966;margin:8px 0 15px}
 #comparisonBody{padding:20px;border-radius:22px;background:white;margin-top:14px;color:#191f28;font-size:13px;touch-action:pan-y pinch-zoom}
 #comparisonBody :is(a,button){display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;text-align:left}
 .compareLink{padding-bottom:16px;margin-bottom:0}
@@ -2207,7 +2207,7 @@ body main #hRail .directory:not(.expanded) button em{display:flex;align-items:ce
  body main #hRail .directory:not(.expanded) button :is(em,.summaryLine,.specialty){font-size:clamp(10.5px,2.95vw,12px)!important}
 }
 body main section .hero.shared + .clinicIntro{margin:26px 0 4px!important}
-body main section .clinicIntro + .areaTop{margin-top:4px}
+body main section .clinicHint + .areaTop{margin-top:4px}
 #profile .contact.clinicSummary{padding:18px;display:block;text-align:left}
 .clinicSummary .summaryHead{display:flex;gap:11px;align-items:center}
 #profile .clinicSummary .summaryHead h1{font-size:clamp(15px,4vw,19px);margin:0;word-break:keep-all;letter-spacing:-.05em}
@@ -2437,6 +2437,7 @@ dialog.adminOpen article button.readMemo{background:none;padding:6px 0 0;color:#
 dialog.adminOpen article button.readMemo:not([hidden]){display:block}
 dialog.sheet.faqEditor input[type=url]{width:100%;margin:6px 0 0;border:none;border-radius:10px;padding:11px;background:#f3f5f7;color:#23252a;font:400 16px/1.45 P,sans-serif}
 :is(#faq,#faqDock) a.faqReference{display:block;margin-top:14px;font-size:13px;font-weight:600;color:#b9470a;overflow-wrap:anywhere}
+body main .clinicIntro #expandHosp{padding-block:0;min-height:0;height:auto}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -2468,7 +2469,7 @@ dialog.sheet.faqEditor input[type=url]{width:100%;margin:6px 0 0;border:none;bor
 <path fill="#f6c8a5" d="M88 152V118H124V152ZM106 118V152M24 152H196"/>
 <path d="M174 112Q146 88 146 69a28 28 0 0 1 56 0Q202 88 174 112Z"/>
 <path fill="#f25c2a" stroke="none" d="M174 86Q150 68 163 60Q169 57 174 63Q180 56 186 61Q197 70 174 86Z"/></svg></div></div>
-<div class=clinicIntro><h2>진행병원</h2><button id=expandHosp aria-expanded="false" aria-controls=hRail>전체보기</button></div><div class=areaTop><div class=areas role=group aria-label="진행병원 지역"><button aria-pressed=true>전국</button><button aria-pressed=false>수도권</button><button aria-pressed=false>지방</button></div></div><div id=hRail><div class=directory></div><button id=hNext aria-label="다음 병원">❯</button></div></section>
+<div class=clinicIntro><h2>진행병원</h2><button id=expandHosp aria-expanded="false" aria-controls=hRail>전체보기</button></div><p class=clinicHint>‘자세히 보기’를 눌러 병원별 기록을 확인해 보세요.</p><div class=areaTop><div class=areas role=group aria-label="진행병원 지역"><button aria-pressed=true>전국</button><button aria-pressed=false>수도권</button><button aria-pressed=false>지방</button></div></div><div id=hRail><div class=directory></div><button id=hNext aria-label="다음 병원">❯</button></div></section>
 <section hidden><div id=results></div><article class=survey id=write><div class=explain><h1>경험 기록하기</h1><p>한 병원에서 경험한 한 회차를 기준으로 작성해 주세요. 아는 항목만 입력하고, 모르는 금액은 비워 두세요.</p>
 <div id=mine></div></div><form id=survey><h2 class=basic>기본정보</h2><div class=chooseHospital><label id=nicknameLabel>닉네임 <small aria-label="필수">*</small></label><div id=nicknameField role=group aria-label="닉네임"></div><label for=where>진행병원 <small aria-label="필수">*</small></label><select required id=where></select><label for=typed>초진일자 <small>선택</small></label><div class=bday><input type=text id=typed inputmode=numeric placeholder="YYYY / MM / DD" maxlength=14><button type=button id=vyDisplay class=dateDisplay aria-label="달력 열기" aria-haspopup=dialog><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18"/></svg></button><select id=vy aria-label="초진 연도"></select><select id=vm aria-label="초진 월"></select><select id=vd aria-label="초진 일"></select><input type=hidden id=firstVisit></div></div><h2 class=basic id=choiceTitle>항목</h2><div id=choices role=group aria-labelledby=choiceTitle></div><div id=questions></div><div class=feedback><div class=countLine><label for=opinion>기타 의견</label><output id=chars for=opinion>0/200</output></div><textarea id=opinion rows=4 maxlength=200 placeholder="경험을 자유롭게 남겨 주세요. 실명, 연락처, 질환명 등 개인정보는 적지 마세요."></textarea></div><div id=stars role=group aria-label="만족도"><b>만족도</b><span></span><output></output></div>
 <label id=pinLabel><span>내 기록 비밀번호 (4자리) <b aria-label="필수">*</b></span><input id=pin type=password inputmode=numeric required pattern="[0-9]{4}" maxlength=4 autocomplete=new-password placeholder="숫자 4자리"><small>편집·삭제할 때 필요해요. 잊어버리면 복구할 수 없어요.</small></label><div id=agreements>
@@ -2804,7 +2805,7 @@ function directory(){
 let oldest=false
 const caseTime=c=>Number(JSON.parse(c.metrics).created||c.t)
 const desktopCases=matchMedia('(min-width:821px)')
-desktopCases.addEventListener('change',()=>{if(current>=0&&mode&&document.querySelector('#profile .personal'))profile()})
+desktopCases.addEventListener('change',()=>{if(current>=0&&!mode&&document.querySelector('#profile .personal'))profile()})
 function scrollCases(){document.querySelector(".caseTools").scrollIntoView({block:"center"})}
 function responsePages(n){
  const total=Math.ceil(n/4),page=Math.floor(caseIdx/4)+1
@@ -3002,12 +3003,12 @@ function profile(){
  <div class="summaryFeature">${feature}</div>`+'<div class=clinicDetails><p><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 23Q3 13 3 10a9 9 0 1 1 18 0Q21 13 12 23M9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>'+address+'</p><a class=clinicTel href="tel:'+tel+'"><svg viewBox="0 0 24 24"><path d="M6 2l4 5-3 3q2 5 7 7l3-3 5 4-2 4C10 22 2 14 2 4Z"/></svg>'+tel+'</a></div></div>'
  out+='<div class="clinicIntro recordsHeading"><h2>기록모아</h2></div><div class=responses>'+problem+'<h2>기록모아</h2>'
  const buttons=(names,variable,val)=>'<div class=tabRow>'+names.map((n,j)=>'<button aria-pressed="'+(val===j)+'" onclick="'+variable+'='+j+';caseIdx=0;profile()">'+n+'</button>').join('')+'</div>'
- out+='<div class=responseSwitch>'+buttons(['전체응답','개별응답'],'mode',mode)+'</div>'
+ out+='<div class=responseSwitch>'+buttons(['개별응답','전체응답'],'mode',mode)+'</div>'
  out+=buttons(topics.map(x=>x[0]),'categoryIdx',categoryIdx)
- const yearSelect='<select class=period aria-label="초진 연도 선택" onchange="period=this.value;caseIdx=0;profile()"><option value="all">'+(mode?'전체연도':'전체 연도')+'</option>'+options.map(y=>'<option value="'+y+'" '+(y===period?'selected':'')+'>'+y+'년</option>').join('')+'</select>'
- if(!mode)out+='<div class=periodLine>'+yearSelect+'</div>'
- if(!mode&&!all&&!r)out+='<p class=note>'+period+'년에 초진을 받은 기록이 아직 없어요.</p>'
- else if(!mode){
+ const yearSelect='<select class=period aria-label="초진 연도 선택" onchange="period=this.value;caseIdx=0;profile()"><option value="all">'+(!mode?'전체연도':'전체 연도')+'</option>'+options.map(y=>'<option value="'+y+'" '+(y===period?'selected':'')+'>'+y+'년</option>').join('')+'</select>'
+ if(mode)out+='<div class=periodLine>'+yearSelect+'</div>'
+ if(mode&&!all&&!r)out+='<p class=note>'+period+'년에 초진을 받은 기록이 아직 없어요.</p>'
+ else if(mode){
  const samples=pub.map(c=>JSON.parse(c.metrics))
  const plots=order.map(i=>match(String(i))?chart(i,data,samples):'').join('')
  out+=plots?'<div class=topicResult><div class=metricGrid>'+plots+'</div></div>':'<p class=note>항목별 응답이 3건 이상 모이면 통계를 표시해요.</p>'
@@ -3765,7 +3766,7 @@ function savedToast(h,stage,rid,shared){
  toast.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#079171"/><path d="M7 12l3.3 3.3L17 8.7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>'+hospitals[h]+' 기록을 저장했어요</span>'
  const go=action('기록 보러가기',async()=>{
  toast.remove();await refresh();location.hash='hospital-'+h;route()
- period='all';categoryIdx=stage;mode=+shared
+ period='all';categoryIdx=stage;mode=Number(!shared)
  caseIdx=Math.max(0,cases.filter(c=>c.h===h&&JSON.parse(c.metrics).stage===stage).sort((a,b)=>(caseTime(a)-caseTime(b))*(oldest?1:-1)).findIndex(c=>c.rid===rid))
  profile();requestAnimationFrame(()=>$('.responses').scrollIntoView({block:'center'}))
  })
