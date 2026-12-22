@@ -2049,6 +2049,18 @@ body main #startPage h2{font-size:var(--section-size);line-height:1.4}
  body main .process>p.note{font-size:clamp(10px,3.1vw,12px)!important;letter-spacing:-.035em}
  body main #policy .rules h3{font-size:16px!important}
 }
+body dialog.sheet.menuDrawer{width:100%;max-width:100%;padding-inline:24px;background:white;overflow-y:auto;border:0}
+.menuDrawer>div:first-child{z-index:1}
+.menuDrawer>div:first-child button{display:grid;place-items:center;width:44px;height:44px;margin-left:-12px;color:#191a1c;background:none;padding:0;border:0}
+.menuDrawer .menuQuick{display:flex;align-items:center;min-height:46px;background:#f3f3f5;border-radius:12px;margin:4px 0 10px}
+.menuDrawer .menuQuick button{display:flex;align-items:center;justify-content:center;gap:7px;width:50%;padding:0;background:none;border:none;font-size:14px;font-weight:530;color:#505258;min-height:46px;letter-spacing:-.03em}
+.menuQuick:before{content:'';order:1;height:24px;width:1px;background:#e3e4e7}
+.menuQuick button:last-child{order:2}
+.menuQuick svg{width:17px;height:17px}
+body .menuDrawer .navGroup{display:block;padding:0 0 15px;border-color:#f1f2f4}
+body .menuDrawer .navGroup h3{display:flex;align-items:center;min-height:41px;font-size:13px!important;font-weight:405!important;color:#797a7b;letter-spacing:-.025em;margin:0}
+body .menuDrawer .navGroup button{width:100%;gap:12px;min-height:52px;font-size:17px;font-weight:580;letter-spacing:-.025em;color:#343537;background:none;border:0}
+body .menuDrawer .navGroup svg{width:30px;height:30px;box-sizing:border-box;padding:7px;border-radius:9px;background:#f3f3f5}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -2676,8 +2688,8 @@ function pick(n){
  updateRate()
 }
 pick(0)
-async function openRecords(){
- if(!$('#where').value&&!stats.length){await refresh();if(location.hash!=='#survey'&&startPage.hidden)return}
+async function openRecords(useCached=false){
+ if(!useCached&&!$('#where').value&&!stats.length){await refresh();if(location.hash!=='#survey'&&startPage.hidden)return}
  const h=$('#where').value||stats.find(row=>row.n>=3)?.h||0
  window.addEventListener('hashchange',()=>{
   if(current!==Number(h))return
@@ -3383,27 +3395,44 @@ $('#menuOpen').onclick=()=>{
  const d=pop('전체 메뉴')
  d.classList.add('menuDrawer');d.setAttribute('aria-label','전체 메뉴')
  d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()}
- const icons=menuIcons
+ const art=["<svg viewBox=\"0 0 24 24\" fill=\"#8a8d94\"><path d=\"M2 12h5v10H2zM10 7h5v15h-5zM18 2h5v20h-5z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#8a8d94\"><path d=\"M1 13Q1 1 12 1T23 13v3q0 4-6 4l-4 3h-4v-2h4l4-3v-7h3Q19 4 12 4T4 11h3v9Q0 20 1 13\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#518eea\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 1C5 13 19 11 19 23M19 1C19 13 5 11 5 23M6 4H18M8 8H16M8 16H16M6 20H18\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#fa8275\"><path d=\"M1 8H7L19 2V20L7 14H6L9 22H5L2 14H1ZM21 9H24V13H21Z\"/><path fill=\"white\" d=\"\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#31bfaa\"><path d=\"M1 9H5V2H19V9H23V22H1Z\"/><path fill=\"white\" d=\"M11 4H13V6H15V8H13V10H11V8H9V6H11ZM9 16H15V22H9Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#4689ef\"><path d=\"M2 12h5v10H2zM10 7h5v15h-5zM18 2h5v20h-5z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#518eea\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 1C5 13 19 11 19 23M19 1C19 13 5 11 5 23M6 4H18M8 8H16M8 16H16M6 20H18\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#36bea7\"><path d=\"M2 6H22Q24 6 24 9V20Q24 22 21 22H3Q0 22 0 20V9Q0 6 2 6M7 6V2H17V6H15V4H9V6\"/><path fill=\"white\" d=\"M10 9H14V12H17V16H14V19H10V16H7V12H10Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#4eb6dc\"><path d=\"M17 14L24 21L21 24L14 17A9 9 0 1 1 17 14\"/><path fill=\"white\" d=\"M15 10A5 5 0 1 1 5 10A5 5 0 1 1 15 10\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ff8d73\"><path d=\"M12 22C-12 6 6 -4 12 6C18 -4 36 6 12 22\"/><path fill=\"white\" d=\"\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ffc244\"><path d=\"M2 16L17 1L23 7L8 22L1 23Z\"/><path fill=\"white\" d=\"M13 5L15 3L21 9L19 11Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ee9145\"><path d=\"M4 2H20V22H4Z\"/><path fill=\"white\" d=\"M7 7H17V9H7ZM7 12H17V14H7ZM7 17H14V19H7Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ff983c\"><path d=\"M1 5L18 1V5H23V21H1Z\"/><path fill=\"white\" d=\"M15 11H23V16H15Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#9766da\"><path d=\"M2 4H6V1H8V4H16V1H18V4H22V22H2Z\"/><path fill=\"white\" d=\"M5 10H19V19H5Z\"/></svg>"]
+ d.querySelector('h2').remove()
+ d.querySelector('button').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ function entry(label,id,go){
+  const button=action(label,()=>{d.close();go()})
+  button.insertAdjacentHTML('afterbegin',art[id])
+  button.firstChild.setAttribute('aria-hidden','true')
+  return button
+ }
+ const quick=document.createElement('div')
+ quick.className='menuQuick'
+ quick.append(entry('기록모아',0,()=>{
+  if(current>=0)$('#profile .responses')?.scrollIntoView()
+  else openRecords(true)
+ }),entry('자주 묻는 질문',1,()=>show(5)))
+ d.append(quick)
  const groupsMenu=[
- ['PGT-M',0,['진행 과정','자주 묻는 질문','질환 공고'],[0,8,5],['#guide','#faq','.count']],
- ['진행병원',1,['병원 목록','병원별 비교'],[2,7],['.areaTop','#cmpTitle']],
- ['함께기록',2,topics.map(t=>t[0]),[0,4,7,9]],
- ['메모',4,['메모하기','메모장'],[5,8]],
- ['지원사업',3,['지원 내용','지원 금액','지원 절차','난임치료 휴가'],[9,4,1,1],['.aidInfo','.aidAmounts','.flow','#aidKinds']]]
- for(const [title,page,labels,ids,targets] of groupsMenu){
- const grid=document.createElement('article')
- grid.className='navGroup';grid.innerHTML='<h3>'+title+'</h3>'
- labels.forEach((name,j)=>{
- const b=action(name,()=>{
- d.close();if(targets?.[j]==="#faq"){show(5);return}show(page)
- if(page===2)pick(j)
- if(page===4)memoTab(!j)
- if(page===3){aidKind=+(j===3);aidTab(j%3);if(aidKind)history.replaceState(null,'','#leave')}
- setTimeout(()=>$(targets?.[j]||(page===2?'#write':'#mTabs'))?.scrollIntoView({block:'start'}),90)
- })
- b.prepend(icons[ids[j]].cloneNode(true));grid.append(b)
- })
- d.append(grid)
+ ['PGT-M',0,['진행 과정','배아·태아 검사 허용 질환'],['.process','#policy']],
+ ['진행병원',1,['병원 목록','병원별 비교'],['.clinicIntro','#cmpTitle']],
+ ['함께기록',2,['유전자검사','키트제작','채취/배아검사','이식']],
+ ['메모',4,['메모하기','메모장']],
+ ['지원사업',3,['난임부부 시술비','난임치료 휴가']]]
+ let id=2
+ for(const [title,page,labels,targets] of groupsMenu){
+  const grid=document.createElement('article')
+  grid.className='navGroup';grid.innerHTML='<h3>'+title+'</h3>'
+  labels.forEach((name,j)=>grid.append(entry(name,id++,()=>{
+   if(page===3){aidKind=j;location.hash=j?'leave':'support';route();aidTab(0)}
+   else show(page)
+   if(page===2)pick(j)
+   if(page===4)memoTab(!j)
+   const target=targets?.[j]||({2:'#choices',4:'#mTabs',3:'#aidKinds'})[page]
+   setTimeout(()=>{
+    const el=$(target)
+    if(el?.getClientRects().length)scrollTo({top:scrollY+el.getBoundingClientRect().top-$('header').offsetHeight-16,behavior:'instant'})
+   },90)
+  })))
+  d.append(grid)
  }
  d.showModal()
 }
