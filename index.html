@@ -2350,7 +2350,7 @@ body main #aid .aidPanel :is(.aidDocs,.aidAmounts,.flow){border-radius:0!importa
 #aid .aidRoute{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0;padding:0;list-style:none}
 #aid .aidRoute li{display:flex;flex-direction:column;position:relative;background:#f5f6f8;border-radius:10px;padding:10px 8px;line-height:1.45;letter-spacing:-.03em}
 #aid .aidRoute li:not(:nth-child(3n)):not(:last-child)::after{content:'→';position:absolute;left:100%;width:14px;text-align:center;top:45%;font-size:12px;color:#d75b1f}
-#aid .aidRoute span{font-size:14px;font-weight:700;color:#cd5518}
+body main #aid .aidSteps li>b,#aid .aidRoute span{font-size:14px;font-weight:700;color:#cd5518}
 #aid .aidRoute strong{font-size:13px;margin-top:5px}
 #aid .aidRoute li p{font-size:12px;line-height:1.5;margin:6px 0 10px;color:#535965}
 #aid .aidRoute small{font-size:11px;font-weight:600;line-height:1.45;margin-top:auto;padding-top:8px;border-top:1px solid #dddfe3}
@@ -2395,15 +2395,18 @@ body main #aid .aidPanel :is(.aidDocs,.aidAmounts,.flow){border-radius:0!importa
 .shotGuide a,a.shotAll{color:#ae450e;text-decoration:underline;text-underline-offset:3px}
 #profile .responses .periodLine select.period{font-size:13px!important}
 #survey #questions select:has(option[value=""]:checked),#survey #questions select option[value=""]{color:black!important;-webkit-text-fill-color:black}
-#aid .cycleOptions>div ul{margin:10px 0;padding:0 6px 0 20px;font-size:12px;line-height:1.55;list-style:disc}
+#aid .cycleOptions>div ul{margin:10px 0;padding:0 6px 0 27px;font-size:12px;line-height:1.55;list-style:disc}
 #aid .cycleOptions>div li{display:list-item;list-style:disc;margin:5px 0;padding:0;font-size:12px}
 #aid .cycleOptions li:before{content:none}
-#aid .cycleOptions li::marker,#aid .cycleOptions li:first-child,#aid .cycleCheck b{color:#b64910}
-#aid .cycleCheck{margin-top:16px;font-size:14px}
-#aid .cycleCheck p{font-size:13px;margin:6px 0 0;line-height:1.65}
+#aid .cycleOptions li::marker{color:black}
+#aid .cycleOptions li:first-child,#aid .cycleCheck b{color:#b64910}
+body main #aid .cycleCheck{margin:16px 0 0;background:#f5f6f8;padding:14px;border-radius:10px;font-size:14px}
+body main #aid .cycleCheck>strong{display:block;color:#232429;font-size:14px;margin:0}
+body main #aid .cycleCheck p{font-size:13px!important;margin:6px 0 0;line-height:1.65;color:#535965}
 #aid .routeMore+p.note{margin-top:18px}
-body main #aid .aidRoute li strong{font-size:14px!important;font-weight:600!important}
-body main #aid .aidRoute li p{font-size:12px!important;font-weight:400!important}
+body main #aid .aidSteps li h3,body main #aid .aidRoute li strong{font-size:14px!important;font-weight:600!important}
+body main #aid .aidSteps li{background:#f5f6f8}
+body main #aid .aidSteps li p,body main #aid .aidRoute li p{color:#535965;line-height:1.5;font-size:12px!important;font-weight:400!important}
 body main .hero.shared:has(.clinicArt) article button.cta,body main #aid .hero.shared article a.cta{font-weight:700!important}
 #questions select option[value=""],#questions select:has(option[value=""]:checked){color:#000!important}
 
@@ -2562,7 +2565,7 @@ body main .clinicIntro #expandHosp{padding-block:0;min-height:0;height:auto}
 <p><b>사실혼 첫 신청</b>방문 전에 관할 보건소에 두 분의 방문 여부와 필요한 증빙을 확인하세요.</p>
 </details>
 </div>
-<aside><strong>제출 전 확인하세요</strong>행정정보 공동이용에 동의하면 보건소에서 조회할 수 있는 서류는 생략할 수 있어요. 방문 전 관할 보건소에 필요한 서류를 확인하세요.</aside>
+<div class=cycleCheck><strong>제출 전 확인하세요</strong><p>행정정보 공동이용에 동의하면 보건소에서 조회할 수 있는 서류는 생략할 수 있어요. 방문 전 관할 보건소에 필요한 서류를 확인하세요.</p></div>
 <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14600000394" target="_blank" rel="noopener">정부24 신청 안내 바로가기 ↗</a>
 </details>
 </article></div>
