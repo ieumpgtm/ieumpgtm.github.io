@@ -2406,6 +2406,21 @@ body main #aid .aidRoute li strong{font-size:14px!important;font-weight:600!impo
 body main #aid .aidRoute li p{font-size:12px!important;font-weight:400!important}
 body main .hero.shared:has(.clinicArt) article button.cta,body main #aid .hero.shared article a.cta{font-weight:700!important}
 #questions select option[value=""],#questions select:has(option[value=""]:checked){color:#000!important}
+
+.adminOpen .adminTabs{grid-template-columns:1fr 1fr 1.6fr}
+.adminOpen .adminFilters.faqMode>:not(.adminTabs){display:none}
+.faqBar{display:flex;gap:8px;margin-bottom:10px;position:sticky;top:0;background:white;padding:4px 0;z-index:1}
+dialog.sheet .faqBar input{flex:1;width:0;min-width:0}
+dialog.sheet .faqBar :is(input,button),dialog.sheet.faqEditor :is(select,textarea,button){margin:0;padding:11px;border-radius:10px;background:#f3f5f7;border:none;color:#23252a;font:400 16px/1.45 P,sans-serif}
+dialog.sheet .faqBar button,dialog.sheet.faqEditor button[type=submit]{background:#262a32;color:white;font-size:14px;font-weight:600}
+dialog.sheet .faqBar+section button{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 2px;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #eee;border-radius:0;color:#222;font-size:14px;overflow-wrap:anywhere}
+.faqBar+section button small{color:#696d75}
+.faqBar+section button em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;color:#b4470c}
+dialog.sheet.faqEditor{width:min(480px,94vw);max-height:88dvh;padding:18px;overflow:auto}
+dialog.sheet.faqEditor :is(label,fieldset,legend){display:block;font-size:14px;font-weight:600;margin:14px 0 0;padding:0;border:none;min-width:0}
+dialog.sheet.faqEditor :is(select,textarea){display:block;width:100%;margin-top:6px;resize:vertical}
+dialog.sheet.faqEditor p{font-size:13px;color:#98451a;margin:14px 0}
+dialog.sheet.faqEditor footer{position:sticky;bottom:-18px;background:white;padding:10px 0 16px;display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:0;border:none}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -4010,7 +4025,7 @@ $('#manage').onclick=()=>{
  form.after(forgot)
  const filters=document.createElement('section')
  filters.className='adminFilters'
- filters.innerHTML='<section class="adminTabs" aria-label="게시판"><button value=memo aria-pressed=true>메모장</button><button value=survey aria-pressed=false>함께보기</button></section><button type=button class=adminDate aria-expanded=false>전체 날짜</button><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
+ filters.innerHTML='<section class="adminTabs" aria-label="게시판"><button value=memo aria-pressed=true>메모장</button><button value=survey aria-pressed=false>함께보기</button><button value=faq aria-pressed=false>자주 묻는 질문</button></section><button type=button class=adminDate aria-expanded=false>전체 날짜</button><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
  const date=filters.querySelector('.adminDate'),name=filters.querySelector('input'),count=filters.querySelector('output')
  const render=()=>{
   const term=name.value.trim().toLowerCase()
@@ -4099,6 +4114,11 @@ $('#manage').onclick=()=>{
   date.disabled=name.disabled=true
   count.textContent=''
   try{
+   filters.classList.toggle('faqMode',currentBoard==='faq')
+   if(currentBoard==='faq'&&key){
+    await window.manageFaq(list,status,key,()=>version===request&&d.open)
+    return
+   }
    const result=await query(currentBoard)
    if(version!==request||!d.open)return
    if(!key){
@@ -4267,6 +4287,8 @@ questions.push(
 [5,'배아 이식 후 질정이나 주사는 매일 같은 시간에 사용해야 하나요?','약의 효과를 유지하려면 처방받은 시간 간격을 지키는 게 중요해요. 시간을 놓쳤다면 임의로 두 번 사용하지 말고 처방한 병원에 확인하세요.',seoul],
 [5,'한 번에 이식할 수 있는 배아 수가 정해져 있나요?','다태임신 위험을 줄이기 위해 연령과 배아 발달 단계에 따라 이식 수를 제한해요. 서울의료원이 인용한 2016년 보건복지부 기준에서 35세 미만은 분할기 최대 2개, 포배기 최대 1개이고, 35세 이상은 각각 최대 3개와 2개예요. 이는 권장 개수가 아닌 당시 상한이에요. 현재 적용 기준과 적합한 이식 수는 담당 의료진에게 확인하세요.',seoul]
 )
+// Permanent keys follow the original seed order, independent of category sorting.
+questions.forEach((q,i)=>q.id='base-'+(i+1))
 questions.sort((a,b)=>a[0]-b[0])
 const icons=[
 '<rect x="4" y="4" width="12" height="12" rx="4"/><rect x="20" y="4" width="12" height="12" rx="4" opacity=".55"/><rect x="4" y="20" width="12" height="12" rx="4" opacity=".55"/><rect x="20" y="20" width="12" height="12" rx="4"/>',
@@ -4279,7 +4301,7 @@ const icons=[
 const rail=$('#fqCards'),page=$('#faq'),chips=$('#fqChips'),search=$('#fqSearch'),answers=$('#fqAnswers')
 const colors=['#8194af','#7788df','#39b79d','#409dea','#eea42a','#f77d70','#a283d9']
 let category=0
-const sources=ids=>ids.length?sourceCard(refs[ids[0]]):`<table class="shotGuide"><thead><tr><th>주사 이름</th><th>자가주사 교육</th></tr></thead><tbody>${injectionLinks.map(([name,url])=>`<tr><th scope="row">${name}</th><td><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name} 교육 보기">교육 보기 ↗</a></td></tr>`).join('')}</tbody></table><a class="shotAll" href="https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/list.do?menuNo=200050" target="_blank" rel="noopener noreferrer">서울의료원 가임센터 전체 목록 ↗</a>`
+const sources=(ids,date)=>ids[0]===-1?'':ids.length?sourceCard(date?[...refs[ids[0]].slice(0,2),date]:refs[ids[0]]):`<table class="shotGuide"><thead><tr><th>주사 이름</th><th>자가주사 교육</th></tr></thead><tbody>${injectionLinks.map(([name,url])=>`<tr><th scope="row">${name}</th><td><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name} 교육 보기">교육 보기 ↗</a></td></tr>`).join('')}</tbody></table><a class="shotAll" href="https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/list.do?menuNo=200050" target="_blank" rel="noopener noreferrer">서울의료원 가임센터 전체 목록 ↗</a>`
 function sourceCard([name,url,date="2026-12-21"]){
  return `<div class="fqRefs sourceCard">
   <div><small><strong>참고자료</strong> ${name.split(" · ")[0]}</small>
@@ -4299,11 +4321,12 @@ const chipPaths=[
  'M2 2h20q0 8-8 10 8 2 8 10H2q0-8 8-10Q2 10 2 2']
 const topicColors=[null,['#ffede7','#ef784a'],['#e0f6f1','#319f90'],['#e7f2ff','#639cdc'],['#fff2d9','#dc941b'],['#f2ebff','#a080df'],['#ffe9f2','#d96c97']]
 const topicIcon=(i,size)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="${chipPaths[i]}"/></svg>`
-function faqRow([c,t,a,...ids]){
+function faqRow(row){
+ const [c,t,a,...ids]=row
  const [bg,ink]=topicColors[c]
- const date=refs[ids[0]]?.[2]||'2026-12-21'
+ const date=row.date||refs[ids[0]]?.[2]||'2026-12-21'
  const meta=`${cats[c]} · <time datetime="${date}" aria-label="최종 업데이트 ${date}">${date.replaceAll('-','.')}</time>`
- return `<details name="faqItem"><summary><span class="fqBadge" aria-hidden="true" style="background:${bg};color:${ink}">${topicIcon(c,18)}</span><span>${t}<small>${meta}</small></span></summary><div class="fqAnswer">${a}${sources(ids)}</div></details>`
+ return `<details name="faqItem" data-id="${row.id}"><summary><span class="fqBadge" aria-hidden="true" style="background:${bg};color:${ink}">${topicIcon(c,18)}</span><span>${escapeFaq(t)}<small>${meta}</small></span></summary><div class="fqAnswer">${a}${sources(ids,row.date)}</div></details>`
 }
 function paint(){
  const q=norm(search.value)
@@ -4328,13 +4351,145 @@ cats.forEach((name,i)=>{
  if(i)rail.append(card)
 })
 $('#fqMore').onclick=()=>{show(5);select(0,true)}
-[questions.find(q=>q[2].endsWith(retrieval)),questions.find(q=>q[2].endsWith(transfer)),questions[1]].forEach(([,label,answer])=>{
+const endpoint='https://pwcixpqjxntuscpxeypu.supabase.co/functions/v1/ieum-faq'
+const escapeFaq=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const originals=new Map(questions.map(row=>[row.id,row]))
+const featured=[questions.find(q=>q[2].endsWith(retrieval)),questions.find(q=>q[2].endsWith(transfer)),questions[1]].map(q=>q.id)
+// Only built-in templates supply markup. Edits replace text nodes, never attributes or links.
+function template(html){
+ const el=document.createElement('div')
+ el.innerHTML=html
+ const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+ const nodes=[]
+ while(walker.nextNode())if(walker.currentNode.data.trim())nodes.push(walker.currentNode)
+ return {el,nodes}
+}
+function hydrate(post){
+ const base=originals.get(post.id)
+ let answer=escapeFaq(post.parts[0]).replaceAll('\n','<br>')
+ if(base){
+  const {el,nodes}=template(base[2])
+  if(nodes.length!==post.parts.length)return base
+  nodes.forEach((node,i)=>{
+   const lines=post.parts[i].split('\n')
+   node.replaceWith(...lines.flatMap((line,j)=>j?[document.createElement('br'),line]:[line]))
+  })
+  answer=el.innerHTML
+ }
+ const date=new Date(Date.parse(post.updated)+32400000).toISOString().slice(0,10)
+ return Object.assign([post.category,post.title,answer,...(base?base.slice(3):[-1])],{id:post.id,date,parts:post.parts,revision:post.revision})
+}
+let generation=0
+function applyPosts(posts){
+ generation++
+ const merged=new Map(originals)
+ for(const post of posts)merged.set(post.id,hydrate(post))
+ const current=answers.querySelector('details[open]')?.dataset.id
+ questions.splice(0,questions.length,...Array.from(merged.values()).sort((a,b)=>a[0]-b[0]||Number(originals.has(a.id))-Number(originals.has(b.id))))
+ paint()
+ const opened=Array.from(answers.children).find(d=>d.dataset.id===current)
+ if(opened)opened.open=true
+ if(!panel.hidden)dockPaint()
+ homeFaq()
+}
+async function readPosts(){
+ const r=await fetch(endpoint,{cache:'no-store',referrerPolicy:'no-referrer'})
+ if(!r.ok)throw Error('질문을 불러오지 못했어요. 다시 시도해 주세요.')
+ return r.json()
+}
+window.manageFaq=async function(list,status,key,active){
+ const posts=await readPosts()
+ if(!active())return
+ applyPosts(posts)
+ status.textContent=''
+ const bar=document.createElement('div'),results=document.createElement('section')
+ bar.className='faqBar'
+ bar.innerHTML='<input type="search" placeholder="질문 검색" aria-label="질문 검색">'
+ const searchBox=bar.firstChild
+ bar.append(action('+ 글쓰기',()=>edit()))
+ list.replaceChildren(bar,results)
+ function render(){
+  results.replaceChildren()
+  const found=questions.filter(([c,title])=>norm(cats[c]+title).includes(norm(searchBox.value)))
+  if(!found.length)results.textContent='일치하는 질문이 없어요.'
+  for(const row of found){
+   const button=action('',()=>edit(row))
+   button.innerHTML='<small></small><strong></strong><em>편집</em>'
+   button.querySelector('small').textContent=cats[row[0]]+(row.date?' · '+row.date.replaceAll('-','.'):'')
+   button.querySelector('strong').textContent=row[1]
+   results.append(button)
+  }
+ }
+ searchBox.oninput=render
+ render()
+ function edit(row){
+  const modal=pop(row?'질문 편집':'새 질문 작성')
+  modal.classList.add('faqEditor')
+  const form=document.createElement('form')
+  form.innerHTML='<label>카테고리<select></select></label><label>질문<textarea required rows="2" maxlength="160" placeholder="질문을 입력하세요"></textarea></label><fieldset><legend>답변</legend></fieldset><p role="status">저장하면 두 사이트에 바로 공개돼요.</p><footer><button type="button">취소</button><button type="submit">저장하기</button></footer>'
+  const [cat,title,group,msg,cancel,save]=form.querySelectorAll('select,textarea,fieldset,p,button')
+  cats.slice(1).forEach((name,i)=>cat.add(new Option(name,i+1)))
+  cat.value=row?.[0]||1
+  title.value=row?.[1]||''
+  const parts=row?.parts||(row?template(row[2]).nodes.map(n=>n.data.trim()):[''])
+  if(parts.length>1)group.insertAdjacentHTML('beforeend','<small>기존 표와 줄 구분을 유지해요. 위에서부터 순서대로 수정하세요.</small>')
+  const inputs=parts.map((value,i)=>{
+   const field=document.createElement('textarea')
+   field.value=value
+   field.placeholder='답변을 입력하세요'
+   field.setAttribute('aria-label','답변 '+(i+1))
+   field.required=true
+   field.rows=parts.length===1?7:Math.min(6,Math.ceil(value.length/20))
+   field.maxLength=16000
+   group.append(field)
+   return field
+  })
+  cancel.onclick=()=>modal.close()
+  const id=row?.id||crypto.randomUUID()
+  form.onsubmit=async e=>{
+   e.preventDefault()
+   if(save.disabled||!active())return
+   const item={id,category:+cat.value,title:title.value.trim(),parts:inputs.map(f=>f.value.trim()),revision:row?.revision||0}
+   if(!item.title||item.parts.some(v=>!v)){msg.textContent='질문과 답변을 모두 입력해 주세요.';return}
+   if(JSON.stringify(item.parts).length>18000){msg.textContent='답변 길이를 줄여 주세요.';return}
+   save.disabled=true
+   msg.textContent='저장 중…'
+   try{
+    const r=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({item,key})})
+    if(!r.ok)throw Error(r.status===409?'이미 변경된 글이에요. 목록을 다시 불러와 주세요.':r.status===403?'관리자 키를 다시 확인해 주세요.':'저장하지 못했어요. 다시 시도해 주세요.')
+    const saved=await r.json()
+    posts.unshift(saved)
+    const old=posts.findIndex((p,i)=>i>0&&p.id===id)
+    if(old>0)posts.splice(old,1)
+    applyPosts(posts)
+    modal.close()
+    if(active()){
+     status.textContent='저장했어요.'
+     searchBox.value=''
+     render()
+     results.querySelectorAll('button')[questions.findIndex(q=>q.id===id)]?.scrollIntoView({block:'nearest'})
+    }
+   }catch(err){msg.textContent=err.message}
+   finally{save.disabled=false}
+  }
+  modal.append(form)
+  modal.showModal()
+ }
+}
+
+function homeFaq(){
+ const home=$('#startQuestions')
+ const opened=home.querySelector('details[open]')?.dataset.id
+ home.replaceChildren()
+ featured.forEach(id=>{
+ const [,label,answer]=questions.find(q=>q.id===id)
  const item=document.createElement('details')
+ item.dataset.id=id;item.open=opened===id
  item.setAttribute('name','homeQuestion')
  const title=document.createElement('summary')
  title.textContent=label
  const points=document.createElement('ul')
- for(const sentence of answer.replace(retrieval,"").replace(transfer,"").split(/(?<=[.!?])\s+/)){
+ for(const sentence of template(answer.split('<figure')[0]).el.textContent.split(/(?<=[.!?])\s+/)){
   const point=document.createElement('li')
   point.textContent=sentence
   points.append(point)
@@ -4346,7 +4501,7 @@ $('#fqMore').onclick=()=>{show(5);select(0,true)}
   e.preventDefault()
   window.addEventListener("hashchange",()=>{
    select(0,true)
-   const row=answers.querySelectorAll('details')[questions.findIndex(q=>q[1]===label)]
+   const row=answers.querySelectorAll('details')[questions.findIndex(q=>q.id===id)]
    row.open=true
    requestAnimationFrame(()=>row.scrollIntoView({block:"start"}))
   },{once:true})
@@ -4355,6 +4510,8 @@ $('#fqMore').onclick=()=>{show(5);select(0,true)}
  item.append(title,points,link)
  $('#startQuestions').append(item)
 })
+}
+homeFaq()
 const toggle=$('#fqToggle'),find=$('#fqFind')
 function searchPanel(open){
  find.hidden=!open
@@ -4390,9 +4547,10 @@ function syncArrow(){
 arrow.onclick=()=>tabs.scrollTo({left:arrow.classList.contains('back')?0:tabs.scrollLeft+tabs.clientWidth-90,behavior:'smooth'})
 tabs.addEventListener('scroll',syncArrow,{passive:true})
 let selected=0
+readPosts().then(posts=>{if(!generation&&posts.length)applyPosts(posts)}).catch(()=>{})
 function dockPaint(){
  Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
- items.innerHTML=matching(selected,norm(query.value)).map(([c,t,a,...ids])=>'<details name="dockFaq"><summary>'+t+'</summary><div>'+a+sources(ids)+'</div></details>').join('')||'<p>검색 결과가 없어요.</p>'
+ items.innerHTML=matching(selected,norm(query.value)).map(([c,t,a,...ids])=>'<details name="dockFaq"><summary>'+escapeFaq(t)+'</summary><div>'+a+sources(ids)+'</div></details>').join('')||'<p>검색 결과가 없어요.</p>'
  items.scrollTop=0
 }
 cats.forEach((label,i)=>tabs.append(action(label,()=>{selected=i;dockPaint();tabs.children[i].scrollIntoView({block:'nearest',inline:'nearest'})})))
