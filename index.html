@@ -1949,8 +1949,15 @@ body.atHome{background:white}
 #startNotes button span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #startNotes small{background:#fff1e7;color:#a44b13;flex:none;padding:4px 10px;border-radius:16px}
 #startNotes button+button small{background:#f0edff;color:#5950a9}
-#startQuestions button:before{content:"Q";font-weight:700;color:#f76b20}
-#startQuestions button:after,#startNotes button:after{content:"";width:7px;height:7px;border:solid #666;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 5px 0 auto;flex:none}
+#startQuestions details+details{border-top:1px solid #eee}
+#startQuestions summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:9.8px 4px;font-size:14px;font-weight:400;line-height:1.5;list-style:none;cursor:pointer}
+#startQuestions summary::-webkit-details-marker{display:none}
+#startQuestions summary:after{content:"";width:7px;height:7px;flex:none;margin:0 6px 4px 0;border:solid #596273;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#startQuestions details[open] summary:after{transform:rotate(225deg);margin:4px 6px 0 0}
+#startQuestions ul{padding:4px 8px 16px 24px;margin:0;color:#596273;font-size:14px;line-height:1.65;list-style:disc;word-break:keep-all}
+#startQuestions li{display:list-item;list-style:disc}
+#startQuestions li+li{margin-top:4px}
+#startNotes button:after{content:"";width:7px;height:7px;border:solid #666;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 5px 0 auto;flex:none}
 #startPage .recordLink{margin:18px 0 28px;background:#484ac1;color:white;border-radius:13px;justify-content:space-between;padding:6px 5%;font-size:17px;font-weight:700}
 .recordLink small{display:block;font-size:13px;font-weight:400;margin-top:5px;color:#efefff}
 .recordLink img{width:33%;max-width:155px}
@@ -3705,16 +3712,19 @@ cats.forEach((name,i)=>{
 })
 $('#fqMore').onclick=()=>{show(5);select(0,true)}
 $('#fqBack').onclick=()=>{show(0);$('#fqPreview').scrollIntoView({block:'center'})}
-questions.slice(0,3).forEach(([,label],i)=>{
- $('#startQuestions').append(action(label,()=>{
-  window.addEventListener('hashchange',()=>{
-   select(0,true)
-   const detail=answers.children[i]
-   detail.open=true
-   detail.scrollIntoView({block:'start'})
-  },{once:true})
-  show(5)
- }))
+questions.slice(0,3).forEach(([,label,answer])=>{
+ const item=document.createElement('details')
+ item.setAttribute('name','homeQuestion')
+ const title=document.createElement('summary')
+ title.textContent=label
+ const points=document.createElement('ul')
+ for(const sentence of answer.split(/(?<=[.!?])\s+/)){
+  const point=document.createElement('li')
+  point.textContent=sentence
+  points.append(point)
+ }
+ item.append(title,points)
+ $('#startQuestions').append(item)
 })
 const toggle=$('#fqToggle'),find=$('#fqFind')
 function searchPanel(open){
