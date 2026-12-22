@@ -2472,6 +2472,10 @@ function navigate(i){
 }
 function show(i){if(i===6)homeY=0;if(i===4)memoTab(false);location.hash=['pgt','hospitals','survey','support','memo','faq','home'][i];route()}
 let listDestination=null
+function openHospitalCard(i){
+ listDestination=i
+ location.hash="hospital-"+i
+}
 function route(){
  if(location.hash==="#memo"&&$("#memo").hidden)memoTab(false)
  const m=location.hash.match(/^#hospital-([0-6])$/)
@@ -2483,11 +2487,16 @@ function route(){
  if(m)profile()
  if(m && current===listDestination){
   const destination=current
-  requestAnimationFrame(()=>{
+  const resetTop=()=>{
    if(current!==destination)return
    document.querySelector('header').classList.remove('tucked')
    window.scrollTo({top:0,left:0,behavior:'instant'})
-  })
+  }
+  const heading=$("#profile h1")
+  heading.tabIndex=-1
+  heading.focus({preventScroll:true})
+  resetTop()
+  requestAnimationFrame(()=>requestAnimationFrame(resetTop))
  }
  listDestination=null
  if(location.hash==='#survey')records()
@@ -2533,16 +2542,13 @@ const monograms=['SNU','SV','CHA','AMC','HC','CHA','MR']
 function directory(){
  document.querySelectorAll('.areas button').forEach((b,i)=>b.setAttribute('aria-pressed',i===area))
  const order=clinicOrder
- const card=(i,home)=>'<button data-h="'+i+'"'+(home?' onclick="location.hash=\'hospital-'+i+'\'"':'')+'><span class="tile tile'+i+'">'+brand(i)+'</span><b>'+hospitals[i]+'</b><span class=specialty>'+['희귀유전질환 · 다학제 협진','유전진단 · 난임센터 협진','PGT-M/SR · KTX 접근성','의학유전학센터 · 난임','난임 · 유전진단','영남권 PGT · 난임 진료','유전자 검사 · 난임 상담'][i]+'</span>'+clinicStats(i)+(home?'':'<em>자세히 보기</em>')+'</button>'
+ const card=(i,home)=>'<button data-h="'+i+'"'+'><span class="tile tile'+i+'">'+brand(i)+'</span><b>'+hospitals[i]+'</b><span class=specialty>'+['희귀유전질환 · 다학제 협진','유전진단 · 난임센터 협진','PGT-M/SR · KTX 접근성','의학유전학센터 · 난임','난임 · 유전진단','영남권 PGT · 난임 진료','유전자 검사 · 난임 상담'][i]+'</span>'+clinicStats(i)+(home?'':'<em>자세히 보기</em>')+'</button>'
  $('#hRail .directory').innerHTML=order.filter(i=>!area||area===(i<5?1:2)).map(i=>card(i,false)).join('')
  const list=$('#hRail .directory')
 
  for(const button of list.children){
   const i=+button.dataset.h
-  button.onclick=()=>{
-   listDestination=i
-   location.hash='hospital-'+i
-  }
+  button.onclick=()=>openHospitalCard(i)
   const tile=button.querySelector('.tile')
   tile.className='mono m'+i
   tile.textContent=monograms[i]
@@ -2552,6 +2558,7 @@ function directory(){
   else rating.classList.add('pending')
  }
  $('#startClinics').innerHTML=order.map(i=>card(i,true)).join('')
+ for(const button of $("#startClinics").children)button.onclick=()=>openHospitalCard(+button.dataset.h)
 }
 let oldest=false
 const caseTime=c=>Number(JSON.parse(c.metrics).created||c.t)
