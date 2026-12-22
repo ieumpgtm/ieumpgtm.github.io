@@ -2441,6 +2441,7 @@ function navigate(i){
  scrollTo({top:i===7?homeY:0,behavior:'instant'})
 }
 function show(i){if(i===6)homeY=0;if(i===4)memoTab(false);location.hash=['pgt','hospitals','survey','support','memo','faq','home'][i];route()}
+let listDestination=null
 function route(){
  if(location.hash==="#memo"&&$("#memo").hidden)memoTab(false)
  const m=location.hash.match(/^#hospital-([0-6])$/)
@@ -2450,6 +2451,15 @@ function route(){
  if(location.hash==='#leave'){aidKind=1;aidTab(0)}
  if(location.hash==='#memo')loadNotes()
  if(m)profile()
+ if(m && current===listDestination){
+  const destination=current
+  requestAnimationFrame(()=>{
+   if(current!==destination)return
+   document.querySelector('header').classList.remove('tucked')
+   window.scrollTo({top:0,left:0,behavior:'instant'})
+  })
+ }
+ listDestination=null
  if(location.hash==='#survey')records()
 }
 tabs.forEach((b,i)=>b.onclick=()=>show(tabRoutes[i]))
@@ -2493,12 +2503,16 @@ const monograms=['SNU','SV','CHA','AMC','HC','CHA','MR']
 function directory(){
  document.querySelectorAll('.areas button').forEach((b,i)=>b.setAttribute('aria-pressed',i===area))
  const order=clinicOrder
- const card=(i,home)=>'<button data-h="'+i+'" onclick="location.hash=\'hospital-'+i+'\'"><span class="tile tile'+i+'">'+brand(i)+'</span><b>'+hospitals[i]+'</b><span class=specialty>'+['희귀유전질환 · 다학제 협진','유전진단 · 난임센터 협진','PGT-M/SR · KTX 접근성','의학유전학센터 · 난임','난임 · 유전진단','영남권 PGT · 난임 진료','유전자 검사 · 난임 상담'][i]+'</span>'+clinicStats(i)+(home?'':'<em>자세히 보기</em>')+'</button>'
+ const card=(i,home)=>'<button data-h="'+i+'"'+(home?' onclick="location.hash=\'hospital-'+i+'\'"':'')+'><span class="tile tile'+i+'">'+brand(i)+'</span><b>'+hospitals[i]+'</b><span class=specialty>'+['희귀유전질환 · 다학제 협진','유전진단 · 난임센터 협진','PGT-M/SR · KTX 접근성','의학유전학센터 · 난임','난임 · 유전진단','영남권 PGT · 난임 진료','유전자 검사 · 난임 상담'][i]+'</span>'+clinicStats(i)+(home?'':'<em>자세히 보기</em>')+'</button>'
  $('#hRail .directory').innerHTML=order.filter(i=>!area||area===(i<5?1:2)).map(i=>card(i,false)).join('')
  const list=$('#hRail .directory')
 
  for(const button of list.children){
   const i=+button.dataset.h
+  button.onclick=()=>{
+   listDestination=i
+   location.hash='hospital-'+i
+  }
   const tile=button.querySelector('.tile')
   tile.className='mono m'+i
   tile.textContent=monograms[i]
