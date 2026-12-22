@@ -2169,7 +2169,7 @@ body main .compare>p{font-size:13px;color:#505966;margin:8px 0 15px}
 #comparisonBody dl{margin:15px 0 0}
 #comparisonBody dl div{display:grid;grid-template-columns:26% 1fr;border-top:1px solid #f1f2f4;padding:13px 0;line-height:1.5;word-break:keep-all}
 #comparisonBody dt{color:#858f9d}
-#comparisonBody dd{margin:0;font-weight:550}
+#comparisonBody dd{margin:0;font-weight:450}
 body main .hero:has(.art){--surface:#dfe3e6;background:var(--surface)!important}
 body main .hero:has(.reel){--surface:#b8e0f2}
 body main .hero:has(.play){--surface:#c6bae5}
@@ -2264,7 +2264,7 @@ body main section .clinicIntro + .areaTop{margin-top:4px}
 #faq .fqHeading{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
 #faq .fqHeading h1{margin:0}
 #faq .fqHeading #fqToggle:before{display:none}
-#faq #fqChips button{background:#fff;color:#24272e;border:1px solid #e5e6e9;border-radius:999px!important;padding:8px 15px}
+#faq #fqChips button{background:#fff;color:#24272e;border:0;border-radius:999px!important;padding:8px 15px}
 #faq #fqChips button[aria-pressed=true]{background:#252b34;border-color:#252b34;color:white;font-weight:700}
 #survey #questions .control.money>span{padding-right:14px}
 #survey #questions .control select{appearance:none!important;padding-inline:14px 40px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Cpath d='M1 5L5 1L9 5M1 9L5 13L9 9' stroke='%2324272e' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") right 14px center/10px 14px no-repeat}
@@ -2299,7 +2299,7 @@ body main section .clinicIntro + .areaTop{margin-top:4px}
 #faq .fqProtocols th[scope=rowgroup]{background:#fff0e4;color:#a44108;font-size:15px;padding-left:15px;border:0}
 #faq .fqProtocols tr:nth-child(2) td{font-weight:700}
 #faq .fqBox{background:transparent;padding-inline:0}
-#faq #fqChips button{display:inline-flex;align-items:center;gap:5px;padding-inline:12px}
+#faq #fqChips button{display:inline-flex;align-items:center;gap:5px;padding:9px 13px}
 #faq #fqAnswers{background:white;border-radius:16px;padding:0 clamp(12px,4vw,24px);margin-top:14px}
 #faq #fqAnswers details:first-child{border-top:0}
 #faq #fqAnswers summary{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:11px;padding:15px 24px 15px 0;font-weight:600}
@@ -2312,7 +2312,7 @@ body main #faq .fqHeading h1{margin:0}
 #faq .fqHeading #fqToggle{position:absolute;right:-10px;top:50%;transform:translateY(-50%);background:transparent}
 #faq #fqChips{margin:0;padding:0}
 body main #faq #fqAnswers summary{font-weight:600;color:#232429}
-#fqChips button:nth-child(2) svg{transform:rotate(45deg)}
+
 body main #faq #fqAnswers summary>span:last-child{color:#232429;font-weight:600}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
@@ -4178,20 +4178,13 @@ const chipPaths=[
  'M14 3l7 7M17 6l3-3M10 5l9 9M12 7 4 15l5 5 8-8M6.5 17.5 2 22M10 10l2 2',
  'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
  'M5 12h.5M12 12h.5M19 12h.5']
-const badges=[
- ['#ffede7','#f37d51','M12 21 3 12C-3 5 6-2 12 5 18-2 27 5 21 12Z'],
- ['#eff8da','#a5cb50','M10 1h4v6l4.5-4.5 3 3L17 10h6v4h-6l4.5 4.5-3 3L14 17v6h-4v-6l-4.5 4.5-3-3L7 14H1v-4h6L2.5 5.5l3-3L10 7Z'],
- ['#e7f2ff','#80afe9','M23 12a11 11 0 1 0-22 0 11 11 0 1 0 22 0M16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0'],
- ['#f2ebff','#b599eb','M12 4C5-4-4 5 4 12-4 19 5 28 12 20 19 28 28 19 20 12 28 5 19-4 12 4'],
- ['#fff2d9','#f4ae29','M12 0Q14 10 24 12 14 14 12 24 10 14 0 12 10 10 12 0'],
- ['#dff6f1','#46b3a0','M1 22V12a11 11 0 0 1 22 0v10Z'],
- ['#ffe9f2','#ef8eb3','M1 4h22q0 6-8 8 8 2 8 8H1q0-6 8-8Q1 10 1 4']]
-function faqRow(item){
- const [c,t,a,...ids]=item
- const [bg,ink,path]=badges[questions.indexOf(item)%badges.length]
- const date=ids.length?(refs[ids[0]][2]||'2026-12-21'):null
- const meta=date?`<time datetime="${date}" aria-label="최종 업데이트 ${date}">${date.replaceAll('-','.')}</time>`:cats[c]
- return `<details name="faqItem"><summary><span class="fqBadge" aria-hidden="true" style="background:${bg}"><svg viewBox="0 0 24 24" width="18" height="18" fill="${ink}"><path fill-rule="evenodd" d="${path}"/></svg></span><span>${t}<small>${meta}</small></span></summary><div class="fqAnswer">${a}${sources(ids)}</div></details>`
+const topicColors=[null,['#ffede7','#ef784a'],['#e0f6f1','#319f90'],['#e7f2ff','#639cdc'],['#fff2d9','#dc941b'],['#f2ebff','#a080df'],['#ffe9f2','#d96c97']]
+const topicIcon=(i,size)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${i===6?3:2}" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(${i===1?45:0} 12 12)" d="${chipPaths[i]}"/></svg>`
+function faqRow([c,t,a,...ids]){
+ const [bg,ink]=topicColors[c]
+ const date=refs[ids[0]]?.[2]||'2026-12-21'
+ const meta=`${cats[c]} · <time datetime="${date}" aria-label="최종 업데이트 ${date}">${date.replaceAll('-','.')}</time>`
+ return `<details name="faqItem"><summary><span class="fqBadge" aria-hidden="true" style="background:${bg};color:${ink}">${topicIcon(c,18)}</span><span>${t}<small>${meta}</small></span></summary><div class="fqAnswer">${a}${sources(ids)}</div></details>`
 }
 function paint(){
  const q=norm(search.value)
@@ -4208,7 +4201,7 @@ function select(i,reset){
 }
 cats.forEach((name,i)=>{
  const chip=action(name,()=>select(i,false))
- chip.insertAdjacentHTML('afterbegin',`<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${chipPaths[i]}"/></svg>`)
+ chip.insertAdjacentHTML('afterbegin',topicIcon(i,14))
  chips.append(chip)
  const card=action('',()=>{show(5);select(i,true)})
  card.style.setProperty('--tint',colors[i])
