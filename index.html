@@ -2407,7 +2407,7 @@ body main #aid .aidRoute li p{font-size:12px!important;font-weight:400!important
 body main .hero.shared:has(.clinicArt) article button.cta,body main #aid .hero.shared article a.cta{font-weight:700!important}
 #questions select option[value=""],#questions select:has(option[value=""]:checked){color:#000!important}
 
-.adminOpen .adminTabs{grid-template-columns:1fr 1fr 1.6fr}
+.adminOpen .adminTabs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .adminOpen .adminFilters.faqMode>:not(.adminTabs){display:none}
 .faqBar{display:flex;gap:8px;margin-bottom:10px;position:sticky;top:0;background:white;padding:4px 0;z-index:1}
 dialog.sheet .faqBar input{flex:1;width:0;min-width:0}
@@ -2421,6 +2421,22 @@ dialog.sheet.faqEditor :is(label,fieldset,legend){display:block;font-size:14px;f
 dialog.sheet.faqEditor :is(select,textarea){display:block;width:100%;margin-top:6px;resize:vertical}
 dialog.sheet.faqEditor p{font-size:13px;color:#98451a;margin:14px 0}
 dialog.sheet.faqEditor footer{position:sticky;bottom:-18px;background:white;padding:10px 0 16px;display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:0;border:none}
+
+body main .compare{margin-top:var(--section-gap)}
+dialog.adminOpen .adminFilters{grid-template-columns:minmax(0,1fr) 44px}
+dialog.adminOpen .adminFilters button.adminDate,dialog.sheet .faqBar button{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border-radius:50%;border:none;margin:0;background:#f3f4f6;color:#22252b}
+dialog.adminOpen .adminFilters button.adminDate:is(.chosen,[aria-expanded=true]),dialog.sheet .faqBar button{background:#242933;color:white}
+button.adminDate:after{content:none}
+.adminDate svg,.faqBar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+dialog.sheet .faqBar input{height:44px}
+dialog.adminOpen article h3{font-size:14px;margin:10px 0 0;overflow-wrap:anywhere}
+dialog.adminOpen article h3:empty{display:none}
+dialog.adminOpen article p.memoExcerpt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:6px 0 0}
+dialog.adminOpen article p.memoExcerpt.expanded{white-space:pre-wrap;overflow-wrap:anywhere}
+dialog.adminOpen article button.readMemo{background:none;padding:6px 0 0;color:#565c66;font-size:13px}
+dialog.adminOpen article button.readMemo:not([hidden]){display:block}
+dialog.sheet.faqEditor input[type=url]{width:100%;margin:6px 0 0;border:none;border-radius:10px;padding:11px;background:#f3f5f7;color:#23252a;font:400 16px/1.45 P,sans-serif}
+:is(#faq,#faqDock) a.faqReference{display:block;margin-top:14px;font-size:13px;font-weight:600;color:#b9470a;overflow-wrap:anywhere}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -2452,7 +2468,7 @@ dialog.sheet.faqEditor footer{position:sticky;bottom:-18px;background:white;padd
 <path fill="#f6c8a5" d="M88 152V118H124V152ZM106 118V152M24 152H196"/>
 <path d="M174 112Q146 88 146 69a28 28 0 0 1 56 0Q202 88 174 112Z"/>
 <path fill="#f25c2a" stroke="none" d="M174 86Q150 68 163 60Q169 57 174 63Q180 56 186 61Q197 70 174 86Z"/></svg></div></div>
-<div class=clinicIntro><h2>병원 리스트</h2><button id=expandHosp aria-expanded="false" aria-controls=hRail>전체보기</button></div><div class=areaTop><div class=areas role=group aria-label="진행병원 지역"><button aria-pressed=true>전국</button><button aria-pressed=false>수도권</button><button aria-pressed=false>지방</button></div></div><div id=hRail><div class=directory></div><button id=hNext aria-label="다음 병원">❯</button></div></section>
+<div class=clinicIntro><h2>진행병원</h2><button id=expandHosp aria-expanded="false" aria-controls=hRail>전체보기</button></div><div class=areaTop><div class=areas role=group aria-label="진행병원 지역"><button aria-pressed=true>전국</button><button aria-pressed=false>수도권</button><button aria-pressed=false>지방</button></div></div><div id=hRail><div class=directory></div><button id=hNext aria-label="다음 병원">❯</button></div></section>
 <section hidden><div id=results></div><article class=survey id=write><div class=explain><h1>경험 기록하기</h1><p>한 병원에서 경험한 한 회차를 기준으로 작성해 주세요. 아는 항목만 입력하고, 모르는 금액은 비워 두세요.</p>
 <div id=mine></div></div><form id=survey><h2 class=basic>기본정보</h2><div class=chooseHospital><label id=nicknameLabel>닉네임 <small aria-label="필수">*</small></label><div id=nicknameField role=group aria-label="닉네임"></div><label for=where>진행병원 <small aria-label="필수">*</small></label><select required id=where></select><label for=typed>초진일자 <small>선택</small></label><div class=bday><input type=text id=typed inputmode=numeric placeholder="YYYY / MM / DD" maxlength=14><button type=button id=vyDisplay class=dateDisplay aria-label="달력 열기" aria-haspopup=dialog><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18"/></svg></button><select id=vy aria-label="초진 연도"></select><select id=vm aria-label="초진 월"></select><select id=vd aria-label="초진 일"></select><input type=hidden id=firstVisit></div></div><h2 class=basic id=choiceTitle>항목</h2><div id=choices role=group aria-labelledby=choiceTitle></div><div id=questions></div><div class=feedback><div class=countLine><label for=opinion>기타 의견</label><output id=chars for=opinion>0/200</output></div><textarea id=opinion rows=4 maxlength=200 placeholder="경험을 자유롭게 남겨 주세요. 실명, 연락처, 질환명 등 개인정보는 적지 마세요."></textarea></div><div id=stars role=group aria-label="만족도"><b>만족도</b><span></span><output></output></div>
 <label id=pinLabel><span>내 기록 비밀번호 (4자리) <b aria-label="필수">*</b></span><input id=pin type=password inputmode=numeric required pattern="[0-9]{4}" maxlength=4 autocomplete=new-password placeholder="숫자 4자리"><small>편집·삭제할 때 필요해요. 잊어버리면 복구할 수 없어요.</small></label><div id=agreements>
@@ -3894,7 +3910,7 @@ $('#menuOpen').onclick=()=>{
  d.append(quick)
  const groupsMenu=[
  ['PGT-M',0,['진행 과정','배아·태아 검사 허용 질환'],['.process','#policy']],
- ['진행병원',1,['병원 목록','병원별 비교'],['.clinicIntro','#cmpTitle']],
+ ['진행병원',1,['진행병원','병원별 비교'],['.clinicIntro','#cmpTitle']],
  ['함께기록',2,['유전자검사','키트제작','채취/배아검사','이식']],
  ['메모',4,['메모하기','메모장']],
  ['지원사업',3,['난임부부 시술비','난임치료 휴가']]]
@@ -4025,12 +4041,13 @@ $('#manage').onclick=()=>{
  form.after(forgot)
  const filters=document.createElement('section')
  filters.className='adminFilters'
- filters.innerHTML='<section class="adminTabs" aria-label="게시판"><button value=memo aria-pressed=true>메모장</button><button value=survey aria-pressed=false>함께보기</button><button value=faq aria-pressed=false>자주 묻는 질문</button></section><button type=button class=adminDate aria-expanded=false>전체 날짜</button><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
+ filters.innerHTML='<section class="adminTabs" aria-label="게시판"><button value=memo aria-pressed=true>메모장</button><button value=survey aria-pressed=false>함께보기</button><button value=faq aria-pressed=false>FAQ</button></section><button type=button class=adminDate aria-expanded=false aria-label="날짜 선택"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></svg></button><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
  const date=filters.querySelector('.adminDate'),name=filters.querySelector('input'),count=filters.querySelector('output')
+ date.before(name)
  const render=()=>{
   const term=name.value.trim().toLowerCase()
   const found=rows.filter(r=>(!date.value||stamp(r.updated)===date.value)&&(r.nickname||'익명').toLowerCase().includes(term))
-  count.textContent='총 '+found.length+'건'
+  count.textContent=(date.value?date.value+' · ':'')+'총 '+found.length+'건'
   list.replaceChildren()
   list.scrollTop=0
   if(!found.length)list.textContent=rows.length?'조건에 맞는 글이 없어요.':'공개 글이 없어요.'
@@ -4040,7 +4057,23 @@ $('#manage').onclick=()=>{
    item.innerHTML='<div><strong></strong><time></time></div><p></p>'
    item.querySelector('strong').textContent=nickname||'익명'
    item.querySelector('time').textContent=stamp(updated)
-   item.querySelector('p').textContent=[title||[hospitals[hospital],topics[stage]?.[0]].filter(Boolean).join(' · '),tip].filter(Boolean).join('\n')
+   const body=item.querySelector('p')
+   if(currentBoard==='memo'){
+    const heading=document.createElement('h3')
+    heading.textContent=title||''
+    body.before(heading)
+    body.textContent=tip||''
+    body.className='memoExcerpt'
+    const more=action('더보기',()=>{
+     const expanded=body.classList.toggle('expanded')
+     more.textContent=expanded?'접기':'더보기'
+     more.setAttribute('aria-expanded',String(expanded))
+    })
+    more.className='readMemo'
+    more.setAttribute('aria-expanded','false')
+    body.after(more)
+    requestAnimationFrame(()=>{more.hidden=body.scrollWidth<=body.clientWidth&&!/[\r\n]/.test(body.textContent)})
+   }else body.textContent=[hospitals[hospital],topics[stage]?.[0]].filter(Boolean).join(' · ')
    const remove=action('삭제',async()=>{
     const version=request,type=currentBoard
     if(!await confirmErase('공개 글 삭제',(nickname||'익명')+'님의 '+stamp(updated)+' 글을 삭제할까요? 삭제 후에는 복구할 수 없어요.'))return
@@ -4065,11 +4098,12 @@ $('#manage').onclick=()=>{
  const cal=document.createElement('section')
  cal.className='adminCal'
  cal.hidden=true
- name.after(cal)
+ date.after(cal)
  let days=[],month
  function choose(value){
   date.value=value
-  date.textContent=value||'전체 날짜'
+  date.setAttribute('aria-label',value?'날짜 선택 '+value:'날짜 선택')
+  date.classList.toggle('chosen',!!value)
   cal.hidden=true
   date.setAttribute('aria-expanded','false')
  }
@@ -4321,12 +4355,31 @@ const chipPaths=[
  'M2 2h20q0 8-8 10 8 2 8 10H2q0-8 8-10Q2 10 2 2']
 const topicColors=[null,['#ffede7','#ef784a'],['#e0f6f1','#319f90'],['#e7f2ff','#639cdc'],['#fff2d9','#dc941b'],['#f2ebff','#a080df'],['#ffe9f2','#d96c97']]
 const topicIcon=(i,size)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="${chipPaths[i]}"/></svg>`
+function referenceURL(value){
+ if(!value)return ''
+ try{
+  const url=new URL(value)
+  if(['http:','https:'].includes(url.protocol)&&!url.username&&!url.password&&url.href.length<=2048)return url.href
+ }catch{}
+ return ''
+}
+function referenceLink(row){
+ const href=referenceURL(row.reference)
+ if(!href)return ''
+ const link=document.createElement('a')
+ link.href=href
+ link.target='_blank'
+ link.rel='noopener noreferrer'
+ link.className='faqReference'
+ link.textContent='참고 링크 · '+new URL(href).hostname+' ↗'
+ return link.outerHTML
+}
 function faqRow(row){
  const [c,t,a,...ids]=row
  const [bg,ink]=topicColors[c]
  const date=row.date||refs[ids[0]]?.[2]||'2026-12-21'
  const meta=`${cats[c]} · <time datetime="${date}" aria-label="최종 업데이트 ${date}">${date.replaceAll('-','.')}</time>`
- return `<details name="faqItem" data-id="${row.id}"><summary><span class="fqBadge" aria-hidden="true" style="background:${bg};color:${ink}">${topicIcon(c,18)}</span><span>${escapeFaq(t)}<small>${meta}</small></span></summary><div class="fqAnswer">${a}${sources(ids,row.date)}</div></details>`
+ return `<details name="faqItem" data-id="${row.id}"><summary><span class="fqBadge" aria-hidden="true" style="background:${bg};color:${ink}">${topicIcon(c,18)}</span><span>${escapeFaq(t)}<small>${meta}</small></span></summary><div class="fqAnswer">${a}${sources(ids,row.date)}${referenceLink(row)}</div></details>`
 }
 function paint(){
  const q=norm(search.value)
@@ -4377,7 +4430,7 @@ function hydrate(post){
   answer=el.innerHTML
  }
  const date=new Date(Date.parse(post.updated)+32400000).toISOString().slice(0,10)
- return Object.assign([post.category,post.title,answer,...(base?base.slice(3):[-1])],{id:post.id,date,parts:post.parts,revision:post.revision})
+ return Object.assign([post.category,post.title,answer,...(base?base.slice(3):[-1])],{id:post.id,date,parts:post.parts,reference:post.reference_url,revision:post.revision})
 }
 let generation=0
 function applyPosts(posts){
@@ -4406,7 +4459,10 @@ window.manageFaq=async function(list,status,key,active){
  bar.className='faqBar'
  bar.innerHTML='<input type="search" placeholder="질문 검색" aria-label="질문 검색">'
  const searchBox=bar.firstChild
- bar.append(action('+ 글쓰기',()=>edit()))
+ const write=action('',()=>edit())
+ write.setAttribute('aria-label','새 질문 작성')
+ write.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l4 4M4 16l-1 5 5-1L20 8a2.83 2.83 0 0 0-4-4Z"/></svg>'
+ bar.append(write)
  list.replaceChildren(bar,results)
  function render(){
   results.replaceChildren()
@@ -4426,9 +4482,11 @@ window.manageFaq=async function(list,status,key,active){
   const modal=pop(row?'질문 편집':'새 질문 작성')
   modal.classList.add('faqEditor')
   const form=document.createElement('form')
-  form.innerHTML='<label>카테고리<select></select></label><label>질문<textarea required rows="2" maxlength="160" placeholder="질문을 입력하세요"></textarea></label><fieldset><legend>답변</legend></fieldset><p role="status">저장하면 두 사이트에 바로 공개돼요.</p><footer><button type="button">취소</button><button type="submit">저장하기</button></footer>'
+  form.innerHTML='<label>카테고리<select></select></label><label>질문<textarea required rows="2" maxlength="160" placeholder="질문을 입력하세요"></textarea></label><fieldset><legend>답변</legend></fieldset><label>참고 링크 (선택)<input type="url" maxlength="2048" placeholder="https://" autocomplete="off"></label><p role="status">저장하면 두 사이트에 바로 공개돼요.</p><footer><button type="button">취소</button><button type="submit">저장하기</button></footer>'
   const [cat,title,group,msg,cancel,save]=form.querySelectorAll('select,textarea,fieldset,p,button')
   cats.slice(1).forEach((name,i)=>cat.add(new Option(name,i+1)))
+  const reference=form.querySelector('input[type=url]')
+  reference.value=row?.reference||''
   cat.value=row?.[0]||1
   title.value=row?.[1]||''
   const parts=row?.parts||(row?template(row[2]).nodes.map(n=>n.data.trim()):[''])
@@ -4449,7 +4507,9 @@ window.manageFaq=async function(list,status,key,active){
   form.onsubmit=async e=>{
    e.preventDefault()
    if(save.disabled||!active())return
-   const item={id,category:+cat.value,title:title.value.trim(),parts:inputs.map(f=>f.value.trim()),revision:row?.revision||0}
+   const url=referenceURL(reference.value.trim())
+   if(reference.value.trim()&&!url){msg.textContent='http 또는 https로 시작하는 참고 링크를 입력해 주세요.';return}
+   const item={id,reference_url:url||null,category:+cat.value,title:title.value.trim(),parts:inputs.map(f=>f.value.trim()),revision:row?.revision||0}
    if(!item.title||item.parts.some(v=>!v)){msg.textContent='질문과 답변을 모두 입력해 주세요.';return}
    if(JSON.stringify(item.parts).length>18000){msg.textContent='답변 길이를 줄여 주세요.';return}
    save.disabled=true
@@ -4550,7 +4610,7 @@ let selected=0
 readPosts().then(posts=>{if(!generation&&posts.length)applyPosts(posts)}).catch(()=>{})
 function dockPaint(){
  Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
- items.innerHTML=matching(selected,norm(query.value)).map(([c,t,a,...ids])=>'<details name="dockFaq"><summary>'+escapeFaq(t)+'</summary><div>'+a+sources(ids)+'</div></details>').join('')||'<p>검색 결과가 없어요.</p>'
+ items.innerHTML=matching(selected,norm(query.value)).map(row=>{const [c,t,a,...ids]=row;return '<details name="dockFaq"><summary>'+escapeFaq(t)+'</summary><div>'+a+sources(ids,row.date)+referenceLink(row)+'</div></details>'}).join('')||'<p>검색 결과가 없어요.</p>'
  items.scrollTop=0
 }
 cats.forEach((label,i)=>tabs.append(action(label,()=>{selected=i;dockPaint();tabs.children[i].scrollIntoView({block:'nearest',inline:'nearest'})})))
