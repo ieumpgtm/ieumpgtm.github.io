@@ -1460,7 +1460,7 @@ dialog.sheet .recoverLink{display:block;margin:12px auto 0;font-size:13px;color:
 }
 
 /* SEED Snackbar · Positive */
-#savedToast{position:fixed;z-index:10000;inset:auto 0 calc(8px + env(safe-area-inset-bottom,0px));margin:auto;box-sizing:border-box;width:min(464px,100% - 16px);min-height:44px;padding:10px 16px 10px 10px;border-radius:8px;background:#2a3038;display:flex;align-items:center;gap:10px}
+#savedToast{position:fixed;z-index:10000;inset:auto 0 auto;margin:auto;box-sizing:border-box;width:min(464px,100% - 16px);min-height:64px;padding:16px;border-radius:8px;background:#2a3038;display:flex;align-items:center;gap:10px}
 #savedToast svg{flex:none;margin-right:-2px}
 #savedToast span{color:#fff;font-size:14px;font-weight:400;line-height:19px;word-break:keep-all;overflow-wrap:anywhere}
 #savedToast button{position:relative;flex:none;width:auto;height:auto;min-height:0;padding:0;margin:0 0 0 auto;border:0;background:none;color:#f60;font-size:14px;line-height:19px;font-weight:700;white-space:nowrap}
@@ -3283,15 +3283,17 @@ function savedToast(h,stage,rid,shared){
  profile();requestAnimationFrame(()=>$('.responses').scrollIntoView({block:'center'}))
  })
  toast.append(go)
+ $('header').classList.remove('tucked')
+ const positionToast=()=>toast.style.top=($('header').offsetHeight+12)+'px'
+ positionToast()
  $('#survey').append(toast)
- const dismiss=()=>toast.remove()
- toast.onkeydown=e=>{if(e.key==='Escape')dismiss()}
- let timer=setTimeout(dismiss,12000)
- toast.onfocusin=toast.onmouseenter=()=>clearTimeout(timer)
- toast.onfocusout=toast.onmouseleave=()=>{
-  clearTimeout(timer)
-  if(!toast.matches(':focus-within,:hover'))timer=setTimeout(dismiss,12000)
+ window.addEventListener('resize',positionToast)
+ const dismiss=()=>{
+  window.removeEventListener('resize',positionToast)
+  toast.remove()
  }
+ toast.onkeydown=e=>{if(e.key==='Escape')dismiss()}
+ setTimeout(dismiss,10000)
 }
 function manageRecord(auth,remove){
  const local=get().find(x=>auth.rid?x.rid===auth.rid:x.token===auth.token)
@@ -3671,7 +3673,7 @@ $('#manage').onclick=()=>{
   const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight))
   top.hidden=y<160||($('main>section').hidden&&$('#aid').hidden&&$('#faq').hidden)
   if(!startPage.hidden){header.classList.toggle('tucked',y>48);return}
-  if(!mobileTabs.matches||y<24||document.querySelector('dialog[open]')){
+  if(!mobileTabs.matches||y<24||document.querySelector('dialog[open],#savedToast')){
    header.classList.remove('tucked');anchor=y;return
   }
   // Ignore small reversals during momentum scrolling.
