@@ -2184,6 +2184,11 @@ body main .hero:has(.art) article button:not(.cta):after{content:"  ›";color:#
  body main .hero:has(.art) article :is(button,a.cta){translate:0 -3px}
  body main :is(#results .heroBtns button,#aid .hero a.cta){box-sizing:border-box;width:142px;height:46px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:16px!important;padding:11px 8px!important;white-space:nowrap}
 }
+@media(max-width:820px){
+ body main .hero:has(.art) article:has(.shortCopy br) p{width:calc(100% + 38px);max-width:none!important;font-size:clamp(11px,3.3vw,13px)!important;letter-spacing:-.045em}
+ body main #aid .hero article p{font-size:12px!important;line-height:1.22!important;margin-top:4px!important}
+ body main .hero:has(.art) article :is(button,a.cta){translate:0 -6px}
+}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
