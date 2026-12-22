@@ -2195,7 +2195,9 @@ body main #hRail .directory:not(.expanded) button em{display:flex;align-items:ce
 @media(max-width:820px){
  body main #hRail .directory:not(.expanded){gap:10px}
  body main #hRail .directory:not(.expanded) button{flex:0 0 calc((100% - 20px)/2.5);min-width:0;padding:clamp(8px,2.6vw,14px)}
- body main #hRail .directory:not(.expanded) button b{font-size:clamp(11px,3.25vw,14px)!important;letter-spacing:-.065em}
+ body main #hRail .directory:not(.expanded) button b{font-size:clamp(12px,3.25vw + 1px,15px)!important;letter-spacing:-.065em}
+ body main #hRail .directory:not(.expanded) button .specialty{display:none}
+ body main #hRail .directory:not(.expanded) button .summaryLine{margin-top:12px}
  body main #hRail .directory:not(.expanded) button :is(em,.summaryLine,.specialty){font-size:clamp(10.5px,2.95vw,12px)!important}
 }
 body main section .hero.shared + .clinicIntro{margin:26px 0 4px!important}
