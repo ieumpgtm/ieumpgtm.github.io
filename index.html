@@ -2107,9 +2107,10 @@ body .menuDrawer .navGroup button small{font-size:12px;font-weight:400;color:#92
 .heroMark{position:absolute;left:7%;bottom:12%;font-size:4.2cqw;font-weight:850;display:flex;align-items:center;gap:.65em}
 .heroMark:before{content:"";background:white;width:.67em;height:.67em;border-radius:50%;box-shadow:.49em 0 white}
 @media(min-width:821px){
- #startPage .startHero:before{inset:5% 0 5% auto;width:510px;background-position:80px center}
- #startPage .startHero h1{font-size:32px;top:11%}
- #startPage .startHero span{font-size:17px;top:45%}
+ #startPage .startHero :is(h1,span,.heroMark){left:min(4vw,52px)}
+ #startPage .startHero:before{inset:5% auto 5% calc(75% - 300px);width:510px;background-position:80px center}
+ #startPage .startHero h1{font-size:32px;top:24px}
+ #startPage .startHero span{font-size:17px;top:122px}
  .heroMark{font-size:24px;bottom:10%}
 }
 #startPage #startNotes small{padding:2px 8px;font-size:12px!important;line-height:1.55}
