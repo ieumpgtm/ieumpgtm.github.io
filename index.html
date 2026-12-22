@@ -1457,10 +1457,8 @@ dialog.sheet .recoverLink{display:block;margin:12px auto 0;font-size:13px;color:
 
 @media(min-width:821px){
  main .hero .art.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;scale:1;transform:none}
- #aid .aidPanel #aidTabs[hidden]{display:none!important}
  #aid .aidPanel .aidInfo>article:nth-child(2){border-top:0;padding-top:0}
  #aid .aidPanel .aidInfo>article:nth-child(2)>h2{margin-top:0}
- #aid .aidPanel>.leavePane+.leavePane{border-top:1px solid var(--line)}
 }
 
 /* SEED Snackbar · Positive */
@@ -2757,8 +2755,7 @@ const faces=Array.from('🐼🐨🦘🦦🐧🐯🐶🐰🐱🐹🦁🦥🐵🐷
 // Append only. Older records store the index of each emoji.
 for(const emoji of ['🦁', '🦆', '🦊', '🦦', '🐿️', '🐧', '🐨', '🦉', '🦌', '🐳', '🐰', '🐶', '🐱', '🐼', '🐹', '🐥', '🐬', '🐵', '🐢', '🦋', '🦝', '🧸', '🐯', '🐆', '🦓', '🦒', '🐘', '🐪', '🦔', '🦘', '🐔', '🐦', '🦅', '🦢', '🦩', '🦚', '🦜', '🐸', '🐊', '🐙', '🐡', '🦐', '🦀', '🐌', '🐝', '🐺', '🐻', '🐻\u200d❄️', '🐴', '🦄', '🐷', '🐮', '🐑', '🐐', '🐭', '🦇', '🦖', '🦈', '🦑', '🐚', '🐞', '🪲', '🕊️', '🦉', '🦫', '🍎', '🍑', '🍓', '🍒', '🍇', '🍉', '🍌', '🍋', '🍊', '🍍', '🥑', '🌰', '🍀', '🌻', '🌷', '🌹', '🌸', '🌵', '🍁', '🍂', '☁️', '🌙', '⭐', '🌈', '⛄', '💐', '🪻', '🪷', '🌱', '🌿', '🌲', '🌴', '🍄', '☀️', '🌊'])if(!faces.includes(emoji))faces.push(emoji)
 const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('nav button:not(#startTab)')]
-const aidDesktop=matchMedia("(min-width:821px)")
-let selectedAidTab=0,aidKind=0
+let aidKind=0
 let summary=[],stats=[],total=[],cases=[],problem='',current=-1,seq=0
 const region=i=>i<5?'수도권':'대구',stamp=t=>new Date(t+32400000).toISOString().slice(0,10).replaceAll('-','.')
 function navigate(i){
@@ -3938,12 +3935,9 @@ arrow.onclick=()=>rail.scrollTo({left:arrow.textContent==='❮'?0:rail.scrollLef
 expand.onclick=()=>{
  const on=rail.classList.toggle('expanded');expand.setAttribute('aria-expanded',on);expand.textContent=on?'접기':'전체보기';railState()
 }
-aidDesktop.addEventListener("change",()=>aidTab(selectedAidTab))
 function aidTab(i){
- selectedAidTab=i
- $('#aidTabs').hidden=!!aidKind&&aidDesktop.matches
  document.querySelectorAll('#aidKinds button').forEach((b,j)=>b.setAttribute('aria-pressed',j===aidKind))
- document.querySelectorAll('.leavePane').forEach((el,j)=>el.hidden=!aidKind||(!aidDesktop.matches&&j!==i))
+ document.querySelectorAll('.leavePane').forEach((el,j)=>el.hidden=!aidKind||j!==i)
  const cta=$('#aid .hero .cta')
  if(!cta.dataset.original)cta.dataset.original=cta.href
  cta.href=aidKind?'https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19813':cta.dataset.original
