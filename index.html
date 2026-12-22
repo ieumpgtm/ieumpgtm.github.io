@@ -1860,7 +1860,12 @@ main .hero h1 :is(.wideCopy,.shortCopy){color:inherit}
 .metricGrid .metricRange,.metricGrid .metricLine span,.metricGrid .metricNote{color:#686563}
 @media(max-width:820px){
  #write #mine .record:first-child{border-top:0}
- #write #mine .record strong::before{content:"";display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323323c' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='5'/%3E%3Cpath d='M4 22q0-6 6-6h4q6 0 6 6'/%3E%3C/svg%3E")}
+}
+#write #mine .record strong::before{content:"";display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323323c' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='5'/%3E%3Cpath d='M4 22q0-6 6-6h4q6 0 6 6'/%3E%3C/svg%3E")}
+@media(min-width:821px){
+ #write #mine .record>div{align-items:center}
+ #write #mine .record :is(strong,time,details,summary){margin-block:0}
+ #mine .manageCase summary:before{width:2.5px;height:2.5px;box-shadow:0 -4.5px currentColor,0 4.5px currentColor}
 }
 #profile .responses .periodLine,#profile .caseTools{margin:6px 0 10px;min-height:41px}
 #profile .topicResult{padding-top:0;container-type:inline-size}
