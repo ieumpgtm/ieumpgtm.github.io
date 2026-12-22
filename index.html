@@ -2300,7 +2300,7 @@ body main section .clinicIntro + .areaTop{margin-top:4px}
 #faq #fqAnswers summary{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:11px;padding:15px 24px 15px 0;font-weight:600}
 #faq #fqAnswers summary small{margin:4px 0 0;color:#707580}
 #faq .fqBadge{display:grid;place-items:center;width:40px;height:40px;border-radius:10px}
-#faq #fqFind[hidden]+#fqCount{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#faq #fqFind[hidden]~#fqCount{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #faq #fqAnswers:has(>p){padding-block:16px}
 body main #faq .fqHeading{margin-bottom:14px;position:relative}
 body main #faq .fqHeading h1{margin:0}
@@ -2358,6 +2358,54 @@ body main #aid .aidPanel :is(.aidDocs,.aidAmounts,.flow){border-radius:0!importa
 #aid .routeMore>div p{font-size:13px;margin:4px 0 12px}
 #aid .routeMore>div p:last-child{margin:4px 0 0}
 @media(max-width:355px){#aid .aidRoute li{padding:8px 5px}#aid .aidRoute small{word-break:normal}}
+
+/* FAQ header and article links */
+#faq .fqBox{position:relative;isolation:isolate}
+#faq .fqTools{position:relative;padding-bottom:20px}
+#faq .fqTools:before{content:"";position:absolute;inset:-100vh 0 0;background:#f1f3f6;box-shadow:0 0 0 100vmax #f1f3f6;clip-path:inset(0 -100vmax);z-index:-1}
+#faq #fqChips button[aria-pressed=false]{background:white}
+#faq #fqAnswers{margin-top:6px}
+#faq #fqFind:focus-within{border-color:#dd651f}
+#faq #fqSearch:focus{outline:none;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ #faq #fqFind:not([hidden]){animation:openSearch .22s ease-out}
+ @keyframes openSearch{from{max-height:0;opacity:0;margin-block:0;overflow:hidden}to{max-height:46px;opacity:1}}
+}
+@media(max-width:600px){
+ #faq .fqTools{container-type:inline-size}
+ #faq #fqChips{gap:1cqw}
+ #faq #fqChips.hasMore{mask-image:none}
+ #faq #fqChips button{justify-content:center;padding:10px 0;gap:.65cqw;font-size:clamp(10px,3.17cqw,14px);letter-spacing:-.05em;width:18cqw}
+ #faq #fqChips button svg{width:min(3.35cqw,15px)}
+ #faq #fqChips button:first-child{width:13cqw}
+ #faq #fqChips button:nth-child(3){width:20cqw}
+ #faq #fqChips button:nth-child(5){width:22cqw}
+ #faq #fqChips button:nth-child(6){width:20cqw}
+ body main #aid .hero.shared .art img{scale:.94}
+ body main #results .hero.shared .art.play img{scale:1.22}
+}
+#startQuestions li::marker,#aid .aidStar{color:#f57831}
+#startQuestions details>a{display:block;text-align:right;color:#c65112;font-size:13px;font-weight:600;padding:0 5px 16px}
+#faq .fqCycle li>div{font-size:11.5px}
+#faq .fqCycle li strong{font-size:12px;margin-bottom:5px}
+.shotGuide{background:white;border-collapse:collapse;width:100%;margin:14px 0;font-size:13px}
+.shotGuide :is(th,td){padding:9px 6px;border-bottom:1px solid #eee;text-align:left;font-weight:500}
+.shotGuide thead{background:#e9ebee}
+.shotGuide tr>:last-child{text-align:center;white-space:nowrap}
+.shotGuide a,a.shotAll{color:#ae450e;text-decoration:underline;text-underline-offset:3px}
+#profile .responses .periodLine select.period{font-size:13px!important}
+#survey #questions select:has(option[value=""]:checked),#survey #questions select option[value=""]{color:black!important;-webkit-text-fill-color:black}
+#aid .cycleOptions>div ul{margin:10px 0;padding:0 6px 0 20px;font-size:12px;line-height:1.55;list-style:disc}
+#aid .cycleOptions>div li{display:list-item;list-style:disc;margin:5px 0;padding:0;font-size:12px}
+#aid .cycleOptions li:before{content:none}
+#aid .cycleOptions li::marker,#aid .cycleOptions li:first-child,#aid .cycleCheck b{color:#b64910}
+#aid .cycleCheck{margin-top:16px;font-size:14px}
+#aid .cycleCheck p{font-size:13px;margin:6px 0 0;line-height:1.65}
+#aid .routeMore+p.note{margin-top:18px}
+body main #aid .aidRoute li strong{font-size:14px!important;font-weight:600!important}
+body main #aid .aidRoute li p{font-size:12px!important;font-weight:400!important}
+body main .hero.shared:has(.clinicArt) article button.cta,body main #aid .hero.shared article a.cta{font-weight:700!important}
+#questions select option[value=""],#questions select:has(option[value=""]:checked){color:#000!important}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -2446,12 +2494,12 @@ body main #aid .aidPanel :is(.aidDocs,.aidAmounts,.flow){border-radius:0!importa
 </article>
 <article class=cycleChoice>
 <details class=aidFold open><summary><h2>신선과 동결, 어떻게 신청하나요?</h2></summary>
-<p>이번 주기에 난자를 채취하는지 확인하세요.</p>
-<div class=cycleOptions><div><h3>신선으로 신청</h3><b>난자 채취 있음</b><p>신선배아를 이식하거나 배아를 얼려 보관해요.</p></div>
-<div><h3>동결로 신청</h3><b>난자 채취 없음</b><p>이전에 얼려 둔 배아를 해동해 이식해요.</p></div></div>
+<div class=cycleOptions><div><h3>신선으로 신청</h3><ul><li>난자 채취가 있는 주기</li><li>신선배아 이식</li><li>배아 동결용 난자 채취</li></ul></div>
+<div><h3>동결로 신청</h3><ul><li>얼려둔 배아 해동 이식</li><li>채취 없이 이식만</li></ul></div></div>
+<div class=cycleCheck><strong>제출 전 확인하세요</strong><p>난자 채취가 있으면 <b>신선</b>, 채취 없이 이식만 하면 <b>동결</b>로 신청하세요. 동결이식이 목표여도 채취 주기는 <b>신선으로 신청</b>하세요.</p></div>
 </details>
 </article><article class=aidChecks>
-<details class=aidFold open><summary><h2>신청 전 확인하세요</h2></summary>
+<details class=aidFold open><summary><h2>신청 전 확인하세요 <span class=aidStar aria-hidden=true>*</span></h2></summary>
 <ul><li>난임진단서는 보통 최초 신청 때 제출해요. 시술 종류가 바뀌거나 보건소에서 요청하면 다시 제출하세요.</li>
 <li>시술 회차마다 새로 신청하고 배우자 동의까지 완료하세요.</li>
 <li>시술 주기를 시작할 때 지원결정통지서를 병원에 제출하세요. 제출 전 검사비와 약제비, 시술비는 지원되지 않을 수 있어요.</li></ul>
@@ -2512,8 +2560,8 @@ body main #aid .aidPanel :is(.aidDocs,.aidAmounts,.flow){border-radius:0!importa
 <section id=faq hidden>
 <div class=fqBox>
 <div class=fqHeading><h1>자주 묻는 질문</h1><button id=fqToggle aria-expanded=false aria-controls=fqFind aria-label="질문 검색"><svg viewBox="0 0 24 24" width=20 height=20 stroke="currentColor" stroke-width=1.8 fill=none aria-hidden=true><circle cx=10 cy=10 r=7 /><path d="m15 15 6 6"/></svg></button></div>
-<div class=fqTools><div id=fqChips role=group aria-label="질문 카테고리"></div></div>
 <div id=fqFind class=fqFind hidden><input id=fqSearch type=search placeholder="키워드를 검색하세요." aria-label="질문 검색" maxlength=100></div>
+<div class=fqTools><div id=fqChips role=group aria-label="질문 카테고리"></div></div>
 <div id=fqCount role=status></div><div id=fqAnswers></div>
 </div></section>
 <section id="startPage" hidden>
@@ -4166,10 +4214,10 @@ const questions=[
 [4,'생리 시작부터 난자 채취까지 얼마나 걸리나요?','생리 시작부터 난자 채취까지 약 2주를 예상할 수 있어요. 채취 후에는 배아를 며칠 더 배양해요.'+retrieval,6,3],
 [3,'시험관 시술 단계별로 어떤 주사를 맞나요?',`주사는 시술 단계에 따라 역할이 달라요. 아래 제품은 예시이며, 처방에 따라 일부 단계는 생략하거나 다른 약을 쓸 수 있어요.
 <ol class="fqShots">
-<li><strong>난포 키우기 · 과배란 유도</strong>보통 생리 2~3일째부터 여러 난포가 함께 자라도록 도와요.<small>FSH 제제 · 고날에프, 퓨레곤, 레코벨<br>hMG 제제 · 메노푸어<br>FSH와 LH 복합제 · 퍼고베리스</small></li>
-<li><strong>조기 배란 억제</strong>난자를 채취하기 전에 배란되지 않도록 해요. 길항요법에서는 난포가 자라는 동안 주사를 추가해요.<small>GnRH 길항제 · 세트로타이드, 오가루트란</small></li>
-<li><strong>난자 최종 성숙 · 트리거 주사</strong>흔히 ‘난포 터지는 주사’라고 불러요. 보통 채취 34~36시간 전에 맞아 난자가 마지막 성숙 단계를 거치도록 해요.<small>hCG 제제 · 오비드렐<br>GnRH 작용제 · 데카펩틸</small></li>
-<li><strong>착상 준비 · 황체기 보조</strong>채취 후나 이식 전후에 프로게스테론을 보충해 자궁내막을 유지해요. 질정을 쓰기도 해요.<small>프로게스테론 주사 · 프로루텍스</small></li>
+<li><strong>난포 키우기 · 과배란 유도</strong>보통 생리 2~3일째부터 여러 난포가 함께 자라도록 도와요.<small>FSH 제제 - 고날에프, 퓨레곤, 레코벨<br>hMG 제제 - 메노푸어<br>FSH와 LH 복합제 - 퍼고베리스</small></li>
+<li><strong>조기 배란 억제</strong>난자를 채취하기 전에 배란되지 않도록 해요. 길항요법에서는 난포가 자라는 동안 주사를 추가해요.<small>GnRH 길항제 - 세트로타이드, 오가루트란</small></li>
+<li><strong>난자 최종 성숙 · 트리거 주사</strong>흔히 ‘난포 터지는 주사’라고 불러요. 보통 채취 34~36시간 전에 맞아 난자가 마지막 성숙 단계를 거치도록 해요.<small>hCG 제제 - 오비드렐<br>GnRH 작용제 - 데카펩틸</small></li>
+<li><strong>착상 준비 · 황체기 보조</strong>채취 후나 이식 전후에 프로게스테론을 보충해 자궁내막을 유지해요. 질정을 쓰기도 해요.<small>프로게스테론 주사 - 프로루텍스</small></li>
 </ol>트리거 주사는 채취 일정과 연결돼 있어요. 병원이 지정한 시간을 놓쳤다면 임의로 추가 투여하지 말고 바로 병원에 연락하세요.`,shotGuide],
 [4,'같은 과배란 주사인데 왜 채취하는 난자 수가 다른가요?','같은 약을 써도 이번 주기에 자랄 수 있는 난포 수와 약에 대한 반응은 사람마다 달라요. 같은 사람도 주기마다 차이가 날 수 있어요. 초음파에서 보이는 모든 난포에서 성숙한 난자가 나오는 것도 아니에요.<br><br>의료진은 나이, 난소 예비력 검사(AMH), 초음파로 본 작은 난포 수와 이전 시술 반응을 함께 살펴 다음 계획을 세워요.',ovarianResponse],
 [4,'과배란 주사의 FSH, LH, hMG는 어떻게 다른가요?','FSH(난포자극호르몬)는 난포가 자라도록 돕고, LH(황체형성호르몬)는 난포 성장에 필요한 호르몬 생성을 도와요.<br><br>고날에프와 퓨레곤은 FSH 제제예요. 메노푸어 같은 hMG 제제는 FSH와 LH에 해당하는 작용을 함께 해요. 퍼고베리스는 재조합 FSH와 LH를 한 제품에 담았어요.<br><br>LH를 더한다고 누구나 난자를 더 많이 얻는 건 아니에요. 약을 선택할 때는 이전 주기에 난포가 어떻게 자랐는지도 고려해요.',ovarianResponse],
@@ -4196,26 +4244,26 @@ const questions=[
 <tr><th scope="row">부담</th><td>난포별 성장 속도가 달라 초음파로 길항제 시작 시점 확인 필요</td></tr>
 </tbody></table>세 방법 모두 난포가 충분히 자라면 난자의 최종 성숙을 돕는 트리거 주사를 맞아요. 위 일정은 예시예요. 실제 주사 날짜와 시간은 담당 의료진의 안내를 따라 주세요.`,protocols],
 [4,'과배란 유도 중에는 왜 자주 내원하나요?','난소가 약에 어떻게 반응하고 난포가 얼마나 자랐는지 초음파나 혈액검사로 확인해요. 그 결과를 보고 의료진이 약을 조절하고 채취 시점을 정해요.',6],
-[4,'난자 채취 당일에는 무엇을 하나요?','일반적으로 진정 또는 마취 상태에서 초음파로 위치를 확인하며 난자를 채취해요. 정자는 당일 채취하거나 미리 보관한 검체를 쓸 수 있어요. 금식과 귀가 방법은 병원 안내를 따르세요.',6,2],
+
 [4,'난자 채취 후 통증은 며칠 가나요?','생리통처럼 아랫배가 뻐근한 느낌은 보통 1~3일 안에 줄어들어요. 며칠간 소량의 출혈이나 갈색 분비물이 있을 수도 있어요. 당일은 충분히 쉬고, 통증이 심해지거나 출혈이 많아지거나 열이 나면 바로 시술 병원에 연락하세요. 숨이 차거나 실신할 것 같으면 즉시 응급 진료를 받으세요.',painRef],
-[4,'채취 후 어떤 증상이 있으면 바로 연락해야 하나요?','배가 아프면서 심하게 붓거나 구토가 나고 어지러우면 시술 병원에 바로 연락하세요. 숨쉬기 어렵거나 가슴이 아프면 난소과자극증후군 등 응급 상황일 수 있으니 119에 연락하거나 응급실로 가세요.',2],
+
 [5,'PGT-M 후 동결배아 이식까지 얼마나 걸리나요?','PGT-M 결과를 확인하고 이식할 배아를 정해요. 아래 예시에서는 새 생리가 시작된 날부터 이식까지 약 2~3주가 걸려요.'+transfer,4,6],
 [6,'난임부부 시술비 지원은 어디에 신청하나요?','정부24의 난임부부 시술비 지원 신청에서 온라인으로 신청하거나 관할 보건소에 문의하세요. 체외수정·인공수정 지원에 필요한 난임 진단서 등 구비서류와 신청 시점을 시술 전에 확인하세요.',1],
 [6,'PGT-M 검사비도 시술비 지원에 포함되나요?','정부24의 지원 안내는 체외수정과 인공수정을 대상으로 해요. 이 안내만으로 맞춤형 검사법 제작비나 배아 유전자검사비 지원 여부를 판단하기 어려워요. 병원에서 항목별 견적을 받아 관할 보건소에 확인하세요.',1],
 [6,'난임치료휴가는 며칠까지 쓸 수 있나요?','고용노동부 안내에 따르면 연간 최대 6일이며 2026년 11월 27일부터 6일 중 4일이 유급이에요. 회사에 휴가를 신청하는 절차와 고용보험 급여 신청 요건은 안내문에 첨부된 가이드를 확인하세요.',7]
 ]
 refs.push(['영국 국민보건서비스(NHS) · 인공수정','https://www.nhs.uk/tests-and-treatments/intrauterine-insemination-iui/'])
-const injectionLinks=[
- ['레코벨','https://m.site.naver.com/1ZezY'],
- ['퍼고베리스','http://m.site.naver.com/0QPjM'],
- ['퓨레곤','http://m.site.naver.com/19y5f'],
- ['가니레버 · IVF-M · 폴리트롭 · 유트로핀','https://m.site.naver.com/1Oixa']
-]
+const injectionLinks=[["퓨레곤 펜(Puregon Pen)", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2846&menuNo=200050&pageIndex=1"], ["레코벨", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2834&menuNo=200050&pageIndex=1"], ["유트로핀펜", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2833&menuNo=200050&pageIndex=1"], ["메노푸어 75 IU", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2832&menuNo=200050&pageIndex=1"], ["메노푸어 600 IU", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2831&menuNo=200050&pageIndex=1"], ["IVF M HP 75", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2830&menuNo=200050&pageIndex=1"], ["퍼고베리스", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2298&menuNo=200050&pageIndex=1"], ["오비드렐", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2297&menuNo=200050&pageIndex=1"], ["IVF M HP", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2296&menuNo=200050&pageIndex=1"], ["세트로타이드", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2295&menuNo=200050&pageIndex=2"], ["가니레버", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2294&menuNo=200050&pageIndex=2"], ["폴리트롭", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?menuNo=200050&nttId=2293&pageIndex=2"], ["고날에프", "https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/view.do?nttId=2292&menuNo=200050&pageIndex=2"]]
+
+
+
+
+
 const seoul=refs.push(['서울의료원 가임센터 · 난임 진료와 시술 FAQ','https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000005/list.do?menuNo=200019'])-1
 questions.push(
 [3,'직장을 다니면서 시험관 시술을 받을 수 있나요?','네. 서울의료원은 한 주기에 약 3~5회 방문하는 경우를 예로 들어요. 난포 성장에 따라 일정이 바뀔 수 있어요. 난자 채취 날에는 마취 후 회복 시간을 고려해 휴가를 계획하고, 업무 복귀 시점은 병원에 확인하세요.',seoul],
 [4,'과배란 주사를 맞으면 폐경이 빨라지나요?','과배란 주사가 폐경을 앞당긴다는 근거는 없어요. 그 주기에 자라기 시작한 난포 중 자연적으로 퇴화할 난포도 함께 자라도록 돕는 방식이에요.',seoul],
-[4,'난임클리닉 자가주사 교육은 어디에서 확인하나요?','세브란스 난임클리닉 주사 교육 QR코드로 연결되는 링크예요. 아래에서 처방받은 약 이름을 선택하세요. 용량이나 시간이 불확실하면 투여 전에 처방 병원에 문의하세요.'],
+[4,'자가주사 교육은 어디에서 확인하나요?','서울의료원 가임센터에서 처방받은 주사의 이름과 용량에 맞는 교육을 확인하세요. 투여량이나 시간이 불확실하면 처방 병원에 문의하세요.'],
 [5,'배아 이식 후 질정이나 주사는 매일 같은 시간에 사용해야 하나요?','약의 효과를 유지하려면 처방받은 시간 간격을 지키는 게 중요해요. 시간을 놓쳤다면 임의로 두 번 사용하지 말고 처방한 병원에 확인하세요.',seoul],
 [5,'한 번에 이식할 수 있는 배아 수가 정해져 있나요?','다태임신 위험을 줄이기 위해 연령과 배아 발달 단계에 따라 이식 수를 제한해요. 서울의료원이 인용한 2016년 보건복지부 기준에서 35세 미만은 분할기 최대 2개, 포배기 최대 1개이고, 35세 이상은 각각 최대 3개와 2개예요. 이는 권장 개수가 아닌 당시 상한이에요. 현재 적용 기준과 적합한 이식 수는 담당 의료진에게 확인하세요.',seoul]
 )
@@ -4231,7 +4279,7 @@ const icons=[
 const rail=$('#fqCards'),page=$('#faq'),chips=$('#fqChips'),search=$('#fqSearch'),answers=$('#fqAnswers')
 const colors=['#8194af','#7788df','#39b79d','#409dea','#eea42a','#f77d70','#a283d9']
 let category=0
-const sources=ids=>ids.length===0?'<div class="fqRefs fqInjection">'+injectionLinks.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+name+' 주사 교육 (새 창)">'+name+'<span aria-hidden="true">↗</span></a>').join('')+'<small>출처 · 세브란스 난임클리닉 주사 교육 안내판</small></div>':sourceCard(refs[ids[0]])
+const sources=ids=>ids.length?sourceCard(refs[ids[0]]):`<table class="shotGuide"><thead><tr><th>주사 이름</th><th>자가주사 교육</th></tr></thead><tbody>${injectionLinks.map(([name,url])=>`<tr><th scope="row">${name}</th><td><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name} 교육 보기">교육 보기 ↗</a></td></tr>`).join('')}</tbody></table><a class="shotAll" href="https://www.seoulmc.or.kr/fertilitycenter/site/bbs/B0000017/list.do?menuNo=200050" target="_blank" rel="noopener noreferrer">서울의료원 가임센터 전체 목록 ↗</a>`
 function sourceCard([name,url,date="2026-12-21"]){
  return `<div class="fqRefs sourceCard">
   <div><small><strong>참고자료</strong> ${name.split(" · ")[0]}</small>
@@ -4280,18 +4328,31 @@ cats.forEach((name,i)=>{
  if(i)rail.append(card)
 })
 $('#fqMore').onclick=()=>{show(5);select(0,true)}
-[questions.find(q=>q[2].endsWith(retrieval)),...questions.slice(0,2)].forEach(([,label,answer])=>{
+[questions.find(q=>q[2].endsWith(retrieval)),questions.find(q=>q[2].endsWith(transfer)),questions[1]].forEach(([,label,answer])=>{
  const item=document.createElement('details')
  item.setAttribute('name','homeQuestion')
  const title=document.createElement('summary')
  title.textContent=label
  const points=document.createElement('ul')
- for(const sentence of answer.replace(retrieval,"").split(/(?<=[.!?])\s+/)){
+ for(const sentence of answer.replace(retrieval,"").replace(transfer,"").split(/(?<=[.!?])\s+/)){
   const point=document.createElement('li')
   point.textContent=sentence
   points.append(point)
  }
- item.append(title,points)
+ const link=document.createElement('a')
+ link.href='#faq'
+ link.textContent='본문 이동 >'
+ link.onclick=e=>{
+  e.preventDefault()
+  window.addEventListener("hashchange",()=>{
+   select(0,true)
+   const row=answers.querySelectorAll('details')[questions.findIndex(q=>q[1]===label)]
+   row.open=true
+   requestAnimationFrame(()=>row.scrollIntoView({block:"start"}))
+  },{once:true})
+  show(5)
+ }
+ item.append(title,points,link)
  $('#startQuestions').append(item)
 })
 const toggle=$('#fqToggle'),find=$('#fqFind')
