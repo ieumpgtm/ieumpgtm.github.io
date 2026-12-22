@@ -2018,7 +2018,7 @@ body>main{
 @media(max-width:820px){
  body>main{--section-size:17px;--item-size:13px}
 }
-body main section .hero article h1,body main #results .hero.shared article h1{font-size:var(--hero-size)!important;line-height:1.23}
+@media(min-width:821px){body main section .hero article h1,body main #results .hero.shared article h1{font-size:var(--hero-size)!important;line-height:1.23}}
 body main section :is(.process,.clinicIntro,#write,.compareTop,#faq,.fqBox,#policy,#fqPreview,.responses,.aidPanel,.contact) :is(h1,h2),
 body main #profile :is(.contact h1,.responses h2),body main #survey h2.basic,body main #cmpTitle{
  font-size:var(--section-size)!important;font-weight:700!important;line-height:1.4;letter-spacing:-.04em
@@ -2036,7 +2036,6 @@ body main #faq #fqAnswers summary small,body main #profile .contact small{
 body main :is(.overview,.explain,.aidPanel) :is(h1,h2)+p{margin-top:var(--list-gap)}
 body main #faq .fqBox h1,body main #profile .responses h2{margin-bottom:var(--list-gap)}
 body main #guide li p,body main #policy .overview p{font-size:var(--copy-size)!important;font-weight:400}
-@media(max-width:820px){body main section .hero article p{font-size:13px!important}}
 body main #startPage h2{font-size:var(--section-size);line-height:1.4}
 #clinicPicker{display:none}
 @media(max-width:820px){
