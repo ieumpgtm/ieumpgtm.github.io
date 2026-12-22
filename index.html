@@ -2206,7 +2206,7 @@ body main section .clinicIntro + .areaTop{margin-top:4px}
 .summaryAbbr{font-size:12px;color:#868d99;letter-spacing:.025em;margin-top:5px}
 .summaryTag{align-self:flex-start;margin-left:auto;white-space:nowrap;color:#bb581f;background:#fff3ea;padding:6px 10px;font-size:11px;font-weight:600;border-radius:30px}
 .summaryFeature{margin-top:16px;font-size:14px;line-height:1.5;word-break:keep-all}
-#profile .clinicSummary .clinicDetails{border-top:1px solid #eceef1;margin:18px 0 0;padding-top:18px;gap:8px 16px}
+#profile .clinicSummary .clinicDetails{border-top:1px solid #eceef1;margin:11px 0 0;padding-top:11px;gap:8px 16px}
 #profile .clinicSummary .clinicDetails :is(p,a.clinicTel){margin:0;font-size:12px;letter-spacing:-.035em}
 @media(max-width:370px){
  #profile .contact.clinicSummary{padding:14px}
@@ -2219,7 +2219,7 @@ body main section .clinicIntro + .areaTop{margin-top:4px}
  #policy .overview>div>p{margin-top:4px!important}
  #policy .overview .count{margin-top:10px!important;padding-block:10px}
  #policy .count p{margin-block:5px}
- #policy .rules>div{padding-block:0}
+ #policy .rules>div{padding-block:10px}
  #comparisonBody{padding-block:16px}
  #comparisonBody .compareLink{padding-bottom:0}
  #comparisonBody dl{margin-top:12px}
@@ -2703,11 +2703,12 @@ function responseScore(c){
  const value=Number(JSON.parse(c.metrics)[65+categoryIdx])
  return value>0?'<span class="scoreBadge" aria-label="만족도 '+value+'"><span aria-hidden="true">★</span> '+value.toFixed(1)+'</span>':''
 }
+const clinicChipName=i=>hospitals[i].replace('(신촌)','')
 const clinicPicker=$('#clinicPicker')
 for(const i of clinicOrder){
  const link=document.createElement('a')
  link.href='#hospital-'+i
- link.textContent=hospitals[i]
+ link.textContent=clinicChipName(i)
  clinicPicker.append(link)
 }
 function centerClinic(){
@@ -2766,7 +2767,7 @@ function profile(){
  return f.opts&&!v?'':'<div class=datum>'+({'예약부터 초진까지':'초진까지','유전자 검사 인원':'검사 인원','유전자 검사 총비용':'총비용','검사 결과 대기':'결과 대기'}[f.name]||f.name)+'<b>'+(f.opts?f.opts[j]:v+f.u)+'</b></div>'
  }).join('')+'</div></article>').join('')+'</div>'+(desktopCases.matches?responsePages(pub.length):'')
  }
- $('#profile').innerHTML=out+'</div><div class=clinicStrip>'+hospitals.map((name,i)=>'<a href="#hospital-'+i+'" '+(h===i?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</div>'
+ $('#profile').innerHTML=out+'</div><div class=clinicStrip>'+hospitals.map((name,i)=>'<a href="#hospital-'+i+'" '+(h===i?'aria-current="page"':'')+'>'+clinicChipName(i)+'</a>').join('')+'</div>'
  if(desktopCases.matches)document.querySelectorAll('#profile .personal .comment b').forEach(foldAnswer)
  const switcher=document.createElement('select')
  switcher.className='clinicSwitch'
@@ -3398,7 +3399,7 @@ function mountComparison(){
  panel.innerHTML='<div class="compareTop"><h2 id="cmpTitle">병원별 비교</h2><div><button aria-label="이전 병원">‹</button><span aria-live="polite"></span><button aria-label="다음 병원">›</button></div></div><p>좌우로 넘겨 주요 7개 병원의 장점과 문의처를 비교해 보세요.</p><div class="compareNames"></div><div id="comparisonBody"></div>'
  $('#hRail').after(panel)
  for(const h of clinicOrder){
-  const tab=action(hospitals[h],()=>selectCompare(h))
+  const tab=action(clinicChipName(h),()=>selectCompare(h))
   tab.dataset.h=h
   $('.compareNames').append(tab)
  }
