@@ -1115,11 +1115,6 @@ main .areaTop .areas button[aria-pressed=true]{background:#242529;color:white;bo
 #pin{padding:14px;background:#f5f6f8;border:0;border-radius:10px;font-size:16px;width:100%}
 .unlock.sheet form button{font-size:14px}
 .unlock.sheet form button:first-of-type{background:#ff6f0f;color:white}
-#savedToast{position:fixed;z-index:10000;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(640px,94vw);background:white;border-radius:14px;border:1px solid #dedfe2;box-shadow:0 5px 20px #17243922;display:flex;align-items:center;padding:20px 42px 20px 18px;gap:14px}
-#savedToast i{background:linear-gradient(135deg,#3279ff 10%,#a26893,#ff711a 90%);color:white;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:700 24px system-ui;flex:none}
-#savedToast p{margin:4px 0 0;font-size:14px;color:#656971;line-height:1.4}
-#savedToast button{border:0;background:#ff6f0f;color:white;font-size:14px;padding:10px 14px;border-radius:32px;margin-left:auto;white-space:nowrap}
-#savedToast button:last-child{position:absolute;right:0;top:0;background:none;color:#777;font-size:20px;padding:4px 10px}
 #memo .memoBar{display:block}
 #memo .memoBar .noteHead{display:flex;gap:4px;align-items:center;justify-content:flex-end;margin:12px 0 0;border-top:1px solid #eee;padding-top:6px}
 #memo .memoBar .noteHead:before{display:none}
@@ -1151,13 +1146,6 @@ main .areaTop .areas button[aria-pressed=true]{background:#242529;color:white;bo
  #memo #mTabs button,#aid #aidTabs button,#profile .responses .responseSwitch .tabRow button{height:42px;font-size:14px}
  #memo #mTabs button[aria-pressed=true]:after,#aid #aidTabs button[aria-pressed=true]:after,#profile .responses .responseSwitch .tabRow button[aria-pressed=true]:after{left:6px;right:6px}
  #memo .memoBar #filters{justify-content:space-between;width:100%}
-}
-@media(max-width:520px){
- #savedToast{padding:24px 12px 16px;gap:8px;font-size:14px}
- #savedToast i{width:32px;height:32px;font-size:20px}
- #savedToast p,#savedToast button{font-size:12px}
- #savedToast button{padding:8px}
- #savedToast button:last-child{font-size:17px;padding:0 8px}
 }
 #profile .clinicBrand,.clinicDetails{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
 #profile .clinicBrand{justify-content:space-between;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #ececef}
@@ -1240,12 +1228,6 @@ main section:has(#hRail) .hero .cta{background:#fff;color:#202124;border:1px sol
 #survey #questions .flatRate.grouped h3{font-size:16px}
 #survey #stars button{font-size:24px;padding:4px}
 #survey label:has(:is(#consent,#publish)){font-size:12px;font-weight:400}
-#survey #savedToast{position:relative;inset:auto;transform:none;margin:10px auto 0;width:100%;grid-column:1/-1;z-index:1;scroll-margin-bottom:18px}
-#survey #savedToast button{flex:none}
-@media(max-width:520px){
- #survey #savedToast{display:grid;grid-template-columns:32px 1fr;padding:18px 14px 14px}
- #survey #savedToast button:not(:last-child){grid-column:2;margin:3px 0 0;justify-self:start;padding:8px 12px}
-}
 
 /* Memo */
 #memo #editor{display:flex;flex-direction:column;align-items:stretch}
@@ -1326,9 +1308,6 @@ body dialog.sheet.unlock form input:focus{box-shadow:none;outline:none;border:1p
 #survey #questions .control select{padding-block:0}
 #survey #questions .control input[type=number]{appearance:textfield}
 #survey #questions .control input::placeholder{line-height:20px}
-#survey #savedToast{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px;padding:12px 26px 12px 12px;font-size:13px;box-shadow:0 2px 9px #3024100a}
-#survey #savedToast i{width:24px;height:24px;background:#fff1e6;color:#e76615;font-size:16px}
-#survey #savedToast button:not(:last-child){margin:0 0 0 auto;padding:5px 0;background:transparent;color:#bb4b08;font-size:13px}
 #memo #notes .paper button.fold:not([hidden]){display:grid;place-items:center;width:36px;height:24px;margin:-3px auto;border-radius:10px}
 #memo #notes .paper .fold:after{content:'';width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0}
 #memo #notes .paper .fold[aria-expanded=true]:after{transform:rotate(225deg)}
@@ -1478,6 +1457,17 @@ dialog.sheet .recoverLink{display:block;margin:12px auto 0;font-size:13px;color:
  #aid .aidPanel .aidInfo>article:nth-child(2){border-top:0;padding-top:0}
  #aid .aidPanel .aidInfo>article:nth-child(2)>h2{margin-top:0}
  #aid .aidPanel>:is(.aidAmounts,.two,.leavePane+.leavePane){border-top:1px solid var(--line)}
+}
+
+/* SEED Snackbar · Positive */
+#savedToast{position:fixed;z-index:10000;inset:auto 0 calc(8px + env(safe-area-inset-bottom,0px));margin:auto;box-sizing:border-box;width:min(464px,100% - 16px);min-height:44px;padding:10px 16px 10px 10px;border-radius:8px;background:#2a3038;display:flex;align-items:center;gap:10px}
+#savedToast svg{flex:none;margin-right:-2px}
+#savedToast span{color:#fff;font-size:14px;font-weight:400;line-height:19px;word-break:keep-all;overflow-wrap:anywhere}
+#savedToast button{position:relative;flex:none;width:auto;height:auto;min-height:0;padding:0;margin:0 0 0 auto;border:0;background:none;color:#f60;font-size:14px;line-height:19px;font-weight:700;white-space:nowrap}
+#savedToast button:after{content:"";position:absolute;inset:50% -8px auto;transform:translateY(-50%);height:44px}
+@media(prefers-reduced-motion:no-preference){
+ #savedToast{animation:snackEnter .15s ease-out}
+ @keyframes snackEnter{from{opacity:0;transform:scale(.8)}}
 }
 #fqPreview,#faq{min-width:0;color:#232429;letter-spacing:-.025em}
 #fqPreview{margin:18px 0;padding:10px 14px 6px;background:white;border-radius:14px;grid-column:1/-1}
@@ -3200,15 +3190,23 @@ $('#stopEdit').onclick=cancelEdit
 function savedToast(h,stage,rid,shared){
  $('#savedToast')?.remove()
  const toast=document.createElement('div');toast.id='savedToast';toast.setAttribute('role','status')
- toast.innerHTML='<i aria-hidden=true>✓</i><div><strong>'+hospitals[h]+' 기록을 저장했어요.</strong></div>'
- const go=action('기록 보러가기 >',async()=>{
+ toast.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#079171"/><path d="M7 12l3.3 3.3L17 8.7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span>'+hospitals[h]+' 기록을 저장했어요</span>'
+ const go=action('기록 보러가기',async()=>{
  toast.remove();await refresh();location.hash='hospital-'+h;route()
  period='all';categoryIdx=stage;mode=+shared
  caseIdx=Math.max(0,cases.filter(c=>c.h===h&&JSON.parse(c.metrics).stage===stage).sort((a,b)=>(caseTime(a)-caseTime(b))*(oldest?1:-1)).findIndex(c=>c.rid===rid))
  profile();requestAnimationFrame(()=>$('.responses').scrollIntoView({block:'center'}))
  })
- const close=action('×',()=>toast.remove());close.setAttribute('aria-label','닫기')
- toast.append(go,close);$('.submitRow').after(toast);toast.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>toast.remove(),12000)
+ toast.append(go)
+ $('#survey').append(toast)
+ const dismiss=()=>toast.remove()
+ toast.onkeydown=e=>{if(e.key==='Escape')dismiss()}
+ let timer=setTimeout(dismiss,12000)
+ toast.onfocusin=toast.onmouseenter=()=>clearTimeout(timer)
+ toast.onfocusout=toast.onmouseleave=()=>{
+  clearTimeout(timer)
+  if(!toast.matches(':focus-within,:hover'))timer=setTimeout(dismiss,12000)
+ }
 }
 function manageRecord(auth,remove){
  const local=get().find(x=>auth.rid?x.rid===auth.rid:x.token===auth.token)
