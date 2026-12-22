@@ -2288,6 +2288,11 @@ body main section .clinicIntro + .areaTop{margin-top:4px}
  #aid .aidPanel :is(.aidInfo>article:first-child,.flow,.aidAmounts,.leavePane)>h2:first-child{margin:0 0 12px}
 }
 #survey #questions .control.money input{padding-left:14px}
+.fqAnswer .fqShots{list-style:decimal-leading-zero;padding:0 0 0 26px;margin:14px 0;word-break:keep-all;overflow-wrap:anywhere}
+.fqShots li{padding:12px 0;border-top:1px solid #eceef1}
+.fqShots li::marker{color:#bc510f;font-weight:700}
+.fqShots strong{display:block;color:#20242c;margin-bottom:4px}
+.fqShots small{display:block;color:#515966;font-size:13px;line-height:1.65;background:#f5f6f8;border-radius:10px;padding:10px;margin-top:8px}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -4054,6 +4059,8 @@ const transfer=cycle('동결배아 이식 주기',[
 ],'호르몬으로 내막을 준비하는 주기의 예시예요. 자연주기에는 배란일을 기준으로 이식일을 정해요. 약을 시작하는 날과 검사일은 담당 의료진의 안내를 따르세요.')
 const protocols=refs.push(['베스트오브미여성의원 · 과배란 유도법','https://www.bestofmeclinic.com/board/33/1138'])-1
 const painRef=refs.push(['베스트오브미여성의원 · 채취 후 통증','https://www.bestofmeclinic.com/board/33/1156'])-1
+const ovarianResponse=refs.push(['용인신문 · 과배란 주사와 난소 반응','https://www.yonginilbo.com/mobile/article.html?no=110632','2026-12-23'])-1
+const shotGuide=refs.push([...refs[2],'2026-12-23'])-1
 const questions=[
 [1,'PGT-M이란 무엇인가요?','가족에게 확인된 단일유전자 질환의 변이가 배아에 있는지 이식 전에 확인하는 검사예요. 검사 결과를 바탕으로 해당 질환의 유전 위험을 낮출 수 있는 배아를 의료진과 함께 검토해요.',3],
 [1,'PGT-A, PGT-M, PGT-SR은 어떻게 다른가요?','PGT-A는 염색체 수의 이상을, PGT-M은 가족에게 확인된 특정 유전자 변이를 살펴봐요. PGT-SR은 부모의 염색체 구조 재배열과 관련해 배아에 염색체 일부가 더 있거나 부족한지 확인해요.',3,4],
@@ -4068,6 +4075,15 @@ const questions=[
 [3,'가족 구성원의 채혈이 필요한가요?','가족 안에서 변이가 어떻게 전달됐는지 확인하려고 부모나 자녀 등 가족의 검체가 필요할 수 있어요. 검사법에 따라 필요한 가족과 검체 종류가 달라지므로 미리 검사기관에 문의하세요.',4],
 [3,'유전자 지도나 맞춤형 검사 키트 제작은 얼마나 걸리나요?','가족의 변이를 배아에서 구별할 수 있도록 검사법을 설계하고 검증하는 과정이에요. 미국생식의학회는 수 주에서 수 개월까지 걸릴 수 있다고 설명해요. 가족 검체가 모두 준비된 시점을 기준으로 예상 일정을 물어보세요.',4],
 [4,'생리 시작부터 난자 채취까지 얼마나 걸리나요?','생리 시작부터 난자 채취까지 약 2주를 예상할 수 있어요. 채취 후에는 배아를 며칠 더 배양해요.'+retrieval,6,3],
+[2,'시험관 시술 단계별로 어떤 주사를 맞나요?',`주사는 시술 단계에 따라 역할이 달라요. 아래 제품은 예시이며, 처방에 따라 일부 단계는 생략하거나 다른 약을 쓸 수 있어요.
+<ol class="fqShots">
+<li><strong>난포 키우기 · 과배란 유도</strong>보통 생리 2~3일째부터 여러 난포가 함께 자라도록 도와요.<small>FSH 제제 · 고날에프, 퓨레곤, 레코벨<br>hMG 제제 · 메노푸어<br>FSH와 LH 복합제 · 퍼고베리스</small></li>
+<li><strong>조기 배란 억제</strong>난자를 채취하기 전에 배란되지 않도록 해요. 길항요법에서는 난포가 자라는 동안 주사를 추가해요.<small>GnRH 길항제 · 세트로타이드, 오가루트란</small></li>
+<li><strong>난자 최종 성숙 · 트리거 주사</strong>흔히 ‘난포 터지는 주사’라고 불러요. 보통 채취 34~36시간 전에 맞아 난자가 마지막 성숙 단계를 거치도록 해요.<small>hCG 제제 · 오비드렐<br>GnRH 작용제 · 데카펩틸</small></li>
+<li><strong>착상 준비 · 황체기 보조</strong>채취 후나 이식 전후에 프로게스테론을 보충해 자궁내막을 유지해요. 질정을 쓰기도 해요.<small>프로게스테론 주사 · 프로루텍스</small></li>
+</ol>트리거 주사는 채취 일정과 연결돼 있어요. 병원이 지정한 시간을 놓쳤다면 임의로 추가 투여하지 말고 바로 병원에 연락하세요.`,shotGuide],
+[4,'같은 과배란 주사인데 왜 채취하는 난자 수가 다른가요?','같은 약을 써도 이번 주기에 자랄 수 있는 난포 수와 약에 대한 반응은 사람마다 달라요. 같은 사람도 주기마다 차이가 날 수 있어요. 초음파에서 보이는 모든 난포에서 성숙한 난자가 나오는 것도 아니에요.<br><br>의료진은 나이, 난소 예비력 검사(AMH), 초음파로 본 작은 난포 수와 이전 시술 반응을 함께 살펴 다음 계획을 세워요.',ovarianResponse],
+[4,'과배란 주사의 FSH, LH, hMG는 어떻게 다른가요?','FSH(난포자극호르몬)는 난포가 자라도록 돕고, LH(황체형성호르몬)는 난포 성장에 필요한 호르몬 생성을 도와요.<br><br>고날에프와 퓨레곤은 FSH 제제예요. 메노푸어 같은 hMG 제제는 FSH와 LH에 해당하는 작용을 함께 해요. 퍼고베리스는 재조합 FSH와 LH를 한 제품에 담았어요.<br><br>LH를 더한다고 누구나 난자를 더 많이 얻는 건 아니에요. 약을 선택할 때는 이전 주기에 난포가 어떻게 자랐는지도 고려해요.',ovarianResponse],
 [4,'과배란 유도 장기요법은 어떻게 진행하나요?','보통 생리 예정일 7~10일 전부터 조기 배란을 막기 위한 주사를 시작하고, 생리 후에는 난포 성장을 돕는 주사를 함께 사용해요. 여러 난포가 고르게 자라는 데 도움이 될 수 있지만 주사 기간이 길어질 수 있어요.',protocols],
 [4,'단기요법은 장기요법과 무엇이 다른가요?','이전 주기부터 준비하는 장기요법과 달리 생리 2~3일째부터 주사를 시작해요. GnRH 작용제와 난포 자극 주사를 함께 쓰는 방식으로, 난소 반응과 이전 시술 결과에 따라 의료진이 고려할 수 있어요.',protocols],
 [4,'길항요법은 언제 주사를 추가하나요?','생리 초반에 난포 자극 주사를 시작하고, 난포가 자라면 조기 배란을 막기 위해 GnRH 길항제를 추가해요. 장기요법보다 주사 기간이 짧은 편이에요. 추가 시점은 초음파 검사 결과에 따라 달라져요.',protocols],
@@ -4111,10 +4127,10 @@ const rail=$('#fqCards'),page=$('#faq'),chips=$('#fqChips'),search=$('#fqSearch'
 const colors=['#8194af','#7788df','#39b79d','#409dea','#eea42a','#f77d70','#a283d9']
 let category=0
 const sources=ids=>ids.length===0?'<div class="fqRefs fqInjection">'+injectionLinks.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+name+' 주사 교육 (새 창)">'+name+'<span aria-hidden="true">↗</span></a>').join('')+'<small>출처 · 세브란스 난임클리닉 주사 교육 안내판</small></div>':sourceCard(refs[ids[0]])
-function sourceCard([name,url]){
+function sourceCard([name,url,date="2026-12-21"]){
  return `<div class="fqRefs sourceCard">
   <div><small><strong>참고자료</strong> ${name.split(" · ")[0]}</small>
-  <small>최종 업데이트 · <time datetime="2026-12-21">2026. 12. 21.</time></small></div>
+  <small>최종 업데이트 · <time datetime="${date}">${date.replaceAll("-",". ")}.</time></small></div>
   <a href="${url}" aria-label="${name} 바로가기 (새 창)" target="_blank" rel="noopener noreferrer">바로가기<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
  </div>`
 }
