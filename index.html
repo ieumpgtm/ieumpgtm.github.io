@@ -2466,6 +2466,8 @@ body main .clinicIntro #expandHosp{padding-block:0;min-height:0;height:auto}
  .clinicMatrix thead th:last-child{width:105px}
  .clinicMatrix tbody tr:last-child>*{border-bottom:none}
  .clinicMatrix tbody tr:hover{background:#fafbfc}
+ body main .clinicMatrix th a{display:grid;justify-items:start;gap:7px;width:fit-content}
+ body main .clinicMatrix th .mono{width:36px;height:36px;border-radius:10px;font-size:11px}
  .clinicMatrix th a{color:#202632;font-size:14px;font-weight:650}
  .clinicMatrix th>small{display:block;margin-top:4px;color:#677383;font-size:11px}
  .clinicMatrix .hospitalKind{font-size:11px;background:none;color:inherit;padding:0;margin:0}
@@ -2479,6 +2481,24 @@ body main .clinicIntro #expandHosp{padding-block:0;min-height:0;height:auto}
  .clinicMatrix thead th:nth-child(4){width:104px}
  .clinicMatrix thead th:last-child{width:90px}
  .clinicMatrix th a{font-size:13px}
+}
+
+/* Desktop reading scale */
+@media(min-width:821px){
+ body>header nav .inner button{font-size:15px;letter-spacing:-.015em;padding-inline:12px}
+ body main :is(.hero article,.startHero) h1{font-size:34px;line-height:1.28}
+ body main section h2,body main #startPage h2,body main #faq h1{font-size:22px;line-height:1.4;letter-spacing:-.035em}
+ body main :is(.process,.rules,.explain,.memoPanel,.fqAnswer,.compare,.clinicIntro) p,
+ body main #aid .aidFold>:is(p,ul),body main #aid .aidFold>ul li,
+ body main #startPage :is(summary,#startNotes button),body main #survey label{font-size:15px;line-height:1.65}
+ body main #startPage #startClinics button>b,body main #hRail .directory button>b,
+ body main #faq summary,body main #aid .aidSteps li h3,body main #aid .aidRoute li strong{font-size:16px!important;line-height:1.45}
+ body main #aid .aidSteps li p,body main #aid .aidRoute li p,
+ body main #aid .aidTabs button,body main #startPage details li{font-size:14px!important;line-height:1.6}
+ body main #startClinics button :is(.summaryLine,.specialty),body main #hRail .directory button :is(.summaryLine,.specialty),
+ body main .clinicMatrix th>small,body main .clinicMatrix .hospitalKind{font-size:13px;letter-spacing:-.02em}
+ body main .clinicMatrix :is(td,th){font-size:14px;line-height:1.65;padding-block:16px}
+ body main .clinicMatrix th a{font-size:16px}
 }
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
@@ -3744,7 +3764,7 @@ function mountComparison(){
  <tbody>${clinicOrder.map(h=>{
   const [,abbr,feature,strength,site]=hospitalRows.find(r=>r[0]===h)
   const tel=contacts[h][1]
-  return `<tr><th scope="row"><a href="#hospital-${h}">${hospitals[h]} ›</a><small>${abbr} · ${clinicTag(h)}</small></th>
+  return `<tr><th scope="row"><a href="#hospital-${h}"><b class="mono m${h}" aria-hidden="true">${monograms[h]}</b>${hospitals[h]} ›</a><small>${abbr} · ${clinicTag(h)}</small></th>
   <td>${feature}</td><td>${strength.join(' · ')}</td>
   <td><a href="tel:${tel}">${tel}</a></td>
   <td><a href="${site}" target="_blank" rel="noopener noreferrer" aria-label="${hospitals[h]} 홈페이지 (새 창)">바로가기 ↗</a></td></tr>`
@@ -4018,13 +4038,6 @@ function fadeNav(){
  navBar.classList.toggle('moreRight',navBar.scrollWidth-navBar.clientWidth-navBar.scrollLeft>1)
 }
 const mobileTabs=matchMedia('(max-width:820px)')
-function arrangeTabs(){
- const last=tabs[mobileTabs.matches?4:3]
- navBar.firstElementChild.append(last)
- centerTab()
-}
-mobileTabs.addEventListener('change',arrangeTabs)
-arrangeTabs()
 function centerTab(){
  const inner=navBar.firstElementChild
  if(innerWidth<=820){
