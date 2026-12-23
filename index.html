@@ -2501,13 +2501,13 @@ body main .clinicIntro #expandHosp{padding-block:0;min-height:0;height:auto}
 body main #profile .recordsHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #profile .responses .recordsHeading{margin:0 0 14px}
 #profile .recordsHeading h2{margin:0;white-space:nowrap}
-#profile .hospitalMenu{position:relative;width:182px;max-width:68%;font-size:14px;letter-spacing:-.03em}
-#profile .hospitalMenu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;background:white;padding:0 12px;min-height:40px;border:1px solid #d6dae0;border-radius:10px;cursor:pointer;font-weight:500}
+#profile .hospitalMenu{position:relative;width:max-content;max-width:68%;font-size:14px;letter-spacing:-.03em}
+#profile .hospitalMenu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;background:white;padding:0 10px;gap:5px;min-height:40px;border:1px solid #d6dae0;border-radius:10px;cursor:pointer;font-weight:500}
 .hospitalMenu summary::-webkit-details-marker{display:none}
 #profile .hospitalMenu summary:after{content:"";width:6px;height:6px;border:solid #596273;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 2px 0 6px}
 #profile .hospitalMenu[open] summary:after{transform:rotate(225deg);margin-top:3px}
 #profile .hospitalMenu[open] summary{border-color:#5276c9;box-shadow:0 0 0 3px #5276c91a}
-#profile .hospitalMenu nav{position:absolute;z-index:12;top:calc(100% + 6px);right:0;width:100%;height:auto;display:grid;padding:5px;background:white;border:1px solid #dde1e8;border-radius:11px;box-shadow:0 6px 20px #18233218;max-height:45vh;overflow:auto}
+#profile .hospitalMenu nav{position:absolute;z-index:12;top:calc(100% + 6px);right:0;width:max-content;min-width:100%;height:auto;display:grid;padding:5px;background:white;border:1px solid #dde1e8;border-radius:11px;box-shadow:0 6px 20px #18233218;max-height:45vh;overflow:auto}
 #profile .hospitalMenu a{display:block;text-decoration:none;color:#313743;padding:10px;border-radius:7px;line-height:1.5}
 #profile .hospitalMenu a:is(:hover,:focus-visible,[aria-current]){color:#2456ad;background:#ebf1ff;font-weight:600}
 </style><script>function ieumRequest(path,options={}){
@@ -3057,7 +3057,7 @@ function responseScore(c){
 const clinicChipName=i=>hospitals[i].replace('(신촌)','')
 const hospitalMenu=document.createElement('details')
 hospitalMenu.className='hospitalMenu'
-hospitalMenu.innerHTML='<summary></summary><nav aria-label="기록모아 병원 선택">'+clinicOrder.map(i=>'<a href="#hospital-'+i+'">'+hospitals[i]+'</a>').join('')+'</nav>'
+hospitalMenu.innerHTML='<summary></summary><nav aria-label="기록모아 병원 선택">'+clinicOrder.map(i=>'<a href="#hospital-'+i+'">'+clinicChipName(i)+'</a>').join('')+'</nav>'
 function closeHospitalMenu(){hospitalMenu.open=false}
 hospitalMenu.querySelector('nav').onclick=closeHospitalMenu
 for(const event of ['click','focusin'])document.addEventListener(event,e=>{
@@ -3070,7 +3070,7 @@ function profile(){
  if(hospitalMenu.dataset.index!==String(current)){
   closeHospitalMenu()
   hospitalMenu.dataset.index=current
-  hospitalMenu.querySelector('summary').textContent=hospitals[current]
+  hospitalMenu.querySelector('summary').textContent=clinicChipName(current)
   hospitalMenu.querySelector('[aria-current]')?.removeAttribute('aria-current')
   hospitalMenu.querySelector('a[href="#hospital-'+current+'"]').setAttribute('aria-current','page')
  }
