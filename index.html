@@ -2581,7 +2581,13 @@ select.choosing{border-color:#ef784a!important;box-shadow:0 0 0 2px #ef784a20!im
 #memo #editor .noteActions{display:flex;justify-content:flex-end;margin:0}
 #memo #editor #saveNote{flex:none;width:auto;height:auto;padding:12px 24px;background:#f97316;color:white;border-radius:12px;font-weight:700;line-height:1.5;box-shadow:0 1px 2px #0001}
 #memo #editor #saveNote:hover{background:#ea580c}
-#profile .firstRecord{background:#18181b;color:white;padding:9px 16px;border-radius:22px;margin-bottom:12px}
+#profile .emptyRecords{border-top:1px solid #f1f1f3;padding:24px 0 16px;text-align:center;word-break:keep-all}
+#profile .emptyRecords p{margin:0;color:#71717a;line-height:1.5}
+#profile .individualEmpty{padding:40px 0 32px}
+#profile .firstRecord{display:block;margin:14px auto 0;background:#18181b;color:white;padding:8px 16px;border:0;border-radius:999px;font-size:12px;line-height:1.5;font-weight:600}
+#profile .pendingRecords{background:#f9f9fa;border:1px solid #e9e9ec;border-radius:12px;padding:20px 10px}
+#profile .pendingRecords strong{display:block;color:#27272a;font-weight:600}
+#profile .pendingRecords p{font-size:12.5px;margin-top:6px}
 body #startPage #startClinics button[data-h] span{color:#fff!important}
 #aid .hero article h1{white-space:nowrap;max-width:none}
 @media(max-width:370px){#aid .hero .art{transform:translateY(14px) scale(.88)}}
@@ -3213,18 +3219,19 @@ function profile(){
  out+=buttons(topics.map(x=>x[0]),'categoryIdx',categoryIdx)
  const yearSelect='<select class=period aria-label="초진 연도 선택" onchange="period=this.value;caseIdx=0;profile()"><option value="all">'+(!mode?'전체연도':'전체 연도')+'</option>'+options.map(y=>'<option value="'+y+'" '+(y===period?'selected':'')+'>'+y+'년</option>').join('')+'</select>'
  if(mode)out+='<div class=periodLine>'+yearSelect+'</div>'
- if(mode&&!all&&!r)out+='<p class=note>'+period+'년에 초진을 받은 기록이 아직 없어요.</p>'
+ const pending=message=>problem?'':`<div class="emptyRecords"><div class="pendingRecords"><strong>${clinicChipName(h)} · ${topics[categoryIdx][0]}</strong><p>${message}</p></div></div>`
+ if(mode&&!all&&!r)out+=pending(period+'년에 초진을 받은 기록이 아직 없어요.')
  else if(mode){
  const samples=pub.map(c=>JSON.parse(c.metrics))
  const plots=order.map(i=>match(String(i))?chart(i,data,samples):'').join('')
- out+=plots?'<div class=topicResult><div class=metricGrid>'+plots+'</div></div>':'<p class=note>항목별 응답이 3건 이상 모이면 통계를 표시해요.</p>'
+ out+=plots?'<div class=topicResult><div class=metricGrid>'+plots+'</div></div>':pending('전체응답 요약 데이터가 아직 집계 중이에요.')
  }else{
  pub.sort((a,b)=>(caseTime(a)-caseTime(b))*(oldest?1:-1))
  caseIdx=Math.max(0,Math.min(caseIdx,pub.length-1))
  const start=desktopCases.matches?caseIdx-caseIdx%4:caseIdx
  const c=pub[start]
  out+=pageNav(pub.length,yearSelect)
- if(!c)out+='<p class=note>이 주제에 공개된 응답이 없어요.</p><button class=firstRecord onclick="surveyFor(current)">+ 첫 기록 남기기</button>'
+ if(!c)out+=problem?'':'<div class="emptyRecords individualEmpty"><p>이 주제에 공개된 응답이 없어요.</p><button type=button class=firstRecord onclick="surveyFor(current)">+ 첫 기록 남기기</button></div>'
  else out+='<div class=responseGrid>'+pub.slice(start,start+(desktopCases.matches?4:1)).map((c,i)=>'<article class=personal data-topic="'+categoryIdx+'" data-index='+(start+i)+'><div class=personHead>'+profileBadge(JSON.parse(c.metrics))+'<div><strong>'+safeText(JSON.parse(c.metrics).nickname||'익명')+'</strong><p>'+stamp(JSON.parse(c.metrics).created||c.t)+'</p></div>'+responseScore(c)+(c.rid?recordMenu():'')+'</div><div class=plots>'+Object.entries(JSON.parse(c.metrics)).sort(([k],[l])=>rank(k)-rank(l)).map(([k,v])=>{
  if(!match(k))return ''
  if(+k>=65)return '';if(k.startsWith('opinion'))return '<div class="datum comment"><span>기타의견</span><b>'+safeText(v)+'</b></div>'
