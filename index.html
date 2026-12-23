@@ -2610,6 +2610,7 @@ body #startPage #startClinics button .brandTop .clinicWord{transform-origin:left
 #startClinics .brandTop .word1{transform:scaleX(1.16)}
 #startClinics .brandTop .word3{transform:scaleX(1.04)}
 #startClinics .brandTop .word4{transform:scaleX(1.07)}
+#profile .emptyRecords.individualEmpty p,#profile .emptyRecords .pendingRecords strong{font-size:13px}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -3217,8 +3218,8 @@ function profile(){
  const buttons=(names,variable,val)=>'<div class=tabRow>'+names.map((n,j)=>'<button aria-pressed="'+(val===j)+'" onclick="'+variable+'='+j+';caseIdx=0;profile()">'+n+'</button>').join('')+'</div>'
  out+='<div class=responseSwitch>'+buttons(['개별응답','전체응답'],'mode',mode)+'</div>'
  out+=buttons(topics.map(x=>x[0]),'categoryIdx',categoryIdx)
- const yearSelect='<select class=period aria-label="초진 연도 선택" onchange="period=this.value;caseIdx=0;profile()"><option value="all">'+(!mode?'전체연도':'전체 연도')+'</option>'+options.map(y=>'<option value="'+y+'" '+(y===period?'selected':'')+'>'+y+'년</option>').join('')+'</select>'
- if(mode)out+='<div class=periodLine>'+yearSelect+'</div>'
+ const yearSelect='<select class=period aria-label="초진 연도 선택" onchange="period=this.value;caseIdx=0;profile()"><option value="all">전체연도</option>'+options.map(y=>'<option value="'+y+'" '+(y===period?'selected':'')+'>'+y+'년</option>').join('')+'</select>'
+ if(mode)out+='<div class="caseTools"><div class="periodLine caseFilters">'+yearSelect+'</div></div>'
  const pending=message=>problem?'':`<div class="emptyRecords"><div class="pendingRecords"><strong>${clinicChipName(h)} · ${topics[categoryIdx][0]}</strong><p>${message}</p></div></div>`
  if(mode&&!all&&!r)out+=pending(period+'년에 초진을 받은 기록이 아직 없어요.')
  else if(mode){
