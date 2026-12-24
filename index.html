@@ -2688,6 +2688,7 @@ body>footer .mission{margin-top:26px}
 #startPage .recordLink{margin-block:var(--home-gap)}
 #startPage .shortcuts{margin-bottom:var(--home-gap)}
 body #startPage #startClinics{margin-bottom:calc(var(--home-gap) - 12px)}
+#memo #mList #notes .emptyNote.firstTip{font-size:12px}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -3806,8 +3807,9 @@ async function loadNotes(append=false){
  noteStatus.textContent=''
  if(!offsetNote){
  const empty=document.createElement('div')
- empty.className='emptyNote';empty.textContent=searchBox.value.trim()?'검색 결과가 없어요.':'아직 메모가 없어요. 첫 팁을 남겨주세요.'
- if(!searchBox.value.trim())empty.append(action('+ 첫 메모 남기기',composeMemo))
+ const searching=!!searchBox.value.trim()
+ empty.className=searching?'emptyNote':'emptyNote firstTip';empty.textContent=searching?'검색 결과가 없어요.':'아직 메모가 없어요. 첫 팁을 남겨주세요.'
+ if(!searching)empty.append(action('+ 첫 메모 남기기',composeMemo))
  $('#notes').append(empty)
  }
  $('#mMore').hidden=!moreNotes
