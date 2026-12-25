@@ -2709,7 +2709,7 @@ body #startPage #startClinics{margin-bottom:calc(var(--home-gap) - 2px)}
 #homeFilters,#retrievalChips{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px}
 #homeFilters::-webkit-scrollbar,#retrievalChips::-webkit-scrollbar{display:none}
 #write #retrievalChips button{width:auto;flex:none;white-space:nowrap;background:white;border:1px solid #e4e5e8;border-radius:9999px;padding:8px 14px;font-size:13px;font-weight:500;line-height:1.5;color:#505866}
-#startPage #homeFilters button{flex:none;white-space:nowrap;background:white;color:#161616;border:1px solid #ddd;border-radius:24px;padding:8px 14px;font-size:13px;font-weight:500}
+#startPage #homeFilters button{width:auto;flex:0 0 auto;justify-content:center;white-space:nowrap;background:white;color:#161616;border:1px solid #ddd;border-radius:24px;padding:8px 14px;font-size:13px;font-weight:500}
 #startPage #homeFilters button[aria-pressed=true]{background:#252a32;color:white;border-color:#252a32;font-weight:700}
 #write #retrievalChips{margin:16px 0 12px}
 #write #retrievalChips button[aria-pressed=true]{background:#f28b4e;color:white;border-color:#f28b4e;box-shadow:0 3px 7px #f28b4e26}
@@ -2879,6 +2879,10 @@ body main #survey #agreements label:has(#agreeAll){font-weight:700}
 body main #survey #agreements input[type=checkbox]{width:17px;height:17px;accent-color:#24272e}
 body main #write #survey .control input{color:#191b20!important}
 body main #write #survey .control:focus-within,body main #write #survey #questions .field .control:focus-within{border-color:#23262b}
+@media(max-width:640px){
+ #startPage #homeFilters{gap:clamp(3px,1vw,6px)}
+ #startPage #homeFilters button{font-size:clamp(10px,2.9vw,13px);padding-inline:clamp(3px,calc(2vw - 3.4px),12px);min-height:36px;letter-spacing:-.035em}
+}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
