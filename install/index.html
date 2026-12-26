@@ -65,6 +65,7 @@ body>footer:not(.guideFooter) #emailBox{left:0;right:auto}
 footer #emailBox{width:max-content;box-sizing:border-box;font-size:clamp(13px,3.6vw,14px);gap:8px}
 footer #emailBox a{min-width:0;white-space:nowrap;overflow-x:auto}
 footer #copyEmail{white-space:nowrap}
+@media(max-width:820px){body:not(.atHome)>footer{display:none!important}}
 </style><body>
 <header><div><a href="/"><svg width="54" height="17" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg></a><button id="copyLinkBtn" aria-label="이음 홈 링크 복사"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
 <nav><a href="/">홈</a><a href="/pgt-m">PGT-M</a><a href="/hospitals">진행병원</a><a href="/records">함께기록</a><a href="/notes">메모</a><a href="/support">지원사업</a></nav></header>
@@ -117,7 +118,7 @@ document.querySelector('#copyLinkBtn').onclick=async()=>{
  }
  if(toggle.closest('.guideFooter'))fetch(location.hostname==='ieumpgtm.github.io'?'https://www.ieum-pgtm.com/published.json':'/published.json').then(r=>r.json()).then(data=>{
   const address=data.footer?.text1
-  if(address){email.textContent=address;email.href='mailto:'+address}
+  if(address){email.textContent=address;email.href='mailto:'+address;document.getElementById('privacyEmail')?.setAttribute('href',email.href)}
  }).catch(()=>{})
 })()
 </script></body></html>

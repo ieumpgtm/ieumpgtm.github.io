@@ -65,6 +65,7 @@ body>footer:not(.guideFooter) #emailBox{left:0;right:auto}
 footer #emailBox{width:max-content;box-sizing:border-box;font-size:clamp(13px,3.6vw,14px);gap:8px}
 footer #emailBox a{min-width:0;white-space:nowrap;overflow-x:auto}
 footer #copyEmail{white-space:nowrap}
+@media(max-width:820px){body:not(.atHome)>footer{display:none!important}}
 .privacyGuide{padding:28px 22px 36px}.privacyGuide h1{margin-bottom:22px}.privacyGuide section{margin-top:22px;padding-top:22px;border-top:1px solid #eceef2}.privacyGuide h2{font-size:16px;font-weight:600}.privacyGuide p{line-height:1.75;margin:10px 0 0}</style><body>
 <header><div><a href="/"><svg width="54" height="17" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg></a><button id="copyLinkBtn" aria-label="개인정보 안내 링크 복사"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
 <nav><a href="/">홈</a><a href="/pgt-m">PGT-M</a><a href="/hospitals">진행병원</a><a href="/records">함께기록</a><a href="/notes">메모</a><a href="/support">지원사업</a></nav></header>
@@ -80,7 +81,7 @@ footer #copyEmail{white-space:nowrap}
 <section><h2>보관과 삭제</h2>
 <p>작성한 기록과 메모는 삭제할 때까지 보관해요. 수정·삭제 시 작성자를 확인하기 위해 비밀번호 확인 정보를 사용해요. 비공개 기록은 작성한 브라우저에 저장된 관리 키도 필요해요.</p>
 <p>브라우저에는 내 기록 관리와 중복 공감 방지를 위한 식별값이 저장돼요. 브라우저 데이터를 지우면 비공개 기록을 관리하기 어려울 수 있어요.</p></section>
-<section><h2>문의</h2><p>수정이나 삭제에 도움이 필요하면 아래 E-Mail을 눌러 문의해 주세요. 비밀번호나 진료 자료는 보내지 마세요.</p></section>
+<section><h2>문의</h2><p>수정이나 삭제에 도움이 필요하면 <a id="privacyEmail" href="mailto:ieum.pgtm@gmail.com">이메일로</a> 문의해 주세요. 비밀번호나 진료 자료는 보내지 마세요.</p></section>
 </main>
 <footer class="guideFooter"><div class="contactLinks">
 <button type="button" aria-expanded="false" aria-controls="emailBox" id="emailToggle">E-Mail</button><span aria-hidden="true">|</span><a href="/privacy/">Privacy</a>
@@ -106,7 +107,7 @@ document.querySelector('#copyLinkBtn').onclick=async()=>{
  }
  if(toggle.closest('.guideFooter'))fetch(location.hostname==='ieumpgtm.github.io'?'https://www.ieum-pgtm.com/published.json':'/published.json').then(r=>r.json()).then(data=>{
   const address=data.footer?.text1
-  if(address){email.textContent=address;email.href='mailto:'+address}
+  if(address){email.textContent=address;email.href='mailto:'+address;document.getElementById('privacyEmail')?.setAttribute('href',email.href)}
  }).catch(()=>{})
 })()
 </script></body></html>
