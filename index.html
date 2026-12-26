@@ -2909,6 +2909,12 @@ body main #write #survey :is(#prescription,#opinion){background-color:#f5f6f8;bo
 #startPage .promoDots button[aria-pressed=true]:before{width:17px;background:#1c2028}
 dialog.installSheet h3{font-size:15px;margin:20px 0 6px}
 dialog.installSheet p{font-size:14px;line-height:1.65;color:#4b505a}
+#startQuestions .shotsPreview .fqShots{margin-bottom:0}
+#startQuestions .shotsPreview .fqShots>li{margin-bottom:0;padding-bottom:0}
+#startQuestions .shotsPreview small{
+ -webkit-mask-image:linear-gradient(black 55%,transparent);
+ mask-image:linear-gradient(black 55%,transparent)
+}
 body .menuDrawer .navGroup{padding-bottom:8px}
 body .menuDrawer .navGroup button{font-size:14px;min-height:38px;padding-block:3px;gap:9px}
 body .menuDrawer .navGroup h3,body .menuDrawer .navGroup h3 button{font-size:12px!important;min-height:30px;margin:0}
@@ -5583,6 +5589,12 @@ function homeFaq(){
  points.className='homeAnswer'
  if(id==='base-2'||answer.includes('pgtCompare'))points.innerHTML=richAnswer(row)
  else points.innerHTML=answer.split('<figure')[0]
+ const shots=points.querySelector('.fqShots')
+ if(shots?.children.length>1){
+  shots.replaceChildren(shots.firstElementChild)
+  while(shots.nextSibling)shots.nextSibling.remove()
+  points.classList.add('shotsPreview')
+ }
  const link=document.createElement('a')
  link.href='#faq'
  link.textContent='본문 이동 >'
