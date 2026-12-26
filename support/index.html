@@ -3120,10 +3120,12 @@ body.adminPage div.ieumStudio .editPane{min-height:0}
 #startPage .startHero[data-slide="2"] .notebook,#startPage .startHero[data-slide="3"] .notebook{opacity:0}
 body #startPage .startHero[data-slide="3"]:before{background:linear-gradient(120deg,#4966ac,#a9cef4)}
 #startPage .startHero[data-slide] :is(h1,span){white-space:pre-line;overflow-wrap:anywhere}
-#startPage .heroSwitch{display:flex;justify-content:center}
+#startPage .heroStage{position:relative}
+#startPage .heroStage .startHero>span{max-width:calc(86% - 76px)}
+#startPage .heroSwitch{display:flex;position:absolute;right:calc(7.4% - 8px);transform:translateY(-50%);z-index:2}
 #startPage .heroSwitch button{display:grid;place-items:center;width:24px;height:26px;padding:0;background:none;border:0}
-#startPage .heroSwitch button:before{content:"";width:6px;height:6px;border-radius:10px;background:#c8cbd3}
-#startPage .heroSwitch button[aria-pressed=true]:before{width:17px;background:#1c2028}
+#startPage .heroSwitch button:before{content:"";width:7px;height:7px;border-radius:50%;background:#ffffff70;box-shadow:0 1px 3px #0002}
+#startPage .heroSwitch button[aria-pressed=true]:before{background:white}
 .ieumStudio .slideKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
 .ieumStudio .slideKeys button{border-radius:12px;padding:12px 0;background:#f5f6f8;color:#252831;font-size:13px}
 .ieumStudio .slideKeys button[aria-pressed=true]{background:#20242d;color:white}
@@ -5818,6 +5820,7 @@ function rollHome(c,selected){
  let current=0,timer
  function show(n){
   current=n
+  if(!preview)requestAnimationFrame(alignDots)
   homeHero.dataset.slide=n
   const key=n===1?'':n
   const heading=c['heading'+key]||homeDefaults[0],copy=c['copy'+key]||homeDefaults[1]
@@ -5832,7 +5835,17 @@ function rollHome(c,selected){
   dot.onclick=()=>{clearInterval(timer);show(n)}
   tabs.append(dot)
  }
- homeHero.after(tabs);show(1)
+ const stage=document.createElement('div')
+ stage.className='heroStage'
+ homeHero.before(stage)
+ stage.append(homeHero,tabs)
+ function alignDots(){
+  const line=desc.getBoundingClientRect()
+  if(line.height)tabs.style.top=(line.bottom-stage.getBoundingClientRect().top-parseFloat(getComputedStyle(desc).lineHeight)/2)+'px'
+ }
+ const sizes=new ResizeObserver(alignDots)
+ sizes.observe(homeHero);sizes.observe(desc)
+ show(1);alignDots()
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{
   if(!document.hidden&&homeHero.offsetWidth&&!homeHero.matches(':focus-within'))show(current%count+1)
  },4000)
