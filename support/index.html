@@ -2950,6 +2950,12 @@ dialog.ieumStudio .palette label{margin:5px 0}
 dialog.ieumStudio .palette input{margin-top:0}
 dialog.ieumStudio .palette button{font-size:12px;padding:10px}
 dialog.ieumStudio img.thumb{max-height:110px}
+body dialog.sheet.manage.unlock>div:first-child{position:relative;display:flex;justify-content:center;align-items:center;min-height:36px}
+body dialog.sheet.manage.unlock>div:first-child>button{display:grid;place-items:center;position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;background:none;color:#222;font-size:24px}
+body dialog.sheet.manage.unlock form button:first-of-type{order:0;background:#f1f2f4;color:#21232a}
+body dialog.sheet.manage.unlock form button.studioEntry{grid-column:auto;margin:0;background:#20242d;color:white}
+body dialog.sheet.manage.unlock{outline:0}
+dialog.ieumStudio select{appearance:auto!important;-webkit-appearance:menulist!important;background-image:none!important;cursor:pointer}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -4635,9 +4641,8 @@ centerTab()
 $('#manage').onclick=()=>{
  const d=pop('사이트 관리')
  d.classList.add('manage','unlock')
- d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><small role=status></small><button>공개 글 관리</button></form><main></main>')
+ d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><small role=status></small><button>글 관리</button></form><main></main>')
  const pwd=d.querySelector('input'),list=d.querySelector('main'),status=d.querySelector('[role=status]')
- d.querySelector('form').append(action('취소',()=>d.close()))
  const cleanKey=()=>pwd.value.replace(/[\s\u200B-\u200D\u2060]/gu,'')
  pwd.oninput=()=>{pwd.value=cleanKey();request++;status.textContent=''}
  const query=async (type,data={})=>{
@@ -4707,7 +4712,7 @@ $('#manage').onclick=()=>{
  })
  forgot.className='recoverLink'
  form.after(forgot)
- const studio=action('홈페이지 관리  ›  배너 · 검색 · 복구',async()=>{
+ const studio=action('홈페이지 관리',async()=>{
   studio.disabled=true
   try{
    const access=key||cleanKey()
@@ -4719,7 +4724,7 @@ $('#manage').onclick=()=>{
   finally{studio.disabled=false}
  })
  studio.className='studioEntry'
- form.after(studio)
+ form.append(studio)
  const filters=document.createElement('section')
  filters.className='adminFilters'
  filters.innerHTML='<section class="adminTabs" aria-label="게시판"><button value=memo aria-pressed=true>메모장</button><button value=survey aria-pressed=false>함께보기</button><button value=faq aria-pressed=false>FAQ</button></section><button type=button class=adminDate aria-expanded=false aria-label="날짜 선택"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></svg></button><input type=search aria-label="닉네임 검색" placeholder="닉네임 검색"><div><output></output><button type=button>초기화</button></div>'
@@ -4841,7 +4846,7 @@ $('#manage').onclick=()=>{
     pwd.value=''
 
     forgot.remove()
-    form.replaceWith(filters,status)
+    form.replaceWith(studio,filters,status)
     d.classList.remove('unlock')
     d.classList.add('adminOpen')
     filters.querySelector('[aria-pressed=true]').focus({preventScroll:true})
@@ -4961,7 +4966,7 @@ $('#manage').onclick=()=>{
   active?.focus({preventScroll:true})
   if(active)popup.scrollTop=active.offsetTop-popup.clientHeight/2+20
  }
- const eligible=s=>!s.closest?.("#write,#profile")&&s.matches?.('select:not([multiple]):enabled')&&s.size<=1
+ const eligible=s=>!s.closest?.("#write,#profile,.ieumStudio")&&s.matches?.('select:not([multiple]):enabled')&&s.size<=1
  document.addEventListener('mousedown',e=>{if(eligible(e.target)&&e.button===0)e.preventDefault()},true)
  document.addEventListener('click',e=>{
   if(eligible(e.target)){e.preventDefault();open(e.target)}
@@ -5629,7 +5634,7 @@ window.openIeumStudio=async (query,initial)=>{
  <label>제목<input name=seo maxlength=90></label><label>설명<textarea name=description rows=4 maxlength=250></textarea></label>
  <small>구글과 네이버에서 다시 수집한 뒤 반영되며 실제 문구는 달라질 수 있어요.</small></details>
  <details><summary>이전 버전 복구</summary>
- <select class=versions aria-label="저장 이력"></select><button type=button class=restore>선택한 버전 불러오기</button>
+ <small class=lastEdit></small><select class=versions aria-label="저장 이력"></select><button type=button class=restore>선택한 버전 불러오기</button>
  <small>불러온 뒤 저장해야 적용돼요. 최근 30개 버전을 표시합니다.</small></details>
  </fieldset></form></section>
  <div class=studioFoot><output role=status></output><div><button class=peek>미리보기</button><button class=publish>저장하기</button></div></div>`
@@ -5672,7 +5677,9 @@ window.openIeumStudio=async (query,initial)=>{
  }
  function loaded(data,msg){
   rows=data;versions.replaceChildren()
-  rows.forEach((r,j)=>versions.add(new Option((j?'':'현재 · ')+new Date(r.time).toLocaleString('ko-KR'),j)))
+  const kst=time=>new Date(Date.parse(time)+9*3600000).toISOString().slice(0,19).replace('T',' ')
+  find('.lastEdit').textContent=rows.length?'최근 수정 '+kst(rows[0].time)+' (한국 시간)':'아직 이 메뉴에 저장한 수정 이력이 없어요.'
+  rows.forEach((r,j)=>versions.add(new Option((j?'':'현재 · ')+kst(r.time),j)))
   versions.add(new Option('최초 디자인과 검색 문구','default'))
   fill(rows[0]?.config||{});dirty=false;lock(false,msg)
  }
