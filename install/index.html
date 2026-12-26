@@ -16,20 +16,42 @@ mark{display:block;background:#fff6ee;color:#191f28;border:2px solid #ff812f;bor
 .row mark{color:#d65b0b;border-radius:60px;padding:5px 9px}.row{height:50px}.app{display:flex;align-items:center;gap:12px;margin:14px auto;height:76px;justify-content:start}.app b{padding:12px 5px;border:1px solid #eee;border-radius:12px}.app small{color:#8b95a1}
 .bar{font-size:20px;background:none;color:#848b96}.bar mark{display:grid;place-items:center;width:36px;height:36px;padding:0}.go,footer{text-align:center;display:block}footer{padding:24px;color:#737e8b;font-size:13px;border-top:1px solid #eee}output{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:30px;white-space:nowrap}
 [role=tab]{font-size:13px;line-height:34px}
-article{display:grid;grid-template-columns:minmax(0,1fr) 39%;gap:14px;align-items:center;padding:23px 0}
+article{display:grid;grid-template-columns:minmax(0,1fr) 45%;gap:14px;align-items:center;padding:23px 0}
 article+article{border-top:1px solid #f2f4f6}
 h2{line-height:1.45;text-wrap:pretty}
 h2 em{display:block;font-size:13px;margin-bottom:4px}
 p{margin:6px 0 0;font-size:13px}p svg{vertical-align:middle}
-figure{padding:0;border:0;background:none;container-type:inline-size}
-.phone{width:100%;max-width:none;border:1.8px solid #252832;border-radius:16px;padding:8px 6px;font-size:10px}
-.row,.sheet{padding:0 5px;border-radius:9px}.row{height:33px}
-.row svg{width:34px}.row mark{padding:3px 4px}
-.bar{font-size:14px}.bar small{font-size:10px}.bar mark{width:24px;height:24px}.bar svg{width:14px}
-.sheet div{padding:6px 0}.sheet mark{padding:5px;border-radius:6px}
-.app{gap:4px;height:46px;margin:7px auto}.app b{padding:6px 3px;border-radius:6px}.app svg{width:19px}.app small{font-size:8px}
-@container (max-width:140px){.phone{font-size:9px;padding:7px 4px}.row,.sheet{padding:0 3px}.app small{font-size:7px}}
-@media(max-width:360px){main{padding-inline:14px}article{gap:9px;grid-template-columns:1fr 42%}}
+figure{padding:0;border:0;background:#f7f8fa;container-type:inline-size;border-radius:12px}
+.phone{width:74%;margin-top:8cqw;border:0.85cqw solid #191f28;border-bottom:0;border-radius:8cqw 8cqw 0 0;padding:4cqw 4cqw 7cqw;font-size:3.45cqw;line-height:1.4}
+.phone .row{height:13cqw;padding:0 3cqw;border-radius:0}
+.phone .sheet{border-radius:4cqw;padding:0;box-shadow:0 1cqw 3cqw #191f2814;overflow:hidden}
+.sheet div,.sheet mark{padding:3cqw 4cqw}
+.sheet mark{border:0;margin:1cqw;border-radius:3cqw;background:#f6f6fc}
+#panel-galaxy .sheet mark span{float:left;margin-right:3cqw}
+.phone .app{height:18cqw;margin:3cqw 0;gap:3cqw;border-radius:4cqw}
+.app b{padding:3cqw 2cqw;border-radius:3cqw;color:#4b4bc3}
+.app svg{width:8cqw;height:4cqw}.app small{font-size:3cqw;font-weight:400}
+.phone .row mark{font-size:3.5cqw;color:#4b4bc3;border:.6cqw solid #f04452;padding:1.3cqw 3cqw}
+article:first-child .phone{padding:0 0 13cqw;background:white}
+article:first-child .row{height:17cqw;padding:0 4cqw}
+article:first-child .row svg{width:10cqw}
+.phone .bar{font-size:5cqw}
+.phone .bar mark{width:10cqw;height:10cqw;padding:0;position:relative;color:#191f28}
+.bar mark:after{content:"";position:absolute;right:-2cqw;bottom:-2cqw;background:#f04452;width:4cqw;height:4cqw;clip-path:polygon(0 0,100% 42%,55% 57%,42% 100%)}
+.phone .bar mark svg{width:5cqw;height:5cqw}
+#panel-galaxy .bar{height:18cqw;background:white}
+#panel-galaxy .bar small{background:#f1f3f4;border-radius:9cqw;width:51cqw;padding:2cqw 4cqw;color:#191f28;font-size:3.2cqw}
+#panel-galaxy .bar+.row{background:#fafafb}
+#panel-iphone article:first-child .phone{background:#f8f9fa;padding-bottom:2cqw}
+#panel-iphone article:first-child .row:nth-child(2){margin:0 4cqw;border-radius:3cqw;height:10cqw;font-size:3cqw}
+#panel-iphone article:last-child .phone{padding:0 0 10cqw}
+#panel-iphone .app{margin:4cqw}
+#panel-galaxy article:last-child .phone{padding:7cqw 4cqw 11cqw;background:#ebecef}
+#panel-galaxy article:last-child .sheet{padding:4cqw;background:white;box-shadow:0 1cqw 2cqw #191f2826}
+#panel-galaxy article:last-child .sheet div{border:0;padding:0}
+#panel-galaxy article:last-child .sheet>div:first-child{font-weight:bold;font-size:4cqw}
+#panel-galaxy article:last-child .row:last-child{justify-content:flex-end;gap:5cqw}
+@media(max-width:360px){main{padding-inline:14px}article{gap:9px;grid-template-columns:1fr 45%}}
 </style>
 <header><div><a href="/"><svg width="54" height="17" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg></a><button id="copyLinkBtn" aria-label="이음 홈 링크 복사"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
 <nav><a href="/">홈</a><a href="/pgt-m">PGT-M</a><a href="/hospitals">진행병원</a><a href="/records">함께기록</a><a href="/notes">메모</a><a href="/support">지원사업</a></nav></header>
@@ -40,7 +62,7 @@ figure{padding:0;border:0;background:none;container-type:inline-size}
 <footer>이음 (IEUM)　 |　<a href="mailto:ieum.pgtm@gmail.com">ieum.pgtm@gmail.com</a></footer><output hidden></output>
 <script>
 const share='<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 12v10h16V12M8 6l4-4 4 4M12 2v14"/></svg>'
-const card='<div class="row app"><b><svg width="32" height="10" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg></b><strong>이음<br><small>ieum-pgtm.com</small></strong></div>'
+const card='<div class="row app"><b><svg width="32" height="10" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg></b><strong>이음<br><small><svg style="width:2.5cqw;height:3cqw" viewBox="0 0 12 14" fill="#626973"><path d="M2 6V4a4 4 0 0 1 8 0v2h1v8H1V6zm2 0h4V4a2 2 0 0 0-4 0z"/></svg>　ieum-pgtm.com</small></strong></div>'
 const tabs=[...document.querySelectorAll('[role=tab]')]
 function select(i){
  tabs.forEach((btn,j)=>{
@@ -52,7 +74,7 @@ function select(i){
 tabs.forEach((btn,i)=>{
  const menu=i?['＋　새 탭','◷　방문 기록','↓　다운로드','↗　공유…','홈 화면에 추가','데스크톱 사이트','설정']:['복사','읽기 목록에 추가','책갈피 추가','홈 화면에 추가','파일에 저장']
  const steps=[
- [i?'Chrome에서 더보기 버튼을 눌러요':'Safari에서 공유를 눌러요','<a href="/"><em>이음 홈</em></a>을 열고 '+(i?'주소창 오른쪽의 더보기(⋮)를 눌러요.':'하단 메뉴에서 공유 버튼('+share+')을 눌러요.'),i?'<div class="row bar"><small>ieum-pgtm.com</small><mark>⋮</mark></div><div class="row"><svg width="54" height="17" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg><span>☰</span></div>':'<div class="row" style="margin-bottom:10px"><svg width="54" height="17" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg><span>▬▬　▬</span></div><div class="row">가가 <b>ieum-pgtm.com</b> ↻</div><div class="row bar">‹　›<mark>'+share+'</mark>◫　▢</div>'],
+ [i?'Chrome에서 더보기 버튼을 눌러요':'Safari에서 공유를 눌러요','<a href="/"><em>이음 홈</em></a>을 열고 '+(i?'주소창 오른쪽의 더보기(⋮)를 눌러요.':'하단 메뉴에서 공유 버튼('+share+')을 눌러요.'),i?'<div class="row bar"><small><svg style="width:2.5cqw;height:3cqw" viewBox="0 0 12 14" fill="#626973"><path d="M2 6V4a4 4 0 0 1 8 0v2h1v8H1V6zm2 0h4V4a2 2 0 0 0-4 0z"/></svg>　ieum-pgtm.com</small><mark>⋮</mark></div><div class="row"><svg width="54" height="17" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg><span>☰</span></div>':'<div class="row" style="margin-bottom:4cqw"><svg width="54" height="17" viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg><span>▬▬　▬</span></div><div class="row">가가 <b>ieum-pgtm.com</b> ↻</div><div class="row bar">‹　›<mark>'+share+'</mark>◫　▢</div>'],
  ['목록에서 ‘홈 화면에 추가’를 눌러요','메뉴 목록을 내려 ‘홈 화면에 추가’를 선택해요.','<div class="sheet">'+menu.map(x=>x==='홈 화면에 추가'?'<mark><span>⊞</span>'+x+'</mark>':'<div>'+x+'</div>').join('')+'</div>'],
  ['이름을 확인하고 ‘추가’를 눌러요',(i?'팝업창에서':'오른쪽 위의')+' ‘추가’를 누르면 완료돼요.',i?'<div class="sheet"><div>홈 화면에 추가</div>'+card+'<div class="row">취소<mark>추가</mark></div></div>':'<div class="row">취소<b>홈 화면에 추가</b><mark>추가</mark></div>'+card]]
  document.getElementById(btn.getAttribute('aria-controls')).innerHTML=steps.map(([title,desc,drawing],n)=>'<article><div><h2><em>STEP '+(n+1)+'. </em>'+title+'</h2><p>'+desc+'</p></div><figure aria-hidden="true"><div class="phone">'+drawing+'</div></figure></article>').join('')
