@@ -908,7 +908,7 @@ main .hero article .heroBtns{margin-top:8px}
 @media(max-width:820px){
  .cmpRail .cmpScroll{--label:80px}
  main section:first-child .hero .heroBtns .cta{display:none}
- main .hero:has(>.art),#results .hero.shared{min-height:164px}
+ main .hero:has(>.art),#results .hero.shared{min-height:161px}
  main .hero:has(>.art)>article,#results .hero.shared>article{padding-block:10px}
  main section:first-child .hero .heroBtns button+button{padding:8px 12px;border:1px solid #eaebee}
  main .hero h1 .shortCopy{color:inherit;font:inherit}
@@ -2925,58 +2925,58 @@ body main .customAction :is(.heroBtns,article>a:not(.studioCta),.heroMark){displ
 body main .customAction article .studioCta,body #startPage .startHero a.studioCta{display:inline-flex!important;align-items:center;align-self:flex-start;margin-top:auto;border-radius:40px;background:#fff!important;color:#191f28!important;font:600 13px/1.3 P,sans-serif;padding:9px 13px;text-decoration:none}
 body #startPage .startHero a.studioCta{position:absolute;bottom:9%;left:6%;z-index:2}
 body dialog.manage .studioEntry{grid-column:1/-1;width:100%;border-radius:12px;background:#222630;color:white;padding:13px;font:600 14px P,sans-serif;margin-block:10px}
-dialog.ieumStudio{width:min(520px,96vw);max-width:96vw;max-height:94dvh;padding:0;border:none;border-radius:22px;background:white;color:#20232b;font:14px/1.5 P,sans-serif;letter-spacing:-.025em;margin:auto;overflow:hidden}
-dialog.ieumStudio[open]{display:flex;flex-direction:column}
+div.ieumStudio{width:min(520px,96vw);max-width:96vw;max-height:94dvh;padding:0;border:none;border-radius:22px;background:white;color:#20232b;font:14px/1.5 P,sans-serif;letter-spacing:-.025em;margin:auto;overflow:hidden}
+div.ieumStudio{display:flex;flex-direction:column}
 .ieumStudio::backdrop{background:#13182578}
-dialog.ieumStudio :is(section,form,fieldset,label,button,input,textarea,select,div){box-sizing:border-box;position:static;margin:0;min-width:0;max-width:100%;border:0;padding:0;box-shadow:none;background:none;color:inherit;font:inherit}
-dialog.ieumStudio [hidden]{display:none!important}
-dialog.ieumStudio .studioHead{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;font-size:18px;width:100%;height:auto}
-dialog.ieumStudio section{overflow:auto;padding:0 20px 18px;overscroll-behavior:contain}
-dialog.ieumStudio details{border-top:1px solid #eceef1;padding:14px 0}
-dialog.ieumStudio summary{font-weight:650;font-size:15px;cursor:pointer}
-dialog.ieumStudio label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
-dialog.ieumStudio :is(input,textarea,select){display:block;width:100%;padding:10px 12px;border-radius:11px;background:#f5f6f8;color:#222;font-size:14px;font-weight:400;margin-top:5px;resize:vertical}
-dialog.ieumStudio select{appearance:auto}
-dialog.ieumStudio #studioPage{background:#eef1f6;font-weight:600;margin-bottom:18px}
-dialog.ieumStudio small,dialog.ieumStudio output{display:block;font-size:12px;color:#626977;margin:7px 0;line-height:1.6}
-dialog.ieumStudio button{background:#eff1f4;font-weight:600;padding:10px 14px;border-radius:12px;cursor:pointer}
-dialog.ieumStudio .studioHead button{font-size:22px;background:none;padding:0 6px}
-dialog.ieumStudio .palette>div,dialog.ieumStudio .palette label{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1}
-dialog.ieumStudio .palette input[type=color]{width:42px;height:40px;flex:none;padding:3px}
-dialog.ieumStudio .thumb{display:block;width:100%;height:120px;object-fit:contain;margin:10px auto;background:#f4f5f7;border-radius:12px}
-dialog.ieumStudio .studioFoot{padding:8px 20px 16px;border-top:1px solid #eee;width:100%}
-dialog.ieumStudio .studioFoot div{display:flex;gap:8px}
-dialog.ieumStudio .studioFoot button{flex:1}
-dialog.ieumStudio .publish{background:#20242d;color:white}
-dialog.ieumStudio button:disabled{opacity:.5}
-dialog.ieumStudio .restore{margin-top:10px}
-dialog.ieumStudio iframe{width:100%;height:280px;border:0;pointer-events:none}
-dialog.ieumStudio h3{color:#2145a1;font-size:17px}
+div.ieumStudio :is(section,form,fieldset,label,button,input,textarea,select,div){box-sizing:border-box;position:static;margin:0;min-width:0;max-width:100%;border:0;padding:0;box-shadow:none;background:none;color:inherit;font:inherit}
+div.ieumStudio [hidden]{display:none!important}
+div.ieumStudio .studioHead{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;font-size:18px;width:100%;height:auto}
+div.ieumStudio section{overflow:auto;padding:0 20px 18px;overscroll-behavior:contain}
+div.ieumStudio details{border-top:1px solid #eceef1;padding:14px 0}
+div.ieumStudio summary{font-weight:650;font-size:15px;cursor:pointer}
+div.ieumStudio label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+div.ieumStudio :is(input,textarea,select){display:block;width:100%;padding:10px 12px;border-radius:11px;background:#f5f6f8;color:#222;font-size:14px;font-weight:400;margin-top:5px;resize:vertical}
+div.ieumStudio select{appearance:auto}
+div.ieumStudio #studioPage{background:#eef1f6;font-weight:600;margin-bottom:18px}
+div.ieumStudio small,div.ieumStudio output{display:block;font-size:12px;color:#626977;margin:7px 0;line-height:1.6}
+div.ieumStudio button{background:#eff1f4;font-weight:600;padding:10px 14px;border-radius:12px;cursor:pointer}
+div.ieumStudio .studioHead button{font-size:22px;background:none;padding:0 6px}
+div.ieumStudio .palette>div,div.ieumStudio .palette label{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:1}
+div.ieumStudio .palette input[type=color]{width:42px;height:40px;flex:none;padding:3px}
+div.ieumStudio .thumb{display:block;width:100%;height:120px;object-fit:contain;margin:10px auto;background:#f4f5f7;border-radius:12px}
+div.ieumStudio .studioFoot{padding:8px 20px 16px;border-top:1px solid #eee;width:100%}
+div.ieumStudio .studioFoot div{display:flex;gap:8px}
+div.ieumStudio .studioFoot button{flex:1}
+div.ieumStudio .publish{background:#20242d;color:white}
+div.ieumStudio button:disabled{opacity:.5}
+div.ieumStudio .restore{margin-top:10px}
+div.ieumStudio iframe{width:100%;height:280px;border:0;pointer-events:none}
+div.ieumStudio h3{color:#2145a1;font-size:17px}
 body #startPage .startHero.flexCopy{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;padding:6%;box-sizing:border-box}
 body #startPage .startHero.flexCopy>:is(h1,span,a.studioCta){position:relative!important;inset:auto!important;margin:0;z-index:2;max-width:100%;white-space:pre-line}
 body #startPage .startHero.flexCopy .heroMark{display:none}
 body #startPage .startHero.flexCopy:has(.studioImage) :is(h1,span){text-shadow:0 1px 5px #0005}
 body #startPage .startHero.flexCopy:has(.artRight) :is(h1,span){max-width:53%}
 body main .customArt>img.studioImage.artRight{transform-origin:center}
-dialog.ieumStudio section{flex:1 1 auto}
-dialog.ieumStudio .studioFoot,dialog.ieumStudio .studioHead{flex:none}
-dialog.ieumStudio fieldset{width:100%}
-dialog.ieumStudio .palette label input:not([type=color]){flex:1}
-dialog.ieumStudio .palette label{margin:5px 0}
-dialog.ieumStudio .palette input{margin-top:0}
-dialog.ieumStudio .palette button{font-size:12px;padding:10px}
-dialog.ieumStudio img.thumb{max-height:110px}
+div.ieumStudio section{flex:1 1 auto}
+div.ieumStudio .studioFoot,div.ieumStudio .studioHead{flex:none}
+div.ieumStudio fieldset{width:100%}
+div.ieumStudio .palette label input:not([type=color]){flex:1}
+div.ieumStudio .palette label{margin:5px 0}
+div.ieumStudio .palette input{margin-top:0}
+div.ieumStudio .palette button{font-size:12px;padding:10px}
+div.ieumStudio img.thumb{max-height:110px}
 body dialog.sheet.manage.unlock>div:first-child{position:relative;display:flex;justify-content:center;align-items:center;min-height:36px}
 body dialog.sheet.manage.unlock>div:first-child>button{display:grid;place-items:center;position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;background:none;color:#222;font-size:24px}
 body dialog.sheet.manage.unlock form button:first-of-type{order:0;background:#f1f2f4;color:#21232a}
 body dialog.sheet.manage.unlock form button.studioEntry{grid-column:1/-1;margin:0;background:#20242d;color:white}
 body dialog.sheet.manage.unlock{outline:0}
-dialog.ieumStudio select{appearance:auto!important;-webkit-appearance:menulist!important;background-image:none!important;cursor:pointer}
+div.ieumStudio select{appearance:auto!important;-webkit-appearance:menulist!important;background-image:none!important;cursor:pointer}
 
 /* Shared site management sheets */
-body dialog:is(.manage,.ieumStudio,.faqEditor){font-family:P,sans-serif;color:#202329;letter-spacing:-.03em;border-radius:24px}
-body dialog:is(.manage,.ieumStudio,.faqEditor) :is(button,input,textarea,select,summary){font-family:inherit;letter-spacing:inherit}
-body dialog:is(.manage,.faqEditor) >div:first-child h2,dialog.ieumStudio .studioHead b{font-size:17px;line-height:24px;font-weight:700}
+body :is(.manage,.ieumStudio,.faqEditor){font-family:P,sans-serif;color:#202329;letter-spacing:-.03em;border-radius:24px}
+body :is(.manage,.ieumStudio,.faqEditor) :is(button,input,textarea,select,summary){font-family:inherit;letter-spacing:inherit}
+body dialog:is(.manage,.faqEditor) >div:first-child h2,div.ieumStudio .studioHead b{font-size:17px;line-height:24px;font-weight:700}
 body dialog.sheet.manage.unlock form{gap:12px 8px;padding-top:12px}
 body dialog.sheet.manage.unlock form p{font-size:13px;color:#616670}
 body dialog.sheet.manage.unlock form input{height:48px;border-radius:12px;padding-inline:14px}
@@ -2989,81 +2989,96 @@ body dialog.sheet.adminOpen main article{border-radius:16px;padding:15px;margin-
 body dialog.sheet.adminOpen main article p{line-height:1.6;font-size:14px}
 body dialog.sheet.faqEditor :is(textarea,select),body dialog.sheet.adminOpen .adminFilters input{border-radius:12px;background:#f6f7f9}
 body dialog.sheet.faqEditor button[type=submit]{border-radius:24px}
-dialog.ieumStudio{width:min(520px,94vw);max-height:92dvh}
-dialog.ieumStudio .studioHead{padding:16px 20px;border-bottom:1px solid #eceef1}
-dialog.ieumStudio .studioHead button{display:grid;place-items:center;width:36px;height:36px;margin:-4px -8px -4px 0;line-height:1}
-dialog.ieumStudio section{padding:0 20px 16px;scrollbar-width:thin}
-dialog.ieumStudio label{margin:16px 0 0;font-size:13px;line-height:1.45;color:#31343b}
-dialog.ieumStudio :is(input,textarea,select),dialog.ieumStudio #studioPage{margin-top:8px;background-color:#f6f7f9;border:1px solid #ebecef;border-radius:12px;padding:11px 13px;line-height:1.45}
-dialog.ieumStudio :is(input,textarea,select):focus{outline:0;border-color:#23262b;box-shadow:none}
-dialog.ieumStudio #studioPage{margin-bottom:16px}
-dialog.ieumStudio details{padding:0}
-dialog.ieumStudio details[open]{padding-bottom:18px}
-dialog.ieumStudio summary{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 16px 0;font-size:15px;font-weight:600;list-style:none}
-dialog.ieumStudio summary::-webkit-details-marker{display:none}
-dialog.ieumStudio summary:after{content:"";width:7px;height:7px;border:solid #626772;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-dialog.ieumStudio [open]>summary:after{transform:translateY(2px) rotate(225deg)}
-dialog.ieumStudio summary+label,dialog.ieumStudio summary+select{margin-top:0}
-dialog.ieumStudio small{margin:8px 0 0;color:#707580;line-height:1.55}
-dialog.ieumStudio .palette{margin-top:12px}
-dialog.ieumStudio .palette label{display:grid;grid-template-columns:43px 40px minmax(0,1fr)}
-dialog.ieumStudio .palette input{height:40px;margin:0;padding:7px 10px;background:white}
-dialog.ieumStudio .palette input[type=color]{width:40px;padding:4px}
-dialog.ieumStudio .palette input::-webkit-color-swatch-wrapper{padding:0}
-dialog.ieumStudio .palette input::-webkit-color-swatch{border:1px solid #eee;border-radius:8px}
-dialog.ieumStudio .palette button{height:38px;padding:0 12px}
-dialog.ieumStudio .studioFoot{padding:12px 20px max(16px,env(safe-area-inset-bottom))}
-dialog.ieumStudio output:empty{display:none}
-dialog.ieumStudio output{margin:0 0 10px}
-dialog.ieumStudio .studioFoot button{height:44px;border-radius:24px;font-size:14px}
-dialog.ieumStudio .publish{background:#ff8616;color:#fff}
-dialog.ieumStudio input[type=range]{accent-color:#23262b}
-dialog.ieumStudio input::file-selector-button{border:none;border-radius:18px;background:#23262b;color:white;padding:8px 12px;font:600 13px P,sans-serif}
-@media(max-width:360px){dialog.ieumStudio section{padding-inline:14px}dialog.ieumStudio .palette label{gap:5px}}
+div.ieumStudio{width:min(520px,94vw);max-height:92dvh}
+div.ieumStudio .studioHead{padding:16px 20px;border-bottom:1px solid #eceef1}
+div.ieumStudio .studioHead button{display:grid;place-items:center;width:36px;height:36px;margin:-4px -8px -4px 0;line-height:1}
+div.ieumStudio section{padding:0 20px 16px;scrollbar-width:thin}
+div.ieumStudio label{margin:16px 0 0;font-size:13px;line-height:1.45;color:#31343b}
+div.ieumStudio :is(input,textarea,select),div.ieumStudio #studioPage{margin-top:8px;background-color:#f6f7f9;border:1px solid #ebecef;border-radius:12px;padding:11px 13px;line-height:1.45}
+div.ieumStudio :is(input,textarea,select):focus{outline:0;border-color:#23262b;box-shadow:none}
+div.ieumStudio #studioPage{margin-bottom:16px}
+div.ieumStudio details{padding:0}
+div.ieumStudio details[open]{padding-bottom:18px}
+div.ieumStudio summary{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 16px 0;font-size:15px;font-weight:600;list-style:none}
+div.ieumStudio summary::-webkit-details-marker{display:none}
+div.ieumStudio summary:after{content:"";width:7px;height:7px;border:solid #626772;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+div.ieumStudio [open]>summary:after{transform:translateY(2px) rotate(225deg)}
+div.ieumStudio summary+label,div.ieumStudio summary+select{margin-top:0}
+div.ieumStudio small{margin:8px 0 0;color:#707580;line-height:1.55}
+div.ieumStudio .palette{margin-top:12px}
+div.ieumStudio .palette label{display:grid;grid-template-columns:43px 40px minmax(0,1fr)}
+div.ieumStudio .palette input{height:40px;margin:0;padding:7px 10px;background:white}
+div.ieumStudio .palette input[type=color]{width:40px;padding:4px}
+div.ieumStudio .palette input::-webkit-color-swatch-wrapper{padding:0}
+div.ieumStudio .palette input::-webkit-color-swatch{border:1px solid #eee;border-radius:8px}
+div.ieumStudio .palette button{height:38px;padding:0 12px}
+div.ieumStudio .studioFoot{padding:12px 20px max(16px,env(safe-area-inset-bottom))}
+div.ieumStudio output:empty{display:none}
+div.ieumStudio output{margin:0 0 10px}
+div.ieumStudio .studioFoot button{height:44px;border-radius:24px;font-size:14px}
+div.ieumStudio .publish{background:#ff8616;color:#fff}
+div.ieumStudio input[type=range]{accent-color:#23262b}
+div.ieumStudio input::file-selector-button{border:none;border-radius:18px;background:#23262b;color:white;padding:8px 12px;font:600 13px P,sans-serif}
+@media(max-width:360px){div.ieumStudio section{padding-inline:14px}div.ieumStudio .palette label{gap:5px}}
 
 /* Top-level sections and their topic filters */
-dialog.ieumStudio:not(.preview){height:min(820px,92dvh)}
-dialog.ieumStudio :is(.primaryTabs,.subChips){display:flex;align-items:center;flex:none;gap:6px;padding:0 18px}
-dialog.ieumStudio .primaryTabs{border-bottom:1px solid #eee}
-dialog.ieumStudio .primaryTabs button{flex:1;height:46px;background:white;color:#6b6e76;border-radius:0;border-bottom:2px solid transparent;padding:0}
-dialog.ieumStudio .primaryTabs button[aria-pressed=true]{color:#15161a;border-color:currentColor}
-dialog.ieumStudio .subChips{padding-block:15px 9px;overflow:auto}
-dialog.ieumStudio .subChips button{flex:none;font-size:13px;padding:8px 14px;border:1px solid #e4e5e7;border-radius:30px;background:white}
-dialog.ieumStudio .subChips button[aria-pressed=true]{background:#22262e;border-color:#22262e;color:white}
-dialog.ieumStudio .studioHead{border:none;padding-bottom:6px}
-dialog.ieumStudio .textFields{padding-bottom:16px}
-dialog.ieumStudio .textFields textarea{font-size:13px;line-height:1.6}
-dialog.ieumStudio .postPanel{padding:8px 18px 20px;display:flex;flex-direction:column;min-height:0;flex:1}
-dialog.ieumStudio .postPanel .adminTabs{display:none}
-dialog.ieumStudio .postPanel .adminFilters{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;overflow:visible;position:relative;padding:0}
-dialog.ieumStudio .postPanel .faqMode{display:none}
-dialog.ieumStudio .postPanel main{display:block;margin:0;overflow-y:auto;padding:0;min-height:0;width:100%;background:white;overscroll-behavior:contain}
-dialog.ieumStudio .postPanel main section{padding:0}
-dialog.ieumStudio .postPanel .adminFilters>div{display:flex;justify-content:space-between;grid-column:1/-1}
-dialog.ieumStudio .postPanel .adminFilters>div button{padding:6px 10px;font-size:12px}
-dialog.ieumStudio .postPanel main article{margin:10px 0;padding:12px 14px;border:1px solid #e1e3e7;border-radius:16px;font-size:14px}
-dialog.ieumStudio .postPanel main article div{display:flex;align-items:center;gap:10px}
-dialog.ieumStudio .postPanel main article button{font-size:12px;padding:6px 10px;margin-left:auto}
-dialog.ieumStudio .postPanel main article time{font-size:12px;color:#686d76}
-dialog.ieumStudio .postPanel main .faqBar{display:flex;gap:8px;align-items:center}
-dialog.ieumStudio .postPanel .faqBar button,dialog.ieumStudio .postPanel .adminDate{flex:none;padding:10px;width:44px;height:44px;border-radius:12px}
-dialog.ieumStudio .postPanel :is(.faqBar,.adminFilters) input{height:44px;background:#f6f7f9;border:1px solid #ebecef;margin:0;padding:0 13px;border-radius:12px}
-dialog.ieumStudio .postPanel .faqBar+section button{display:grid;text-align:left;grid-template-columns:1fr auto;width:100%;gap:4px 12px;padding:15px 0;background:white;border-bottom:1px solid #eee;border-radius:0;font-size:14px}
-dialog.ieumStudio .postPanel .faqBar+section button em{color:#20232b;font-size:13px}
-dialog.ieumStudio .postPanel .adminCal{position:absolute;display:grid;padding:12px;background:#fff;z-index:3;top:46px;right:0}
-body dialog:is(.ieumStudio,.manage,.faqEditor) :is(h2,h3,button,summary,label,input,select,textarea,b,strong,em,small,output){font-weight:400!important;font-synthesis:none}
-body dialog.ieumStudio :is(input,textarea,select):focus{border-color:#181818!important;box-shadow:none!important}
+div.ieumStudio:not(.preview){height:min(820px,92dvh)}
+div.ieumStudio :is(.primaryTabs,.subChips){display:flex;align-items:center;flex:none;gap:6px;padding:0 18px}
+div.ieumStudio .primaryTabs{border-bottom:1px solid #eee}
+div.ieumStudio .primaryTabs button{flex:1;height:46px;background:white;color:#6b6e76;border-radius:0;border-bottom:2px solid transparent;padding:0}
+div.ieumStudio .primaryTabs button[aria-pressed=true]{color:#15161a;border-color:currentColor}
+div.ieumStudio .subChips{padding-block:15px 9px;overflow:auto}
+div.ieumStudio .subChips button{flex:none;font-size:13px;padding:8px 14px;border:1px solid #e4e5e7;border-radius:30px;background:white}
+div.ieumStudio .subChips button[aria-pressed=true]{background:#22262e;border-color:#22262e;color:white}
+div.ieumStudio .studioHead{border:none;padding-bottom:6px}
+div.ieumStudio .textFields{padding-bottom:16px}
+div.ieumStudio .textFields textarea{font-size:13px;line-height:1.6}
+div.ieumStudio .postPanel{padding:8px 18px 20px;display:flex;flex-direction:column;min-height:0;flex:1}
+div.ieumStudio .postPanel .adminTabs{display:none}
+div.ieumStudio .postPanel .adminFilters{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;overflow:visible;position:relative;padding:0}
+div.ieumStudio .postPanel .faqMode{display:none}
+div.ieumStudio .postPanel main{display:block;margin:0;overflow-y:auto;padding:0;min-height:0;width:100%;background:white;overscroll-behavior:contain}
+div.ieumStudio .postPanel main section{padding:0}
+div.ieumStudio .postPanel .adminFilters>div{display:flex;justify-content:space-between;grid-column:1/-1}
+div.ieumStudio .postPanel .adminFilters>div button{padding:6px 10px;font-size:12px}
+div.ieumStudio .postPanel main article{margin:10px 0;padding:12px 14px;border:1px solid #e1e3e7;border-radius:16px;font-size:14px}
+div.ieumStudio .postPanel main article div{display:flex;align-items:center;gap:10px}
+div.ieumStudio .postPanel main article button{font-size:12px;padding:6px 10px;margin-left:auto}
+div.ieumStudio .postPanel main article time{font-size:12px;color:#686d76}
+div.ieumStudio .postPanel main .faqBar{display:flex;gap:8px;align-items:center}
+div.ieumStudio .postPanel .faqBar button,div.ieumStudio .postPanel .adminDate{flex:none;padding:10px;width:44px;height:44px;border-radius:12px}
+div.ieumStudio .postPanel :is(.faqBar,.adminFilters) input{height:44px;background:#f6f7f9;border:1px solid #ebecef;margin:0;padding:0 13px;border-radius:12px}
+div.ieumStudio .postPanel .faqBar+section button{display:grid;text-align:left;grid-template-columns:1fr auto;width:100%;gap:4px 12px;padding:15px 0;background:white;border-bottom:1px solid #eee;border-radius:0;font-size:14px}
+div.ieumStudio .postPanel .faqBar+section button em{color:#20232b;font-size:13px}
+div.ieumStudio .postPanel .adminCal{position:absolute;display:grid;padding:12px;background:#fff;z-index:3;top:46px;right:0}
+body :is(.ieumStudio,.manage,.faqEditor) :is(h2,h3,button,summary,label,input,select,textarea,b,strong,em,small,output){font-weight:400!important;font-synthesis:none}
+body div.ieumStudio :is(input,textarea,select):focus{border-color:#181818!important;box-shadow:none!important}
 body #profile .hospitalMenu[open] summary,body select.choosing{border-color:#161616!important;box-shadow:none!important;color:#111!important}
 body #profile .hospitalMenu nav a:is([aria-current],:hover,:focus-visible),body :is(.ieumOptions,.caseFilters,.sortWrap) button[aria-pressed=true]{color:#111!important;background:#f2f3f5!important;font-weight:400!important}
 body :is(.ieumOptions,.caseFilters,.sortWrap) button[aria-pressed=true]:after{color:#111!important}
-dialog.ieumStudio .postPanel main article h3{font-size:14px;color:#000;font-weight:500;margin:8px 0 0;overflow-wrap:anywhere}
-dialog.ieumStudio .postPanel main article h3:empty{display:none}
-dialog.ieumStudio .postPanel main article p.memoExcerpt{margin:5px 0 0;font-size:13px;line-height:1.55;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-dialog.ieumStudio .postPanel main article p.memoExcerpt.expanded{white-space:pre-wrap;overflow-wrap:anywhere}
-dialog.ieumStudio .postPanel main article button.readMemo{margin:6px 0 0}
+div.ieumStudio .postPanel main article h3{font-size:14px;color:#000;font-weight:500;margin:8px 0 0;overflow-wrap:anywhere}
+div.ieumStudio .postPanel main article h3:empty{display:none}
+div.ieumStudio .postPanel main article p.memoExcerpt{margin:5px 0 0;font-size:13px;line-height:1.55;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+div.ieumStudio .postPanel main article p.memoExcerpt.expanded{white-space:pre-wrap;overflow-wrap:anywhere}
+div.ieumStudio .postPanel main article button.readMemo{margin:6px 0 0}
 body dialog.sheet.faqEditor :is(select,textarea,input[type=url]){font-size:14px;line-height:1.45}
-body dialog.ieumStudio :is(input,select,textarea),body dialog.sheet.faqEditor :is(select,textarea,input[type=url]),body dialog.ieumStudio .postPanel :is(.faqBar,.adminFilters) input{font-size:13px}
-dialog.ieumStudio .subChips button{padding-inline:clamp(7px,2.6vw,14px)}
+body div.ieumStudio :is(input,select,textarea),body dialog.sheet.faqEditor :is(select,textarea,input[type=url]),body div.ieumStudio .postPanel :is(.faqBar,.adminFilters) input{font-size:13px}
+div.ieumStudio .subChips button{padding-inline:clamp(7px,2.6vw,14px)}
+
+body.adminPage{margin:0;padding:0!important;background:#f5f6f8;overflow:hidden}
+body.adminPage>:not(dialog,.ieumStudio,.ieumOptions){display:none!important}
+body.adminPage div.ieumStudio,body.adminPage dialog.sheet.manage.unlock{
+ position:relative;inset:auto;width:100%;max-width:760px;max-height:none;height:100dvh;margin:0 auto;
+ border:0;border-radius:0;box-shadow:none;background:#fff;padding-top:env(safe-area-inset-top)
+}
+body.adminPage dialog.sheet.manage.unlock{padding:24px;overflow:auto}
+body.adminPage dialog.manage.unlock>div:first-child,body.adminPage div.ieumStudio .studioHead{display:flex;justify-content:space-between;align-items:center;margin:0;padding:16px 20px}
+body.adminPage dialog.manage.unlock>div:first-child{padding:0}
+body.adminPage dialog.manage.unlock>div:first-child button,body.adminPage div.ieumStudio .studioHead button{transform:none;position:static;margin:0;width:auto;height:36px;border-radius:20px;padding:0 14px;font-size:13px;background:#f4f5f7;color:#272931}
+body.adminPage dialog.manage.unlock form{max-width:380px;margin:12vh auto 0}
+body.adminPage div.ieumStudio .primaryTabs button{white-space:nowrap;padding-inline:0;font-size:14px}
+body.adminPage div.ieumStudio .studioFoot{background:white}
+body.adminPage div.ieumStudio .editPane{min-height:0}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -3094,6 +3109,7 @@ function resolvePage(hash){
  return {page:pages[hash]??7,hospital:-1}
 }
 function markMenu(page){
+ if(document.body.classList.contains('adminPage')){document.title='이음 관리 | IEUM';return}
  const hash=['#pgt','#hospitals','#survey','#hospitals','#support','#memo','#faq','#home'][page]
  const [path,,title,description]=publicPages.find(p=>p[1]===hash)
  document.title=title
@@ -4793,7 +4809,11 @@ document.fonts.ready.then(centerTab)
 centerTab()
 
 $('#manage').onclick=()=>{
- const d=pop('사이트 관리')
+ if(!document.body.classList.contains('adminPage')){location.assign('/admin/');return}
+ const d=pop('이음 관리')
+ const back=d.querySelector('button')
+ back.textContent='홈으로';back.setAttribute('aria-label','홈으로')
+ back.onclick=()=>location.replace('/')
  d.classList.add('manage','unlock')
  d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><small role=status></small></form><main></main>')
  const pwd=d.querySelector('input'),list=d.querySelector('main'),status=d.querySelector('[role=status]')
@@ -4866,7 +4886,7 @@ $('#manage').onclick=()=>{
  })
  forgot.className='recoverLink'
  form.after(forgot)
- const studio=action('홈페이지 관리',async ()=>{
+ const studio=action('관리자 로그인',async ()=>{
   studio.disabled=true
   try{
    const access=key||cleanKey()
@@ -4878,7 +4898,8 @@ $('#manage').onclick=()=>{
    const posts=document.createElement('div')
    posts.className='postPanel adminOpen'
    posts.append(filters,status,list)
-   openIeumStudio(query,initial,posts,mode=>{tabs[mode].click()},()=>d.close())
+   await openIeumStudio(query,initial,posts,mode=>{tabs[mode].click()})
+   d.style.display='none'
   }catch(e){status.textContent=e.message}
   finally{studio.disabled=false}
  })
@@ -5017,7 +5038,9 @@ $('#manage').onclick=()=>{
  })
  form.onsubmit=e=>{e.preventDefault();if(cleanKey())studio.click()}
  d.addEventListener('close',()=>{request++;key=pwd.value='';rows=[]})
- d.showModal()
+ d.show()
+ window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
+
 }
 
 ;(()=>{
@@ -5195,6 +5218,8 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
  rail.addEventListener('scroll',update,{passive:true})
  $('.installPromo').onclick=()=>location.assign('/install/')
 })()
+
+if(document.body.classList.contains('adminPage'))$('#manage').click()
 ;(()=>{
 const refs=[["보건복지부 · 제2026-784호 공고", "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492239"], ["정부24 · 난임부부 시술비 지원 신청", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14600000394"], ["영국 국민보건서비스(NHS) · 시험관 시술", "https://www.nhs.uk/tests-and-treatments/ivf/"], ["영국 인간수정배아관리청(HFEA) · PGT-M과 PGT-SR", "https://www.hfea.gov.uk/treatments/embryo-testing-and-treatments-for-disease/pre-implantation-genetic-testing-for-monogenic-disorders-pgt-m-and-pre-implantation-genetic-testing-for-chromosomal-structural-rearrangements-pgt-sr/"], ["미국생식의학회(ASRM) · PGT-M 위원회 의견", "https://www.asrm.org/practice-guidance/practice-committee-documents/indications-and-management-of-preimplantation-genetic-testing-for-monogenic-conditions-a-committee-opinion-2023/"], ["보건복지부 · 공고 목록", "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&keyField=TITLE&keyWord=배아"], ["영국 인간수정배아관리청(HFEA) · 체외수정", "https://www.hfea.gov.uk/treatments/explore-all-treatments/in-vitro-fertilisation-ivf/"], ["고용노동부 · 난임치료휴가 및 급여제도", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19813"]]
 const cats=['전체','PGT-M','유전상담','시험관','과배란/채취','배아/이식','기타']
@@ -5821,10 +5846,11 @@ async function compress(file){
   throw Error('더 작은 이미지를 선택해 주세요.')
  }finally{img.close()}
 }
-window.openIeumStudio=async (query,initial,posts,board,exitStudio)=>{
- const d=document.createElement('dialog')
+window.openIeumStudio=async (query,initial,posts,board)=>{
+ const d=document.createElement('div')
+ d.setAttribute('role','main')
  d.className='ieumStudio'
- d.innerHTML=`<div class=studioHead><b>사이트 관리</b><button type=button aria-label="닫기">×</button></div>
+ d.innerHTML=`<div class=studioHead><b>이음 관리</b><button type=button>홈으로</button></div>
  <div class=primaryTabs></div><div class=subChips></div><section class=editPane><label>수정할 메뉴<select id=studioPage></select></label>
  <form><fieldset>
  <details open><summary>배너 문구</summary>
@@ -5919,7 +5945,7 @@ window.openIeumStudio=async (query,initial,posts,board,exitStudio)=>{
   pane.scrollTop=0
   if(first)loaded(initial,'');else load()
  }
- ;['홈페이지','본문','작성글'].forEach((text,j)=>top.append(action(text,()=>selectArea(j,0))))
+ ;['사이트 설정','콘텐츠 관리','참여글 관리'].forEach((text,j)=>top.append(action(text,()=>selectArea(j,0))))
  function fill(c){
   form.reset();picture='';image=c.image
   for(const el of form.querySelectorAll('[name]'))el.value=c[el.name]??({size:100,x:50,y:50}[el.name]??'')
@@ -5993,7 +6019,7 @@ window.openIeumStudio=async (query,initial,posts,board,exitStudio)=>{
    if(!dirty){status.textContent='변경한 내용이 없어요.';return}
    if(!confirm((special()?names[group][chip]:labels[index])+' 변경 내용을 바로 공개할까요?'))return
    lock(true,'저장 중…')
-   loaded(await query('pageSave',{path:path(),config,previous:rows[0]?.id||0,picture:upload(config).split(',')[1]}),'저장했어요. 관리 창을 닫으면 새로고침됩니다.')
+   loaded(await query('pageSave',{path:path(),config,previous:rows[0]?.id||0,picture:upload(config).split(',')[1]}),'저장했어요. 홈페이지에 반영됐어요.')
    d.dataset.saved='1'
   }catch(e){lock(false,e.message)}
  }
@@ -6027,10 +6053,10 @@ window.openIeumStudio=async (query,initial,posts,board,exitStudio)=>{
   }catch(e){status.textContent=e.message}
  }
  const canClose=()=>!busy&&(!dirty||confirm('저장하지 않고 닫을까요?'))
- find('.studioHead button').onclick=()=>{if(canClose())d.close()}
- d.oncancel=e=>{if(!canClose())e.preventDefault()}
- d.onclose=()=>{d.remove();exitStudio();if(d.dataset.saved)location.reload()}
- d.showModal(); selectArea(0,0,true)
+ find('.studioHead button').onclick=()=>{if(canClose()){dirty=false;location.replace('/')}}
+ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
+ selectArea(0,0,true)
+
 }
 })()
 </script></body></html>
