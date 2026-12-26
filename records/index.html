@@ -3067,15 +3067,12 @@ div.ieumStudio .subChips button{padding-inline:clamp(7px,2.6vw,14px)}
 
 body.adminPage{margin:0;padding:0!important;background:#f5f6f8;overflow:hidden}
 body.adminPage>:not(dialog,.ieumStudio,.ieumOptions){display:none!important}
-body.adminPage div.ieumStudio,body.adminPage dialog.sheet.manage.unlock{
+body.adminPage div.ieumStudio{
  position:relative;inset:auto;width:100%;max-width:760px;max-height:none;height:100dvh;margin:0 auto;
  border:0;border-radius:0;box-shadow:none;background:#fff;padding-top:env(safe-area-inset-top)
 }
-body.adminPage dialog.sheet.manage.unlock{padding:24px;overflow:auto}
-body.adminPage dialog.manage.unlock>div:first-child,body.adminPage div.ieumStudio .studioHead{display:flex;justify-content:space-between;align-items:center;margin:0;padding:16px 20px}
-body.adminPage dialog.manage.unlock>div:first-child{padding:0}
-body.adminPage dialog.manage.unlock>div:first-child button,body.adminPage div.ieumStudio .studioHead button{transform:none;position:static;margin:0;width:auto;height:36px;border-radius:20px;padding:0 14px;font-size:13px;background:#f4f5f7;color:#272931}
-body.adminPage dialog.manage.unlock form{max-width:380px;margin:12vh auto 0}
+body.adminPage div.ieumStudio .studioHead{padding:16px 20px}
+body.adminPage div.ieumStudio .studioHead button{margin:0;width:auto;height:36px;border-radius:20px;padding:0 14px;font-size:13px;background:#f4f5f7;color:#272931}
 body.adminPage div.ieumStudio .primaryTabs button{white-space:nowrap;padding-inline:0;font-size:14px}
 body.adminPage div.ieumStudio .studioFoot{background:white}
 body.adminPage div.ieumStudio .editPane{min-height:0}
@@ -4809,11 +4806,8 @@ document.fonts.ready.then(centerTab)
 centerTab()
 
 $('#manage').onclick=()=>{
- if(!document.body.classList.contains('adminPage')){location.assign('/admin/');return}
- const d=pop('이음 관리')
- const back=d.querySelector('button')
- back.textContent='홈으로';back.setAttribute('aria-label','홈으로')
- back.onclick=()=>location.replace('/')
+ const direct=document.body.classList.contains('adminPage')
+ const d=pop('사이트 관리')
  d.classList.add('manage','unlock')
  d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><small role=status></small></form><main></main>')
  const pwd=d.querySelector('input'),list=d.querySelector('main'),status=d.querySelector('[role=status]')
@@ -4886,7 +4880,8 @@ $('#manage').onclick=()=>{
  })
  forgot.className='recoverLink'
  form.after(forgot)
- const studio=action('관리자 로그인',async ()=>{
+ const studio=action('홈페이지 관리',async ()=>{
+  if(!cleanKey()||studio.disabled){pwd.reportValidity();return}
   studio.disabled=true
   try{
    const access=key||cleanKey()
@@ -4898,8 +4893,13 @@ $('#manage').onclick=()=>{
    const posts=document.createElement('div')
    posts.className='postPanel adminOpen'
    posts.append(filters,status,list)
+   if(!direct)history.pushState(null,'','/admin/')
+   document.body.classList.add('adminPage')
+   document.title='이음 관리 | IEUM'
+   d.close()
+   window.addEventListener('popstate',()=>location.reload(),{once:true})
    await openIeumStudio(query,initial,posts,mode=>{tabs[mode].click()})
-   d.style.display='none'
+
   }catch(e){status.textContent=e.message}
   finally{studio.disabled=false}
  })
@@ -5018,11 +5018,11 @@ $('#manage').onclick=()=>{
   try{
    filters.classList.toggle('faqMode',currentBoard==='faq')
    if(currentBoard==='faq'&&key){
-    await window.manageFaq(list,status,key,()=>version===request&&d.open)
+    await window.manageFaq(list,status,key,()=>version===request&&!!key)
     return
    }
    const result=await query(currentBoard)
-   if(version!==request||!d.open)return
+   if(version!==request||!key)return
    rows=result
    status.textContent=''
    date.disabled=name.disabled=false
@@ -5037,8 +5037,11 @@ $('#manage').onclick=()=>{
   load()
  })
  form.onsubmit=e=>{e.preventDefault();if(cleanKey())studio.click()}
- d.addEventListener('close',()=>{request++;key=pwd.value='';rows=[]})
- d.show()
+ d.addEventListener('close',()=>{
+  pwd.value=''
+  if(!key&&direct)location.replace('/')
+ })
+ d.showModal()
  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
 
 }
