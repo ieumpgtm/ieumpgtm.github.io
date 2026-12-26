@@ -2969,7 +2969,7 @@ dialog.ieumStudio img.thumb{max-height:110px}
 body dialog.sheet.manage.unlock>div:first-child{position:relative;display:flex;justify-content:center;align-items:center;min-height:36px}
 body dialog.sheet.manage.unlock>div:first-child>button{display:grid;place-items:center;position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;background:none;color:#222;font-size:24px}
 body dialog.sheet.manage.unlock form button:first-of-type{order:0;background:#f1f2f4;color:#21232a}
-body dialog.sheet.manage.unlock form button.studioEntry{grid-column:auto;margin:0;background:#20242d;color:white}
+body dialog.sheet.manage.unlock form button.studioEntry{grid-column:1/-1;margin:0;background:#20242d;color:white}
 body dialog.sheet.manage.unlock{outline:0}
 dialog.ieumStudio select{appearance:auto!important;-webkit-appearance:menulist!important;background-image:none!important;cursor:pointer}
 
@@ -3041,7 +3041,7 @@ dialog.ieumStudio .postPanel main{display:block;margin:0;overflow-y:auto;padding
 dialog.ieumStudio .postPanel main section{padding:0}
 dialog.ieumStudio .postPanel .adminFilters>div{display:flex;justify-content:space-between;grid-column:1/-1}
 dialog.ieumStudio .postPanel .adminFilters>div button{padding:6px 10px;font-size:12px}
-dialog.ieumStudio .postPanel main article{padding:14px 0;border-bottom:1px solid #eee;font-size:14px}
+dialog.ieumStudio .postPanel main article{margin:10px 0;padding:12px 14px;border:1px solid #e1e3e7;border-radius:16px;font-size:14px}
 dialog.ieumStudio .postPanel main article div{display:flex;align-items:center;gap:10px}
 dialog.ieumStudio .postPanel main article button{font-size:12px;padding:6px 10px;margin-left:auto}
 dialog.ieumStudio .postPanel main article time{font-size:12px;color:#686d76}
@@ -3056,6 +3056,11 @@ body dialog.ieumStudio :is(input,textarea,select):focus{border-color:#181818!imp
 body #profile .hospitalMenu[open] summary,body select.choosing{border-color:#161616!important;box-shadow:none!important;color:#111!important}
 body #profile .hospitalMenu nav a:is([aria-current],:hover,:focus-visible),body :is(.ieumOptions,.caseFilters,.sortWrap) button[aria-pressed=true]{color:#111!important;background:#f2f3f5!important;font-weight:400!important}
 body :is(.ieumOptions,.caseFilters,.sortWrap) button[aria-pressed=true]:after{color:#111!important}
+dialog.ieumStudio .postPanel main article h3{font-size:14px;color:#000;font-weight:500;margin:8px 0 0;overflow-wrap:anywhere}
+dialog.ieumStudio .postPanel main article h3:empty{display:none}
+dialog.ieumStudio .postPanel main article p.memoExcerpt{margin:5px 0 0;font-size:13px;line-height:1.55;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+dialog.ieumStudio .postPanel main article p.memoExcerpt.expanded{white-space:pre-wrap;overflow-wrap:anywhere}
+dialog.ieumStudio .postPanel main article button.readMemo{margin:6px 0 0}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -4764,7 +4769,7 @@ centerTab()
 $('#manage').onclick=()=>{
  const d=pop('사이트 관리')
  d.classList.add('manage','unlock')
- d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><small role=status></small><button>글 관리</button></form><main></main>')
+ d.insertAdjacentHTML('beforeend','<form><p>관리자 키를 입력해 주세요.</p><input type=password required autocapitalize=none spellcheck=false placeholder="관리자 키" aria-label="관리자 키" autocomplete=off><small role=status></small></form><main></main>')
  const pwd=d.querySelector('input'),list=d.querySelector('main'),status=d.querySelector('[role=status]')
  const cleanKey=()=>pwd.value.replace(/[\s\u200B-\u200D\u2060]/gu,'')
  pwd.oninput=()=>{pwd.value=cleanKey();request++;status.textContent=''}
@@ -4835,9 +4840,7 @@ $('#manage').onclick=()=>{
  })
  forgot.className='recoverLink'
  form.after(forgot)
- let startPosts=false
- const studio=action('홈페이지 관리',async e=>{
-  startPosts=!e
+ const studio=action('홈페이지 관리',async ()=>{
   studio.disabled=true
   try{
    const access=key||cleanKey()
@@ -4848,10 +4851,8 @@ $('#manage').onclick=()=>{
    pwd.value=''
    const posts=document.createElement('div')
    posts.className='postPanel adminOpen'
-   const message=document.createElement('small')
-   form.append(message)
    posts.append(filters,status,list)
-   openIeumStudio(query,initial,posts,mode=>{tabs[mode].click()},()=>d.close(),startPosts)
+   openIeumStudio(query,initial,posts,mode=>{tabs[mode].click()},()=>d.close())
   }catch(e){status.textContent=e.message}
   finally{studio.disabled=false}
  })
@@ -4881,7 +4882,9 @@ $('#manage').onclick=()=>{
     heading.textContent=title||''
     body.before(heading)
     body.textContent=tip||''
-    body.className='memoExcerpt'
+   }else body.textContent=[hospitals[hospital],topics[stage]?.[0]].filter(Boolean).join(" · ")
+   {
+    body.className="memoExcerpt"
     const more=action('더보기',()=>{
      const expanded=body.classList.toggle('expanded')
      more.textContent=expanded?'접기':'더보기'
@@ -4891,7 +4894,7 @@ $('#manage').onclick=()=>{
     more.setAttribute('aria-expanded','false')
     body.after(more)
     requestAnimationFrame(()=>{more.hidden=body.scrollWidth<=body.clientWidth&&!/[\r\n]/.test(body.textContent)})
-   }else body.textContent=[hospitals[hospital],topics[stage]?.[0]].filter(Boolean).join(' · ')
+   }
    const remove=action('삭제',async()=>{
     const version=request,type=currentBoard
     if(!await confirmErase('공개 글 삭제',(nickname||'익명')+'님의 '+stamp(updated)+' 글을 삭제할까요? 삭제 후에는 복구할 수 없어요.'))return
@@ -4986,7 +4989,7 @@ $('#manage').onclick=()=>{
   tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===tab)))
   load()
  })
- form.onsubmit=e=>{e.preventDefault();if(cleanKey())studio.onclick()}
+ form.onsubmit=e=>{e.preventDefault();if(cleanKey())studio.click()}
  d.addEventListener('close',()=>{request++;key=pwd.value='';rows=[]})
  d.showModal()
 }
@@ -5762,7 +5765,7 @@ async function compress(file){
   throw Error('더 작은 이미지를 선택해 주세요.')
  }finally{img.close()}
 }
-window.openIeumStudio=async (query,initial,posts,board,exitStudio,startPosts)=>{
+window.openIeumStudio=async (query,initial,posts,board,exitStudio)=>{
  const d=document.createElement('dialog')
  d.className='ieumStudio'
  d.innerHTML=`<div class=studioHead><b>사이트 관리</b><button type=button aria-label="닫기">×</button></div>
@@ -5969,7 +5972,7 @@ window.openIeumStudio=async (query,initial,posts,board,exitStudio,startPosts)=>{
  find('.studioHead button').onclick=()=>{if(canClose())d.close()}
  d.oncancel=e=>{if(!canClose())e.preventDefault()}
  d.onclose=()=>{d.remove();exitStudio();if(d.dataset.saved)location.reload()}
- d.showModal();selectArea(startPosts?2:0,0,true)
+ d.showModal(); selectArea(0,0,true)
 }
 })()
 </script></body></html>
