@@ -2919,8 +2919,8 @@ dialog.installSheet p{font-size:14px;line-height:1.65;color:#4b505a}
 body main :is(#startQuestions,#fqAnswers) details>summary:after{display:none}
 .icon-plus{position:relative;width:20px;height:20px;display:inline-block;flex-shrink:0;transition:transform .28s cubic-bezier(.25,.8,.25,1)}
 .icon-plus:before,.icon-plus:after{content:"";position:absolute;top:50%;left:50%;background:#8b95a1;border-radius:2px;transform:translate(-50%,-50%);transition:background-color .28s ease}
-#fqAnswers .icon-plus:before{width:12px}
-#fqAnswers .icon-plus:after{height:12px}
+ :is(#startQuestions,#fqAnswers) .icon-plus:before{width:12px}
+ :is(#startQuestions,#fqAnswers) .icon-plus:after{height:12px}
 .icon-plus:before{width:14px;height:1.8px}
 .icon-plus:after{width:1.8px;height:14px}
 details[open]>summary .icon-plus{transform:rotate(45deg)}
