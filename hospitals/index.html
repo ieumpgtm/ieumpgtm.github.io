@@ -3122,7 +3122,7 @@ body #startPage .startHero[data-slide="3"]:before{background:linear-gradient(120
 #startPage .startHero[data-slide] :is(h1,span){white-space:pre-line;overflow-wrap:anywhere}
 #startPage .heroStage{position:relative}
 #startPage .heroStage .startHero>span{max-width:calc(86% - 76px)}
-#startPage .heroSwitch{display:flex;gap:1px;position:absolute;right:calc(7.4% - 16px);transform:translateY(calc(-50% + 1px));z-index:2}
+#startPage .heroSwitch{display:flex;gap:1px;position:absolute;right:calc(7.4% - 16px);transform:translateY(calc(-50% + 2px));z-index:2}
 #startPage .heroSwitch button{display:grid;place-items:center;width:24px;height:26px;padding:0;background:none;border:0}
 #startPage .heroSwitch button:before{content:"";width:5px;height:5px;border-radius:50%;background:#ffffff70;box-shadow:0 1px 3px #0002}
 #startPage .heroSwitch button:first-child:before{transform:translateX(7px)}
@@ -3133,6 +3133,10 @@ body #startPage .startHero[data-slide="3"]:before{background:linear-gradient(120
 .ieumStudio .slideKeys button{border-radius:12px;padding:12px 0;background:#f5f6f8;color:#252831;font-size:13px}
 .ieumStudio .slideKeys button[aria-pressed=true]{background:#20242d;color:white}
 @media(prefers-reduced-motion:reduce){#startPage .startHero .notebook{transition:none}}
+#startPage .heroStage{overflow:hidden;border-radius:20px}
+#startPage .heroStage .startHero{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#startPage .heroStage.sliding .notebook{transition:none}
+@media(max-width:820px){#startPage .heroStage{border-radius:24px}}
 footer .contactLinks{display:flex;position:relative;align-items:center;justify-content:center;gap:11px;color:#626771;font:500 14px/1.5 P,sans-serif}
 footer .contactLinks button,body footer .contactLinks a{margin:0;padding:0;border:none;background:none;font:inherit;color:inherit;text-decoration:none;cursor:pointer;line-height:36px}
 footer .contactLinks span{color:#c0c3c9;font-weight:400}
@@ -5835,7 +5839,7 @@ function rollHome(c,selected){
  for(let n=1;n<=count;n++){
   const dot=document.createElement('button')
   dot.dataset.slide=n;dot.setAttribute('aria-label',n+'번 홈 배너')
-  dot.onclick=()=>{clearInterval(timer);show(n)}
+  dot.onclick=()=>{move(n,n>current?1:-1);restart()}
   tabs.append(dot)
  }
  const stage=document.createElement('div')
@@ -5849,9 +5853,61 @@ function rollHome(c,selected){
  const sizes=new ResizeObserver(alignDots)
  sizes.observe(homeHero);sizes.observe(desc)
  show(1);alignDots()
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{
-  if(!document.hidden&&homeHero.offsetWidth&&!homeHero.matches(':focus-within'))show(current%count+1)
- },4000)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let drag=null,blocked=false,finish=null
+ function move(n,dir){
+  if(finish)finish()
+  if(n===current||reduced.matches){show(n);return}
+  const old=homeHero.cloneNode(true)
+  old.inert=true
+  old.setAttribute('aria-hidden','true')
+  old.style.cssText+=';position:absolute;inset:0;width:100%;pointer-events:none'
+  stage.classList.add('sliding')
+  stage.append(old)
+  show(n)
+  const opts={duration:280,easing:'ease-out'}
+  const out=old.animate([{transform:'none'},{transform:'translateX('+(-dir*100)+'%)'}],opts)
+  const incoming=homeHero.animate([{transform:'translateX('+(dir*100)+'%)'},{transform:'none'}],opts)
+  finish=()=>{
+   incoming.onfinish=null;incoming.cancel();out.cancel();old.remove()
+   stage.classList.remove('sliding');finish=null
+  }
+  incoming.onfinish=finish
+ }
+ function step(dir){move((current-1+dir+count)%count+1,dir)}
+ function restart(){
+  clearInterval(timer)
+  if(!reduced.matches&&c.delay!=='off')timer=setInterval(()=>{
+   if(!drag&&!document.hidden&&homeHero.offsetWidth&&!homeHero.matches(':focus-visible'))step(1)
+  },Number(c.delay||4)*1000)
+ }
+ homeHero.addEventListener('dragstart',e=>e.preventDefault())
+ homeHero.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return
+  blocked=false
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+ })
+ homeHero.addEventListener('pointermove',e=>{
+  if(drag?.id!==e.pointerId)return
+  const dx=Math.abs(e.clientX-drag.x)
+  if(dx>8&&dx>Math.abs(e.clientY-drag.y)){
+   blocked=true
+   homeHero.setPointerCapture(e.pointerId)
+  }
+ })
+ homeHero.addEventListener('pointercancel',()=>{drag=null})
+ window.addEventListener('pointerup',e=>{
+  if(drag?.id!==e.pointerId)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  drag=null
+  if(Math.abs(dx)>Math.max(30,Math.abs(dy)*1.2)){
+   blocked=true;step(dx<0?1:-1);restart()
+  }
+ })
+ homeHero.addEventListener('click',e=>{
+  if(blocked&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+ },true)
+ restart()
 }
 function styleBanner(i,c,picture){
  const hero=banner(i)
@@ -6011,7 +6067,10 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  <div class=primaryTabs></div><div class=subChips></div><section class=editPane><label>수정할 메뉴<select id=studioPage></select></label>
  <form><fieldset>
  <details open><summary>배너 문구</summary>
- <div class=slidePicker><div class=slideKeys><button type=button>1번 배너</button><button type=button>2번 배너</button><button type=button>3번 배너</button></div>
+ <div class=slidePicker><label>자동 전환 간격<select name=delay>
+ <option value=off>자동 전환 끄기</option>
+ ${[2,3,4,5,6,7,8,9,10,15,20,30].map(n=>`<option value="${n}">${n}초${n===4?' (기본)':''}</option>`).join('')}
+ </select></label><div class=slideKeys><button type=button>1번 배너</button><button type=button>2번 배너</button><button type=button>3번 배너</button></div>
  <small>배너별로 문구를 수정하고 한 번에 저장할 수 있어요. 색상과 직접 올린 이미지는 공통으로 적용돼요.</small></div>
  ${['',2,3].map(k=>`<div class=slideFields>
  ${k===3?'<label>3번 배너 노출<select name=third><option value="">사용 안 함</option><option value=on>사용</option></select></label>':''}
@@ -6120,7 +6179,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   if(!index&&!c.individual)c={...c,heading2:c.heading,copy2:c.copy}
 
   form.reset();picture='';image=c.image
-  for(const el of form.querySelectorAll('[name]'))el.value=c[el.name]??({size:100,x:50,y:50}[el.name]??'')
+  for(const el of form.querySelectorAll('[name]'))el.value=c[el.name]??({size:100,x:50,y:50,delay:'4'}[el.name]??'')
   for(const el of find('.palette').querySelectorAll('[type=color]'))el.value=el.nextElementSibling.value||'#ffffff'
   f.seo.placeholder=original[index][2];f.description.placeholder=original[index][3]
   const h=banner(index)
@@ -6179,7 +6238,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
    return c
   }
   for(const el of form.querySelectorAll('[name]'))if(el.value.trim())c[el.name]=el.type==='range'?+el.value:el.value.trim()
-  if(!index)c.individual='1'
+  if(!index)c.individual='1';else delete c.delay
   for(const k of ['bg','ink'])if(c[k]&&!/^#[a-f\d]{6}$/i.test(c[k]))throw Error('색상은 #D2E2FA처럼 입력해 주세요.')
   if(c.display!=='custom'){delete c.label;delete c.link}
   else if(!c.label||!c.link||!(/^(https:\/\/|\/(?!\/)|#)/.test(c.link))||/[\s\\]/.test(c.link)||!URL.canParse(c.link,location.href))throw Error('버튼 이름과 https:// 또는 / 로 시작하는 주소를 확인해 주세요.')
