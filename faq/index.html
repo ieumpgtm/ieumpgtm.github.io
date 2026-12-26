@@ -6083,6 +6083,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  <small>공개할 이미지만 올려 주세요. JPG, PNG, WebP 최대 15MB</small>
  <img class=thumb hidden alt="선택한 이미지">
  <button type=button class=suggest hidden>추천 배경색 적용</button>
+ <div class="palette manualBg"><small>배경색 직접 적용 · 색상표 또는 HEX 코드</small></div>
  <label>이미지 배치<select name=fit><option value="">기본 이미지</option><option value=art>오른쪽 그림</option><option value=cover>배너 전체 사진</option><option value=plain>이미지 없이 배경색만</option></select></label>
  <label>그림 설명<input name=alt maxlength=100></label>
  <div class=sliders></div></details>
@@ -6111,7 +6112,12 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   color.oninput=()=>hex.value=color.value
   hex.oninput=()=>{if(/^#[\da-f]{6}$/i.test(hex.value))color.value=hex.value}
   row.querySelector('button').onclick=()=>{hex.value='';dirty=true}
-  find('.palette').append(row)
+  if(k==='bg'){
+   const update=()=>{thumb.style.backgroundColor=/^#[a-f0-9]{6}$/i.test(hex.value)?hex.value:''}
+   row.addEventListener('input',update)
+   row.querySelector('button').addEventListener('click',update)
+   find('.manualBg').append(row)
+  }else find('.palette').append(row)
  }
  for(const [name,label] of [['size','크기'],['x','가로 위치'],['y','세로 위치']]){
   find('.sliders').insertAdjacentHTML('beforeend','<label>'+label+'<input type=range name='+name+' min='+(name==='size'?25:0)+' max='+(name==='size'?200:100)+'></label>')
@@ -6180,7 +6186,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
 
   form.reset();picture='';image=c.image
   for(const el of form.querySelectorAll('[name]'))el.value=c[el.name]??({size:100,x:50,y:50,delay:'4'}[el.name]??'')
-  for(const el of find('.palette').querySelectorAll('[type=color]'))el.value=el.nextElementSibling.value||'#ffffff'
+  for(const el of form.querySelectorAll('.palette [type=color]'))el.value=el.nextElementSibling.value||'#ffffff'
   f.seo.placeholder=original[index][2];f.description.placeholder=original[index][3]
   const h=banner(index)
   f.heading.placeholder=h?.querySelector('h1')?.innerText||labels[index]
@@ -6188,6 +6194,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   if(!index)for(const k of ['',2,3]){
    f['heading'+k].placeholder=homeDefaults[0];f['copy'+k].placeholder=homeDefaults[1]
   }
+  thumb.style.backgroundColor=f.bg.value
   find('.suggest').hidden=true;thumb.hidden=!image
   if(image)thumb.src=base+'/banner-'+image+'.webp'
   find('.destination').hidden=c.display!=='custom'
