@@ -3061,6 +3061,7 @@ dialog.ieumStudio .postPanel main article h3:empty{display:none}
 dialog.ieumStudio .postPanel main article p.memoExcerpt{margin:5px 0 0;font-size:13px;line-height:1.55;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 dialog.ieumStudio .postPanel main article p.memoExcerpt.expanded{white-space:pre-wrap;overflow-wrap:anywhere}
 dialog.ieumStudio .postPanel main article button.readMemo{margin:6px 0 0}
+body dialog.sheet.faqEditor :is(select,textarea,input[type=url]){font-size:14px;line-height:1.45}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -5114,7 +5115,7 @@ $('#manage').onclick=()=>{
   active?.focus({preventScroll:true})
   if(active)popup.scrollTop=active.offsetTop-popup.clientHeight/2+20
  }
- const eligible=s=>!s.closest?.("#write,#profile,.ieumStudio")&&s.matches?.('select:not([multiple]):enabled')&&s.size<=1
+ const eligible=s=>!s.closest?.("#write,#profile,.ieumStudio,.faqEditor")&&s.matches?.('select:not([multiple]):enabled')&&s.size<=1
  document.addEventListener('mousedown',e=>{if(eligible(e.target)&&e.button===0)e.preventDefault()},true)
  document.addEventListener('click',e=>{
   if(eligible(e.target)){e.preventDefault();open(e.target)}
