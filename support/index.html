@@ -2709,7 +2709,7 @@ body #startPage #startClinics{margin-bottom:calc(var(--home-gap) - 2px)}
 #homeFilters,#retrievalChips{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 8px}
 #homeFilters::-webkit-scrollbar,#retrievalChips::-webkit-scrollbar{display:none}
 #write #retrievalChips button{width:auto;flex:none;white-space:nowrap;background:white;border:1px solid #e4e5e8;border-radius:9999px;padding:8px 14px;font-size:13px;font-weight:500;line-height:1.5;color:#505866}
-#startPage #homeFilters button{width:auto;flex:0 0 auto;justify-content:center;white-space:nowrap;background:white;color:#161616;border:1px solid #ddd;border-radius:9999px;height:38px;padding:0 12px;font-size:13px;font-weight:500}
+#startPage #homeFilters button{width:auto;flex:0 0 auto;justify-content:center;white-space:nowrap;background:white;color:#161616;border:1px solid #ddd;border-radius:9999px;padding:8px 14px;font-size:13px;line-height:17px;font-weight:600}
 #startPage #homeFilters button[aria-pressed=true]{background:#252a32;color:white;border-color:#252a32;font-weight:700}
 #write #retrievalChips{margin:16px 0 12px}
 #write #retrievalChips button[aria-pressed=true]{background:#f28b4e;color:white;border-color:#f28b4e;box-shadow:0 3px 7px #f28b4e26}
@@ -2879,10 +2879,8 @@ body main #survey #agreements label:has(#agreeAll){font-weight:700}
 body main #survey #agreements input[type=checkbox]{width:17px;height:17px;accent-color:#24272e}
 body main #write #survey .control input{color:#191b20!important}
 body main #write #survey .control:focus-within,body main #write #survey #questions .field .control:focus-within{border-color:#23262b}
-@media(max-width:640px){
- #startPage #homeFilters{gap:clamp(3px,1vw,6px)}
- #startPage #homeFilters button{font-size:clamp(10px,2.9vw,13px);flex:1 0 auto;padding-inline:3px;height:clamp(28px,8vw,38px);letter-spacing:-.035em}
-}
+#startPage #homeFilters{gap:6px;scroll-padding-right:36px}
+#startPage #homeFilters.hasMore{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
 body main #startPage #startQuestions summary>span:nth-child(2),
 body main #startPage #startNotes button span{font-size:14px;font-weight:450}
 body main #survey :is(#prescription,#opinion){background-color:#f5f6f8;border:1px solid #e2e4e8;border-radius:12px}
@@ -5286,6 +5284,13 @@ cats.forEach((label,i)=>homeFilters.append(action(label,()=>{
  homeCategory=i
  homeFaq()
 })))
+function fadeHomeFilters(){
+ homeFilters.classList.toggle('hasMore',homeFilters.scrollWidth-homeFilters.clientWidth-homeFilters.scrollLeft>1)
+}
+homeFilters.addEventListener('scroll',fadeHomeFilters,{passive:true})
+const homeChipObserver=new ResizeObserver(fadeHomeFilters)
+homeChipObserver.observe(homeFilters)
+for(const chip of homeFilters.children)homeChipObserver.observe(chip)
 function homeFaq(){
  Array.from(homeFilters.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===homeCategory))
  const home=$('#startQuestions')
