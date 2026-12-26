@@ -3032,7 +3032,7 @@ dialog.ieumStudio .subChips button{flex:none;font-size:13px;padding:8px 14px;bor
 dialog.ieumStudio .subChips button[aria-pressed=true]{background:#22262e;border-color:#22262e;color:white}
 dialog.ieumStudio .studioHead{border:none;padding-bottom:6px}
 dialog.ieumStudio .textFields{padding-bottom:16px}
-dialog.ieumStudio .textFields textarea{font-size:15px;line-height:1.6}
+dialog.ieumStudio .textFields textarea{font-size:13px;line-height:1.6}
 dialog.ieumStudio .postPanel{padding:8px 18px 20px;display:flex;flex-direction:column;min-height:0;flex:1}
 dialog.ieumStudio .postPanel .adminTabs{display:none}
 dialog.ieumStudio .postPanel .adminFilters{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;overflow:visible;position:relative;padding:0}
@@ -3062,6 +3062,8 @@ dialog.ieumStudio .postPanel main article p.memoExcerpt{margin:5px 0 0;font-size
 dialog.ieumStudio .postPanel main article p.memoExcerpt.expanded{white-space:pre-wrap;overflow-wrap:anywhere}
 dialog.ieumStudio .postPanel main article button.readMemo{margin:6px 0 0}
 body dialog.sheet.faqEditor :is(select,textarea,input[type=url]){font-size:14px;line-height:1.45}
+body dialog.ieumStudio :is(input,select,textarea),body dialog.sheet.faqEditor :is(select,textarea,input[type=url]),body dialog.ieumStudio .postPanel :is(.faqBar,.adminFilters) input{font-size:13px}
+dialog.ieumStudio .subChips button{padding-inline:clamp(7px,2.6vw,14px)}
 </style><script>function ieumRequest(path,options={}){
  const fn=path==='/api/manage'?'ieum-admin':'ieum-web'
  const anon='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3Y2l4cHFqeG50dXNjcHhleXB1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODE3MzAsImV4cCI6MjExMzM1NzczMH0.C183G6-EgskoX21avTObLnExRo6oeBf76gwhXsxJOGA'
@@ -5720,6 +5722,36 @@ const areas={
  body1:[['진행병원 안내','.clinicHint'],['병원별 비교 안내 · 모바일','.compareSwipe'],['병원별 비교 안내 · PC','.compareOverview']],
  body4:Array.from({length:6},(_,j)=>[(j<3?'지원 대상 ':'지원 내용 ')+(j%3+1),'.aidInfo>article:nth-child('+(j<3?1:2)+') ul>li:nth-child('+(j%3+1)+')'])
 }
+// Preserve the first six saved field indices. Append new fields in stable order.
+const support=areas.body4
+function supportGroup(title,items){
+ for(const [label,selector] of items)support.push([label,selector,title])
+}
+const series=(count,fn)=>Array.from({length:count},(_,i)=>fn(i+1))
+supportGroup('신청 전 확인',series(3,i=>['확인 사항 '+i,'.aidChecks li:nth-child('+i+')']))
+for(const [id,count] of [0,1].map(i=>[i,i?3:4])){
+ const doc='#documents'+id+' dl>div:nth-child('
+ const items=series(count,i=>[['서류 '+i,doc+i+') dt'],['제출 수량 '+i,doc+i+') dd:first-of-type']]).flat()
+ for(const i of id?[3]:[2,4])items.push(['서류 '+i+' 추가 안내',doc+i+') dd:nth-of-type(2)'])
+ supportGroup(id?'사실혼 추가 서류':'기본 서류',items)
+}
+supportGroup('시술비 지원 절차',series(5,i=>['strong','p','small'].map((tag,j)=>[i+'단계 '+['제목','내용','참고'][j],'.aidRoute>li:nth-child('+i+')>'+tag])).flat())
+supportGroup('지원 금액',[
+ ['지원 횟수','.aidAmounts .aidFold>p:first-of-type'],
+ ...series(3,i=>[['신선배아','동결배아','인공수정'][i-1]+' 한도','.amountGrid>div:nth-child('+i+') strong']),
+ ['배아동결비 한도','.amountGrid small b:first-of-type'],['약제별 한도','.amountGrid small b:last-of-type'],['비급여 안내','.aidAmounts .limit']
+])
+const leave='.leavePane:nth-of-type(1) ',pay='.leavePane:nth-of-type(2) '
+supportGroup('난임치료 휴가',[
+ ['연간 휴가',leave+'.leaveNumbers>div:first-child strong'],['유급 휴가',leave+'.leaveNumbers>div:last-child strong'],['사용 대상',leave+'details:first-child>p'],
+ ...series(3,i=>['사용 가능 시점 '+i,leave+'ul li:nth-child('+i+')']),
+ ['유의 사항',leave+'details:nth-child(2)>p'],['불이익 안내',leave+'details:nth-child(3)>p:first-of-type'],['관련 법령',leave+'details:nth-child(3)>p:last-of-type']
+])
+supportGroup('휴가 급여',[
+ ['시행 기준',pay+'details:first-child>p'],['유급 기간',pay+'.leaveNumbers>div:first-child strong'],['정부 지원 상한',pay+'.leaveNumbers>div:last-child strong'],
+ ['우선지원대상기업',pay+'details:nth-child(2)>p'],['그 외 기업',pay+'details:nth-child(3)>p']
+])
+supportGroup('휴가와 급여 신청',series(3,i=>['h3','p'].map((tag,j)=>[i+'단계 '+(j?'내용':'제목'),'.aidSteps>li:nth-child('+i+')>'+tag])).flat())
 const defaults={}
 for(const [id,fields] of Object.entries(areas)){
  defaults[id]=fields.map(([,sel])=>{
@@ -5844,20 +5876,12 @@ window.openIeumStudio=async (query,initial,posts,board,exitStudio)=>{
  }
  let group=0,chip=0
  const pane=find('.editPane'),fields=find('.textFields'),panels=[...form.querySelectorAll('details')]
- const names=[['배너','검색제목','푸터'],['PGT-M','진행병원','지원사업'],['메모장','함께보기']]
+ const names=[['배너','검색제목','푸터'],['PGT-M','진행병원','지원사업','FAQ'],['메모장','함께보기']]
  const special=()=>group===1||group===0&&chip===2
  const path=()=>group===1?'body'+index:chip===2?'footer':original[index][0]
  const top=find('.primaryTabs'),sub=find('.subChips')
  posts.hidden=true
  d.append(posts)
- const faq=action('자주 묻는 질문 관리',()=>{
-  if(busy||!discard())return
-  dirty=false
-  pane.hidden=true;find('.studioFoot').hidden=true
-  posts.hidden=false;board(2)
-  sub.querySelector('button').textContent='‹ PGT-M 본문'
- })
- fields.before(faq)
  const discard=()=>!dirty||confirm('저장하지 않은 내용을 버리고 이동할까요?')
  function selectArea(g,k,first=false){
   if(!first&&(busy||!discard()))return
@@ -5866,21 +5890,31 @@ window.openIeumStudio=async (query,initial,posts,board,exitStudio)=>{
   sub.replaceChildren(...names[g].map((n,j)=>{
    const b=action(n,()=>selectArea(g,j));b.setAttribute('aria-pressed',k===j);return b
   }))
-  posts.hidden=g!==2
-  pane.hidden=find('.studioFoot').hidden=g===2
-  if(g===2){board(k);return}
+  const faqMode=g===1&&k===3
+  posts.hidden=g!==2&&!faqMode
+  pane.hidden=find('.studioFoot').hidden=g===2||faqMode
+  if(!posts.hidden){board(faqMode?2:k);return}
   index=g===1?[5,1,4][k]:0
   page.value=index;page.parentElement.hidden=special()
   page.options[6].disabled=k===0
   page.options[6].hidden=k===0
   fields.replaceChildren()
-  faq.hidden=g!==1||k!==0
+
   panels.forEach((el,j)=>{el.hidden=j!==4&&(special()||(k===0?j===3:j!==3));el.open=j===(k===0?0:3)})
-  if(special())areas[path()].forEach(([text],j)=>{
+  let container=fields,lastGroup
+  if(special())areas[path()].forEach(([text,selector,section='지원 대상과 내용'],j)=>{
+   if(path()==='body4'&&section!==lastGroup){
+    lastGroup=section
+    container=document.createElement('details')
+    const summary=document.createElement('summary')
+    summary.textContent=section;container.append(summary);fields.append(container)
+    container.open=j===0
+   }
    const label=document.createElement('label'),box=document.createElement('textarea')
    label.textContent=text
    box.name='text'+j;box.rows=3;box.maxLength=600;box.placeholder=defaults[path()][j]
-   label.append(box);fields.append(label)
+   if(path()==='body4')box.rows=box.placeholder.length>26?3:1
+   label.append(box);container.append(label)
   })
   pane.scrollTop=0
   if(first)loaded(initial,'');else load()
