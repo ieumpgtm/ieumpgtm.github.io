@@ -3338,7 +3338,7 @@ function responsePages(n){
 function pageNav(n,yearSelect){
  const labels=['최신순','오래된순']
  const turn=(step,label)=>'<button aria-label="'+label+' 응답" '+(caseIdx+step<0||caseIdx+step>=n?'disabled':'')+' onclick="caseIdx+='+step+';profile()"></button>'
- return '<div class="caseTools"><div class="periodLine caseFilters">'+yearSelect+'<details><summary>'+labels[+oldest]+'</summary><div>'+labels.map((label,i)=>'<button aria-pressed="'+(i===+oldest)+'" onclick="oldest='+!!i+';caseIdx=0;profile()">'+label+'</button>').join('')+'</div></details></div>'+(!n?'':'<span>'+turn(-1,'이전')+'<strong aria-current="page">'+(caseIdx+1)+'</strong> / '+n+turn(1,'다음')+'</span>')+'</div>'
+ return '<div class="caseTools"><div class="periodLine caseFilters">'+yearSelect+'<details name=caseFilter><summary>'+labels[+oldest]+'</summary><div>'+labels.map((label,i)=>'<button aria-pressed="'+(i===+oldest)+'" onclick="oldest='+!!i+';caseIdx=0;profile()">'+label+'</button>').join('')+'</div></details></div>'+(!n?'':'<span>'+turn(-1,'이전')+'<strong aria-current="page">'+(caseIdx+1)+'</strong> / '+n+turn(1,'다음')+'</span>')+'</div>'
 }
 document.addEventListener('click',e=>{
  document.querySelectorAll('details.manageCase[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})
@@ -3521,7 +3521,9 @@ function profile(){
  const buttons=(names,variable,val)=>'<div class=tabRow>'+names.map((n,j)=>'<button aria-pressed="'+(val===j)+'" onclick="'+variable+'='+j+';caseIdx=0;profile()">'+n+'</button>').join('')+'</div>'
  out+='<div class=responseSwitch>'+buttons(['개별응답','전체응답'],'mode',mode)+'</div>'
  out+=buttons(topics.map(x=>x[0]),'categoryIdx',categoryIdx)
- const yearSelect='<select class=period aria-label="초진 연도 선택" onchange="period=this.value;caseIdx=0;profile()"><option value="all">전체연도</option>'+options.map(y=>'<option value="'+y+'" '+(y===period?'selected':'')+'>'+y+'년</option>').join('')+'</select>'
+ const yearLabel=y=>y==='all'?'전체연도':y+'년'
+ const yearSelect='<details name=caseFilter><summary aria-label="초진 연도 선택, '+yearLabel(period)+'">'+yearLabel(period)+'</summary><div>'+
+  ['all',...options].map(y=>'<button type="button" value="'+y+'" aria-pressed="'+(y===period)+'" onclick="period=this.value;caseIdx=0;profile()">'+yearLabel(y)+'</button>').join('')+'</div></details>'
  if(mode)out+='<div class="caseTools"><div class="periodLine caseFilters">'+yearSelect+'</div></div>'
  const pending=message=>problem?'':`<div class="emptyRecords"><div class="pendingRecords"><strong>${clinicChipName(h)} · ${topics[categoryIdx][0]}</strong><p>${message}</p></div></div>`
  if(mode&&!all&&!r)out+=pending(period+'년에 초진을 받은 기록이 아직 없어요.')
