@@ -5945,10 +5945,11 @@ if(preview){
   if(!el)return
   styleBanner(i,c,picture)
   if(!i)rollHome(c,selected)
-  document.body.replaceChildren(el.closest('main'))
+  const hideOther=node=>node.style.setProperty('display','none','important')
+  for(const node of document.body.children)if(!node.contains(el))hideOther(node)
   const section=el.closest('section')
-  for(const node of [...section.parentElement.children])if(node!==section)node.remove()
-  for(const node of [...section.children])if(node!==el&&!node.contains(el))node.remove()
+  for(const node of [...section.parentElement.children])if(node!==section)hideOther(node)
+  for(const node of [...section.children])if(node!==el&&!node.contains(el))hideOther(node)
   section.hidden=false
   document.documentElement.style.scrollBehavior='auto'
   document.body.style.pointerEvents='none'
