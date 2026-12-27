@@ -3146,9 +3146,7 @@ body #startPage .startHero a.studioCta:after{content:"  ›";color:#676f79}
 @media(min-width:821px){
  body #startPage .startHero.flexCopy a.studioCta{font-size:16px;line-height:1.5;padding:11px 21px}
 }
-.ieumStudio .faqEntry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border-bottom:1px solid #eee}
-div.ieumStudio .postPanel .faqBar+section .faqEntry button{border:0;overflow-wrap:anywhere}
-div.ieumStudio .postPanel .faqBar+section .faqEntry button:last-child{display:block;background:#f3f4f6;border-radius:10px;padding:10px;color:#b33434;font-size:13px;white-space:nowrap}
+body dialog.sheet.faqEditor footer button.deleteFaq{color:#b33434;background:#f3f4f6}
 footer .contactLinks{display:flex;position:relative;align-items:center;justify-content:center;gap:11px;color:#626771;font:500 14px/1.5 P,sans-serif}
 footer .contactLinks button,body footer .contactLinks a{margin:0;padding:0;border:none;background:none;font:inherit;color:inherit;text-decoration:none;cursor:pointer;line-height:36px}
 footer .contactLinks span{color:#c0c3c9;font-weight:400}
@@ -5604,29 +5602,7 @@ window.manageFaq=async function(list,status,key,active){
    button.innerHTML='<small></small><strong></strong><em>편집</em>'
    button.querySelector('small').textContent=cats[row[0]]+(row.date?' · '+row.date.replaceAll('-','.'):'')
    button.querySelector('strong').textContent=row[1]
-   const entry=document.createElement('div')
-   entry.className='faqEntry'
-   const remove=action('삭제',async()=>{
-    if(!active()||results.inert||!confirm('“'+row[1]+'” 질문과 답변을 삭제할까요? 세 사이트에서 모두 사라져요.'))return
-    results.inert=true;searchBox.disabled=write.disabled=true
-    status.textContent='삭제 중…'
-    try{
-     const item={id:row.id,revision:row.revision||0,deleted:true,title:row[1],category:row[0],parts:['삭제된 질문']}
-     const r=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({item,key})})
-     if(!r.ok)throw Error(r.status===409?'이미 변경된 질문이에요. 목록을 다시 불러와 주세요.':r.status===403?'관리자 키를 다시 확인해 주세요.':'삭제하지 못했어요. 다시 시도해 주세요.')
-     const result=await r.json()
-     if(!result.deleted||result.id!==row.id)throw Error('삭제 결과를 확인하지 못했어요. 목록을 다시 불러와 주세요.')
-     const idx=posts.findIndex(p=>p.id===row.id)
-     if(idx<0)posts.push(result)
-     else posts[idx]=result
-     applyPosts(posts)
-     if(active()){render();status.textContent='질문을 삭제했어요.'}
-    }catch(err){if(active())status.textContent=err.message}
-    finally{results.inert=false;searchBox.disabled=write.disabled=false}
-   })
-   remove.setAttribute('aria-label',row[1]+' 삭제')
-   entry.append(button,remove)
-   results.append(entry)
+   results.append(button)
   }
  }
  searchBox.oninput=render
@@ -5636,7 +5612,7 @@ window.manageFaq=async function(list,status,key,active){
   modal.classList.add('faqEditor')
   const form=document.createElement('form')
   form.innerHTML='<label>카테고리<select></select></label><label>질문<textarea required rows="2" maxlength="160" placeholder="질문을 입력하세요"></textarea></label><fieldset><legend>답변</legend></fieldset><label>참고 링크 (선택)<input type="url" maxlength="2048" placeholder="https://" autocomplete="off"></label><p role="status">저장하면 세 사이트에 바로 공개돼요.</p><footer><button type="button">취소</button><button type="submit">저장하기</button></footer>'
-  const [cat,title,group,msg,cancel,save]=form.querySelectorAll('select,textarea,fieldset,p,button')
+  const [cat,title,group,msg,secondary,save]=form.querySelectorAll('select,textarea,fieldset,p,button')
   cats.slice(1).forEach((name,i)=>cat.add(new Option(name,i+1)))
   const reference=form.querySelector('input[type=url]')
   reference.value=row?.reference||''
@@ -5655,7 +5631,29 @@ window.manageFaq=async function(list,status,key,active){
    group.append(field)
    return field
   })
-  cancel.onclick=()=>modal.close()
+  if(row){
+   secondary.textContent='삭제하기'
+   secondary.className='deleteFaq'
+   secondary.onclick=async()=>{
+    if(!active()||save.disabled||!confirm('“'+row[1]+'” 질문과 답변을 삭제할까요? 세 사이트에서 모두 사라져요.'))return
+    secondary.disabled=save.disabled=true
+    msg.textContent='삭제 중…'
+    try{
+     const item={id:row.id,revision:row.revision||0,deleted:true,title:row[1],category:row[0],parts:['삭제된 질문']}
+     const r=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({item,key})})
+     if(!r.ok)throw Error(r.status===409?'이미 변경된 질문이에요. 목록을 다시 불러와 주세요.':r.status===403?'관리자 키를 다시 확인해 주세요.':'삭제하지 못했어요. 다시 시도해 주세요.')
+     const result=await r.json()
+     if(!result.deleted||result.id!==row.id)throw Error('삭제 결과를 확인하지 못했어요. 목록을 다시 불러와 주세요.')
+     const idx=posts.findIndex(p=>p.id===row.id)
+     if(idx<0)posts.push(result)
+     else posts[idx]=result
+     applyPosts(posts)
+     modal.close()
+     if(active()){render();status.textContent='질문을 삭제했어요.'}
+    }catch(err){if(active())msg.textContent=err.message}
+    finally{secondary.disabled=save.disabled=false}
+   }
+  }else secondary.onclick=()=>modal.close()
   const id=row?.id||crypto.randomUUID()
   form.onsubmit=async e=>{
    e.preventDefault()
@@ -5665,7 +5663,7 @@ window.manageFaq=async function(list,status,key,active){
    const item={id,reference_url:url||null,category:+cat.value,title:title.value.trim(),parts:inputs.map(f=>f.value.trim()),revision:row?.revision||0}
    if(!item.title||item.parts.some(v=>!v)){msg.textContent='질문과 답변을 모두 입력해 주세요.';return}
    if(JSON.stringify(item.parts).length>18000){msg.textContent='답변 길이를 줄여 주세요.';return}
-   save.disabled=true
+   secondary.disabled=save.disabled=true
    msg.textContent='저장 중…'
    try{
     const r=await fetch(endpoint,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({item,key})})
@@ -5680,10 +5678,10 @@ window.manageFaq=async function(list,status,key,active){
      status.textContent='저장했어요.'
      searchBox.value=''
      render()
-     results.querySelectorAll('.faqEntry>button:first-child')[questions.findIndex(q=>q.id===id)]?.scrollIntoView({block:'nearest'})
+     results.querySelectorAll('button')[questions.findIndex(q=>q.id===id)]?.scrollIntoView({block:'nearest'})
     }
    }catch(err){msg.textContent=err.message}
-   finally{save.disabled=false}
+   finally{secondary.disabled=save.disabled=false}
   }
   modal.append(form)
   modal.showModal()
