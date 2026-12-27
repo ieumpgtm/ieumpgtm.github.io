@@ -3048,6 +3048,13 @@ body main #faq .fqHeading{margin-bottom:6px}
 body main section .process article h2{min-width:0;overflow-wrap:anywhere}
 :is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .fitTable.prenatalTable th:first-child{width:20%}
 :is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .fitTable.prenatalTable thead th:nth-child(2){width:40%}
+:is(#faq,#startQuestions,#faqDock) .fqShots .shotTable{
+ width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border-radius:9px;
+ overflow:hidden;background:white;margin:8px 0 0;font-size:12px;line-height:1.5
+}
+.fqShots .shotTable :is(th,td){padding:7px 8px;text-align:left;word-break:keep-all;overflow-wrap:anywhere;color:#4e5968}
+.fqShots .shotTable th{width:39%;background:#fff4ec;color:#ad501f;font-weight:600}
+.fqShots .shotTable tr+tr>*{border-top:1px solid #f1f2f4}
 body .menuDrawer .navGroup{padding-bottom:8px}
 body .menuDrawer .navGroup button{font-size:14px;min-height:38px;padding-block:3px;gap:9px}
 body .menuDrawer .navGroup h3,body .menuDrawer .navGroup h3 button{font-size:12px!important;min-height:30px;margin:0}
@@ -5460,6 +5467,9 @@ const painRef=refs.push(['베스트오브미여성의원 · 채취 후 통증','
 const ovarianResponse=refs.push(['용인신문 · 과배란 주사와 난소 반응','https://www.yonginilbo.com/mobile/article.html?no=110632','2026-12-23'])-1
 const shotGuide=refs.push([...refs[2],'2026-12-23'])-1
 const guideRef=refs.push(['한화손해보험 · PGT 검사 가이드','https://m.hwgi.kr/guide/pgt-test','2026-12-25'])-1
+function shotExamples(stage,rows){
+ return `<table class="shotTable" aria-label="${stage} 주사 종류와 대표 약품"><tbody>${rows.map(([type,products])=>`<tr><th scope="row">${type}</th><td>${products}</td></tr>`).join('')}</tbody></table>`
+}
 function comparison(title,headers,rows,style=''){
  return '<div class="pgtScroll" tabindex="0"><table class="pgtCompare '+style+'"><caption>'+title+'</caption><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,...cells])=>'<tr><th scope="row">'+label+'</th>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
@@ -5507,17 +5517,15 @@ comparison('서울대병원 사례',['구간','평균 기간'],[
 [4,'생리 시작부터 난자 채취까지 얼마나 걸리나요?','생리 시작부터 난자 채취까지 약 2주를 예상할 수 있어요. 채취 후에는 배아를 며칠 더 배양해요.'+retrieval,6,3],
 [3,'시험관 시술 단계별로 어떤 주사를 맞나요?',`주사는 시술 단계에 따라 역할이 달라요. 아래 제품은 예시이며, 처방에 따라 일부 단계는 생략하거나 다른 약을 쓸 수 있어요.
 <ol class="fqShots insightSteps">
-<li><strong>난포 키우기 · 과배란 유도</strong>보통 생리 2~3일째부터 여러 난포가 함께 자라도록 도와요.</li>
-<li><strong>조기 배란 억제</strong>난자를 채취하기 전에 배란되지 않도록 해요. 길항요법에서는 난포가 자라는 동안 주사를 추가해요.</li>
-<li><strong>난자 최종 성숙 · 트리거 주사</strong>흔히 ‘난포 터지는 주사’라고 불러요. 보통 채취 34~36시간 전에 맞아 난자가 마지막 성숙 단계를 거치도록 해요.</li>
-<li><strong>착상 준비 · 황체기 보조</strong>채취 후나 이식 전후에 프로게스테론을 보충해 자궁내막을 유지해요. 질정을 쓰기도 해요.</li>
-</ol><div class="pgtScroll"><table class="pgtCompare fitTable shotTable"><caption>시험관 시술 단계별 주사</caption>
-<thead><tr><th scope="col">구분</th><th scope="col">주사 종류</th><th scope="col">대표 약품</th></tr></thead>
-<tbody><tr><th scope="rowgroup" rowspan="3">난포 키우기</th><td>FSH 제제</td><td>고날에프, 퓨레곤, 레코벨</td></tr><tr><td>hMG 제제</td><td>메노푸어</td></tr><tr><td>FSH·LH 복합제</td><td>퍼고베리스</td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="1">조기 배란 억제</th><td>GnRH 길항제</td><td>세트로타이드, 오가루트란</td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2">난자 최종 성숙</th><td>hCG 제제</td><td>오비드렐</td></tr><tr><td>GnRH 작용제</td><td>데카펩틸</td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="1">착상 준비</th><td>프로게스테론</td><td>프로루텍스</td></tr></tbody>
-</table></div>트리거 주사는 채취 일정과 연결돼 있어요. 병원이 지정한 시간을 놓쳤다면 임의로 추가 투여하지 말고 바로 병원에 연락하세요.`,shotGuide],
+<li><strong>난포 키우기 · 과배란 유도</strong>보통 생리 2~3일째부터 여러 난포가 함께 자라도록 도와요.
+${shotExamples('난포 키우기',[['FSH 제제','고날에프, 퓨레곤, 레코벨'],['hMG 제제','메노푸어'],['FSH·LH 복합제','퍼고베리스']])}</li>
+<li><strong>조기 배란 억제</strong>난자를 채취하기 전에 배란되지 않도록 해요. 길항요법에서는 난포가 자라는 동안 주사를 추가해요.
+${shotExamples('조기 배란 억제',[['GnRH 길항제','세트로타이드, 오가루트란']])}</li>
+<li><strong>난자 최종 성숙 · 트리거 주사</strong>흔히 ‘난포 터지는 주사’라고 불러요. 보통 채취 34~36시간 전에 맞아 난자가 마지막 성숙 단계를 거치도록 해요.
+${shotExamples('난자 최종 성숙',[['hCG 제제','오비드렐'],['GnRH 작용제','데카펩틸']])}</li>
+<li><strong>착상 준비 · 황체기 보조</strong>채취 후나 이식 전후에 프로게스테론을 보충해 자궁내막을 유지해요. 질정을 쓰기도 해요.
+${shotExamples('착상 준비',[['프로게스테론','프로루텍스']])}</li>
+</ol>트리거 주사는 채취 일정과 연결돼 있어요. 병원이 지정한 시간을 놓쳤다면 임의로 추가 투여하지 말고 바로 병원에 연락하세요.`,shotGuide],
 [4,'같은 과배란 주사인데 왜 채취하는 난자 수가 다른가요?',insightSteps([['난포 수와 약물 반응의 차이', '같은 약을 써도 이번 주기에 자랄 수 있는 난포 수와 약에 대한 반응은 사람마다 달라요. 같은 사람도 주기마다 차이가 날 수 있어요. 초음파에서 보이는 모든 난포에서 성숙한 난자가 나오는 것도 아니에요.'],
 ['다음 시술을 계획할 때', '의료진은 나이, 난소 예비력 검사(AMH), 초음파로 본 작은 난포 수와 이전 시술 반응을 함께 살펴 다음 계획을 세워요.']]), ovarianResponse],
 [4,'과배란 주사의 FSH, LH, hMG는 어떻게 다른가요?',comparison('과배란 주사의 성분과 역할',['구분','역할','대표 약품'],[
