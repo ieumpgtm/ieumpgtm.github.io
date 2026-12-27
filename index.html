@@ -2844,7 +2844,7 @@ body main :is(#startQuestions,#fqAnswers) summary small{display:none}
 body main :is(#startQuestions,#fqAnswers) summary .fqBadge{width:20px;height:20px;border-radius:5px}
 body main :is(#startQuestions,#fqAnswers) .fqBadge svg{width:10px;height:10px}
 body main #startPage #startQuestions .homeAnswer{font-size:13px}
-body main #faq .fqHeading h1{font-size:17px!important}
+body main #faq .fqHeading h1{font-size:18px!important}
 body main #policy .rules .prep li,body main #policy .rules .applyLine li{font-size:13px!important;line-height:1.65}
 body main #policy .rules .prep li b{font-size:13px!important}
 body main #policy .rules .prep li span{font-size:15px!important}
@@ -2968,6 +2968,19 @@ body main #faq #fqAnswers summary>span.faq-title{color:#24272e}
   margin-bottom:calc(64px + env(safe-area-inset-bottom, 0px));
  }
 }
+body main #faq .fqHeading{margin-bottom:6px}
+#faq .guideIntro{font-size:clamp(12px,3.5vw,14px);line-height:1.6;margin:0 0 18px;color:#535b67;letter-spacing:-.04em}
+#guideSearch{display:flex;align-items:center;gap:9px;margin:0 0 16px;padding:0;background:none;border:0}
+#guideSearch .guideField{display:flex;align-items:center;gap:9px;flex:1;min-width:0;height:46px;border:1px solid #cdd1d8;border-radius:28px;padding:0 12px 0 6px;background:white;box-shadow:0 2px 5px #20242c0a}
+#guideSearch .guideField:focus-within{border-color:#ed791e;box-shadow:0 0 0 3px #ff83151a}
+#guideSearch .guideScope{position:relative;display:flex;align-items:center;gap:8px;height:32px;white-space:nowrap;background:#f2f4f6;border-radius:20px;padding:0 12px;color:#404955;font-size:13px;font-weight:600;margin:0}
+#guideSearch .guideScope:after{content:"";width:6px;height:6px;border:solid #697381;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#guideSearch #guideTopic{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;font-size:16px}
+#guideSearch .guideScope:focus-within{outline:2px solid #f57e17}
+#guideSearch #fqSearch{height:40px;border-radius:0}
+#guideSearch #fqSearch::placeholder{font-size:13px;color:#838b97}
+#guideSearch button{display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#191f28;color:white}
+#faq #fqCount[hidden]{display:none}
 body .menuDrawer .navGroup{padding-bottom:8px}
 body .menuDrawer .navGroup button{font-size:14px;min-height:38px;padding-block:3px;gap:9px}
 body .menuDrawer .navGroup h3,body .menuDrawer .navGroup h3 button{font-size:12px!important;min-height:30px;margin:0}
@@ -3376,8 +3389,15 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <button id=mMore hidden>더보기</button></div><button id=memoFab type=button>＋ 메모하기</button><p role=status id=noteStatus></p></div></section>
 <section id=faq hidden><script>initSection()</script>
 <div class=fqBox>
-<div class=fqHeading><h1>알아두기</h1><button id=fqToggle aria-expanded=false aria-controls=fqFind aria-label="질문 검색"><svg viewBox="0 0 24 24" width=20 height=20 stroke="currentColor" stroke-width=1.8 fill=none aria-hidden=true><circle cx=10 cy=10 r=7 /><path d="m15 15 6 6"/></svg></button></div>
-<div id=fqFind class=fqFind hidden><input id=fqSearch type=search placeholder="키워드를 검색하세요." aria-label="질문 검색" maxlength=100></div>
+<div class=fqHeading><h1>알아두기</h1></div>
+<p class="guideIntro">유전상담부터 배아 이식까지, 궁금한 점을 찾아보세요.</p>
+<form id="guideSearch" role="search" aria-label="알아두기">
+<div class="guideField">
+<label class="guideScope"><span aria-hidden="true">전체</span><select id="guideTopic" aria-label="검색 주제"></select></label>
+<input id="fqSearch" type="search" placeholder="궁금한 내용을 검색해 보세요" aria-label="질문 검색" maxlength="100" enterkeyhint="search">
+</div>
+<button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+</form>
 <div class=fqTools><div id=fqChips role=group aria-label="질문 카테고리"></div></div>
 <div id=fqCount role=status></div><div id=fqAnswers></div>
 </div></section>
@@ -5516,6 +5536,7 @@ function faqRow(row,home=false){
 function paint(){
  const q=norm(search.value)
  const list=matching(category,q)
+ $('#fqCount').hidden=!q
  $('#fqCount').textContent=list.length+'개 질문'
  const groups=new Map()
  for(const row of list){
@@ -5530,7 +5551,10 @@ function paint(){
  if(!list.length)answers.querySelector('button').onclick=()=>select(0,true)
 }
 function select(i,reset){
- category=i;if(reset){search.value='';$('#fqFind').hidden=true;$('#fqToggle').setAttribute('aria-expanded',false)}
+ category=i
+ if(reset)search.value=''
+ $('#guideTopic').selectedIndex=i
+ $('.guideScope span').textContent=chipLabels[i]
  Array.from(chips.children).forEach((el,j)=>el.setAttribute('aria-pressed',i===j))
  const el=chips.children[i];chips.scrollLeft=el.offsetLeft-(chips.clientWidth-el.offsetWidth)/2
  paint()
@@ -5762,15 +5786,17 @@ function homeFaq(){
 })
 }
 homeFaq()
-const toggle=$('#fqToggle'),find=$('#fqFind')
-function searchPanel(open){
- find.hidden=!open
- toggle.setAttribute('aria-expanded',open)
- if(open)search.focus()
- else{search.value='';paint()}
+const topic=$('#guideTopic')
+chipLabels.forEach((name,i)=>topic.add(new Option(name,i)))
+topic.onchange=()=>select(topic.selectedIndex,false)
+$('#guideSearch').onsubmit=e=>{
+ e.preventDefault()
+ if(!search.value.trim()){search.focus();return}
+ paint()
+ search.blur()
+ $('#fqCount').scrollIntoView({block:'nearest'})
 }
-toggle.onclick=()=>searchPanel(find.hidden)
-search.onkeydown=e=>{if(e.key==='Escape'){searchPanel(false);toggle.focus()}}
+search.onkeydown=e=>{if(e.key==='Escape'){search.value='';paint()}}
 function fadeChips(){chips.classList.toggle('hasMore',chips.scrollWidth-chips.clientWidth-chips.scrollLeft>1)}
 chips.addEventListener('scroll',fadeChips,{passive:true})
 new ResizeObserver(fadeChips).observe(chips)
@@ -5815,7 +5841,7 @@ query.oninput=dockPaint
 dock.onkeydown=e=>{if(e.key==='Escape')dockOpen(false)}
 dock.querySelector('.dockMore').onclick=()=>{
  dockOpen(false);show(5);select(selected,true)
- if(query.value){searchPanel(true);search.value=query.value;paint()}
+ if(query.value){search.value=query.value;paint()}
  window.scrollTo(0,0)
 }
 })()
