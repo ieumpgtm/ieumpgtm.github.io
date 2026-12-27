@@ -5352,7 +5352,7 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
 if(document.body.classList.contains('adminPage'))$('#manage').click()
 ;(()=>{
 const refs=[["보건복지부 · 제2026-784호 공고", "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&act=view&list_no=1492239"], ["정부24 · 난임부부 시술비 지원 신청", "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14600000394"], ["영국 국민보건서비스(NHS) · 시험관 시술", "https://www.nhs.uk/tests-and-treatments/ivf/"], ["영국 인간수정배아관리청(HFEA) · PGT-M과 PGT-SR", "https://www.hfea.gov.uk/treatments/embryo-testing-and-treatments-for-disease/pre-implantation-genetic-testing-for-monogenic-disorders-pgt-m-and-pre-implantation-genetic-testing-for-chromosomal-structural-rearrangements-pgt-sr/"], ["미국생식의학회(ASRM) · PGT-M 위원회 의견", "https://www.asrm.org/practice-guidance/practice-committee-documents/indications-and-management-of-preimplantation-genetic-testing-for-monogenic-conditions-a-committee-opinion-2023/"], ["보건복지부 · 공고 목록", "https://www.mohw.go.kr/board.es?mid=a10501010000&bid=0003&keyField=TITLE&keyWord=배아"], ["영국 인간수정배아관리청(HFEA) · 체외수정", "https://www.hfea.gov.uk/treatments/explore-all-treatments/in-vitro-fertilisation-ivf/"], ["고용노동부 · 난임치료휴가 및 급여제도", "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19813"]]
-const cats=['전체','PGT-M','유전상담','시험관','과배란/채취','배아/이식','기타']
+const cats=['전체','PGT-M','유전상담','시험관','과배란/채취','배아/이식','지원사업']
 const cycle=(title,steps,note)=>'<figure class="fqCycle"><figcaption>'+title+'<span>일정 예시</span></figcaption><ol>'+steps.map(([when,what,detail])=>'<li><span>'+when+'</span><div><strong>'+what+'</strong>'+detail+'</div></li>').join('')+'</ol></figure>'+note
 const retrieval=cycle('난자 채취 주기',[
  ['1일차','생리 시작','생리가 시작된 날을 기준으로 내원일을 잡아요.'],
@@ -5532,7 +5532,7 @@ function paint(){
  }
  answers.innerHTML=Array.from(groups,([c,rows])=>{
   if(category)return rows.join('')
-  const label=c===6?'지원사업':cats[c]
+  const label=cats[c]
   return `<section class="faqGroup" style="--topic-ink:${topicColors[c][1]}"><h2><span class="fqBadge" aria-hidden="true" style="background:${topicColors[c][0]};color:var(--topic-ink)">${topicIcon(c,13)}</span>${label}</h2>${rows.join('')}</section>`
  }).join('')||'<p>검색 결과가 없어요. 다른 단어를 입력하거나 전체 질문을 확인해 보세요.</p><button type="button">전체 질문 보기</button>'
  if(!list.length)answers.querySelector('button').onclick=()=>select(0,true)
