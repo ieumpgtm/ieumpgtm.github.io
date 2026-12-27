@@ -5748,9 +5748,8 @@ function homeFaq(){
  item.setAttribute('name','homeQuestion')
  const title=template(faqRow(row,true)).el.querySelector('summary')
  const points=document.createElement('div')
- points.className='homeAnswer'
+ points.className='homeAnswer fqAnswer'
  points.innerHTML=richAnswer(row)
- if(points.querySelector('.fqCycle,.fqProtocols,.fqShots,.pgtCompare'))points.classList.add('fqAnswer')
  points.querySelectorAll('.sourceCard').forEach(el=>el.remove())
  points.querySelectorAll('a,[tabindex]').forEach(el=>el.inert=true)
  const shots=points.querySelector('.fqShots')
