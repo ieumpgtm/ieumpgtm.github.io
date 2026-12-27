@@ -5471,11 +5471,7 @@ const questions=[
 [1,'국내에서 검사할 수 있는 질환은 어디서 찾나요?','보건복지부의 2026년 10월 15일 공고에는 기존 257개와 새로 추가된 7개를 합쳐 264개 질환이 실려 있어요. 공고 하단 PDF나 엑셀에서 질환명을 검색한 뒤, 결과지를 들고 진료실에서 해당 여부를 확인하세요.',0],
 [1,'공고에 없는 질환이라면 어떻게 하나요?','먼저 주치의와 질환명과 유전자명을 대조해 보세요. 질환 검토를 요청하려면 공고에 첨부된 필수 제출 정보 점검표와 유전자검사 결과지를 준비해야 해요. 검토 요청만으로 검사 허용이 확정되지는 않아요.',0],
 [1,'PGT-M 이후에도 양수검사가 필요한가요?','PGT-M에도 드물게 판정 오류가 생길 수 있어요. 임신 후 융모막검사나 양수검사로 결과를 확인하는 선택지를 안내받을 수 있어요. 검사 시기와 이점, 위험을 산부인과·유전상담 의료진과 상의해 결정하세요.',4],
-[3,'일반 시험관과 PGT-M은 어느 단계가 다른가요?',insightSteps([
- ['공통으로 거치는 과정','난자를 채취하고 수정한 뒤 배아를 배양하는 과정은 같아요.'],
- ['PGT-M에서 추가되는 과정','가족에게 확인된 유전자 변이를 찾을 수 있도록 맞춤형 검사법을 준비해요. 배아에서 세포를 일부 채취해 검사하고, 이식 전에 결과를 확인해요.'],
- ['배아에서 세포를 떼어내도 괜찮나요?','보통 배반포 단계에서 태아가 될 안쪽 세포는 그대로 두고, 태반 형성에 관여하는 바깥쪽 세포 몇 개를 채취해요. 이 과정을 배아 생검이라고 해요. 드물게 배아가 손상될 수 있어 시술 전 의료진에게 생검 방법과 위험을 물어보세요.']
-]),3,4],
+[3,'일반 시험관과 PGT-M은 어느 단계가 다른가요?','난자를 채취하고 수정해 배아를 키우는 과정은 공통이에요. PGT-M은 가족별 검사법을 준비하고 이식 전 배아 검사 결과를 확인하는 단계가 더해져요.',3,4],
 [2,'첫 유전상담에 어떤 자료를 가져가나요?',insightSteps([
  ['본인과 배우자의 유전자검사 결과지','두 분 중 검사를 받은 분의 결과지를 준비해 주세요. 질환명과 유전자명, 정확한 변이 위치가 적혀 있는지 살펴보세요.'],
  ['가족의 검사 기록','부모, 형제자매, 자녀 중 같은 질환으로 검사받은 분이 있다면 누가 어떤 검사를 받았는지 정리해 주세요. 동의를 받아 가져갈 수 있는 결과지가 있다면 상담에 도움이 돼요.'],
@@ -5553,7 +5549,8 @@ questions.push(
  [1,'PGT-A를 하면 착상률이 높아지나요?','나이와 배아 수에 따라 기대할 수 있는 효과가 달라요. 모든 사람의 누적 출생률이 높아지는 것은 아니에요.'+effectTable,guideRef],
  [1,'PGT 검사 결과를 볼 때 어떤 한계가 있나요?',insightSteps([['검사 범위의 한계', 'PGT-A는 염색체 수를 살펴봐요. 특정 단일유전자 질환은 PGT-M 등 별도 검사가 필요해요.'],
 ['착상 및 임신 성공의 한계', '검사 범위에서 이상이 발견되지 않아도 착상 실패나 유산이 생길 수 있어요.'],
-['일부 세포 검사의 한계', '일부 세포만 검사하므로 배아 전체와 결과가 다르거나 모자이시즘이 의심될 수 있어요.']]), guideRef],
+['일부 세포 검사의 한계', '일부 세포만 검사하므로 배아 전체와 결과가 다르거나 모자이시즘이 의심될 수 있어요.'],
+ ['배아에서 세포를 떼어내도 괜찮나요?','보통 배반포 단계에서 태아가 될 안쪽 세포는 그대로 두고, 태반 형성에 관여하는 바깥쪽 세포 몇 개를 채취해요. 이 과정을 배아 생검이라고 해요. 드물게 배아가 손상될 수 있어 시술 전 의료진에게 생검 방법과 위험을 물어보세요.']]), guideRef],
  [1,'모자이시즘 의심 결과는 무슨 뜻인가요?','검사한 세포에서 염색체 수가 서로 다른 세포들이 섞여 있을 가능성이 보인다는 뜻이에요. 배아 전체의 상태를 단정할 수는 없어요. 관련 염색체와 검사 결과를 바탕으로 이식 여부와 산전 검사 계획을 유전상담에서 논의하세요.',guideRef])
 // Inline diagrams keep all four panels sharp at small screen widths.
 function ivfOverview(){
@@ -5586,7 +5583,7 @@ questions.forEach((q,i)=>q.id='base-'+(i+1))
 const ivfId=questions.at(-1).id
 questions.at(-1).date='2026-12-27'
 questions.splice(questions.findIndex(q=>q.id==='base-1'),1)
-for(const q of questions)if(['base-6','base-7','base-8','base-9','base-19'].includes(q.id))q.date='2026-12-27'
+for(const q of questions)if(['base-27','base-7','base-8','base-9','base-19'].includes(q.id))q.date='2026-12-27'
 questions.sort((a,b)=>a[0]-b[0])
 const icons=[
 '<rect x="4" y="4" width="12" height="12" rx="4"/><rect x="20" y="4" width="12" height="12" rx="4" opacity=".55"/><rect x="4" y="20" width="12" height="12" rx="4" opacity=".55"/><rect x="20" y="20" width="12" height="12" rx="4"/>',
@@ -5611,7 +5608,7 @@ document.addEventListener('click',event=>{
 function answerSources(row,ids){
  const article=['여성경제신문 · 심포지엄 현장 보도','https://www.womaneconomy.co.kr/news/articleView.html?idxno=256148']
  const additional={
-  'base-6':[refs[3],['미국 로체스터대학교 의료센터 · 배아 생검','https://www.urmc.rochester.edu/strong-fertility-center/services/preimplantation-genetic-testing'],refs[4]],
+  'base-27':[refs[3],['미국 로체스터대학교 의료센터 · 배아 생검','https://www.urmc.rochester.edu/strong-fertility-center/services/preimplantation-genetic-testing'],refs[guideRef]],
   'base-7':[refs[4],refs[5]],
   'base-8':[refs[4],article],
   'base-19':[refs[1],article]
