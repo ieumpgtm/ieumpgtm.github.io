@@ -2923,7 +2923,7 @@ body main :is(#startQuestions,#fqAnswers) details>summary:after{display:none}
  :is(#startQuestions,#fqAnswers) .icon-plus:after{height:10px}
 .icon-plus:before{width:14px;height:1.8px}
 .icon-plus:after{width:1.8px;height:14px}
-details[open]>summary .icon-plus{transform:rotate(45deg)}
+#startQuestions details[open]>summary .icon-plus{transform:rotate(45deg)}
 details[open]>summary .icon-plus:before,details[open]>summary .icon-plus:after{background:#191f28}
 @media(prefers-reduced-motion:reduce){.icon-plus,.icon-plus:before,.icon-plus:after{transition:none}}
 body main #startPage #startNotes small{background:#f2f4f6;color:#555d68;border:none}
@@ -2956,9 +2956,9 @@ body main #faq #fqAnswers .faqGroup h2{display:flex;align-items:center;gap:12px;
 #faq #fqAnswers .faqGroup h2 .fqBadge{display:grid;place-items:center;width:28px;height:28px;border-radius:9px}
 #faq #fqAnswers .faqGroup h2+details{border-top:1px solid #e4e7eb}
 body main #faq #fqAnswers .faqGroup summary{grid-template-columns:minmax(0,1fr) 18px;min-height:45px;padding:11px 0}
-#faq #fqAnswers .faq-chevron{flex-shrink:0;color:#8b95a1;transform:rotate(0deg);transition:transform .24s cubic-bezier(.22,1,.36,1),color .2s ease}
-#faq #fqAnswers details[open]>summary .faq-chevron{color:#f57e17;transform:rotate(180deg)}
-@media(prefers-reduced-motion:reduce){#faq #fqAnswers .faq-chevron{transition:none}}
+#fqAnswers .icon-plus{width:18px}
+#fqAnswers details[open]>summary .icon-plus:after{opacity:0}
+@media(prefers-reduced-motion:no-preference){#fqAnswers .icon-plus:after{transition:opacity .2s ease,background-color .28s ease}}
 #fqAnswers .faqGroup summary .faq-title{position:relative;padding-left:17px}
 #fqAnswers .faqGroup summary .faq-title::before{content:"";position:absolute;left:1px;top:.75em;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:var(--topic-ink)}
 body main #faq #fqAnswers summary>span.faq-title{color:#24272e}
@@ -5637,14 +5637,13 @@ function referenceLink(row){
  return link.outerHTML
 }
 function richAnswer(row){return row[2]+(row.id==='base-2'?typesTable:'')}
-const chevron='<svg class="faq-chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 function faqRow(row,home=false){
  const [c,t,a,...ids]=row
  const [bg,ink]=topicColors[c]
  const date=row.date||refs[ids[0]]?.[2]||'2026-12-21'
  const meta=`${cats[c]} · <time datetime="${date}" aria-label="최종 업데이트 ${date}">${date.replaceAll('-','.')}</time>`
  const badge=home||category?`<span class="fqBadge" aria-hidden="true" style="background:${bg};color:${ink}">${topicIcon(c,18)}</span>`:''
- const indicator=home?'<i class="icon-plus" aria-hidden="true"></i>':chevron
+ const indicator='<i class="icon-plus" aria-hidden="true"></i>'
  return `<details name="faqItem" data-id="${row.id}"><summary>${badge}<span class="faq-title">${escapeFaq(t)}<small>${meta}</small></span>${indicator}</summary><div class="fqAnswer">${richAnswer(row)}${answerSources(row,ids)}${referenceLink(row)}</div></details>`
 }
 function paint(){
