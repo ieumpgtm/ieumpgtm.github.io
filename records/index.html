@@ -5471,8 +5471,18 @@ const questions=[
 [1,'국내에서 검사할 수 있는 질환은 어디서 찾나요?','보건복지부의 2026년 10월 15일 공고에는 기존 257개와 새로 추가된 7개를 합쳐 264개 질환이 실려 있어요. 공고 하단 PDF나 엑셀에서 질환명을 검색한 뒤, 결과지를 들고 진료실에서 해당 여부를 확인하세요.',0],
 [1,'공고에 없는 질환이라면 어떻게 하나요?','먼저 주치의와 질환명과 유전자명을 대조해 보세요. 질환 검토를 요청하려면 공고에 첨부된 필수 제출 정보 점검표와 유전자검사 결과지를 준비해야 해요. 검토 요청만으로 검사 허용이 확정되지는 않아요.',0],
 [1,'PGT-M 이후에도 양수검사가 필요한가요?','PGT-M에도 드물게 판정 오류가 생길 수 있어요. 임신 후 융모막검사나 양수검사로 결과를 확인하는 선택지를 안내받을 수 있어요. 검사 시기와 이점, 위험을 산부인과·유전상담 의료진과 상의해 결정하세요.',4],
-[3,'일반 시험관과 PGT-M은 어느 단계가 다른가요?','난자를 채취하고 수정해 배아를 키우는 과정은 공통이에요. PGT-M은 가족별 검사법을 준비하고 이식 전 배아 검사 결과를 확인하는 단계가 더해져요.',3,4],
-[2,'첫 유전상담에 어떤 자료를 가져가나요?','진단받은 질환명과 유전자명, 변이 표기가 적힌 검사 결과지를 준비하세요. 가족 중 같은 질환을 진단받은 분이 있다면 검사 여부도 정리해 가면 도움이 돼요.',4],
+[3,'일반 시험관과 PGT-M은 어느 단계가 다른가요?',insightSteps([
+ ['공통으로 거치는 과정','난자를 채취하고 수정한 뒤 배아를 배양하는 과정은 같아요.'],
+ ['PGT-M에서 추가되는 과정','가족에게 확인된 유전자 변이를 찾을 수 있도록 맞춤형 검사법을 준비해요. 배아에서 세포를 일부 채취해 검사하고, 이식 전에 결과를 확인해요.'],
+ ['배아에서 세포를 떼어내도 괜찮나요?','보통 배반포 단계에서 태아가 될 안쪽 세포는 그대로 두고, 태반 형성에 관여하는 바깥쪽 세포 몇 개를 채취해요. 이 과정을 배아 생검이라고 해요. 드물게 배아가 손상될 수 있어 시술 전 의료진에게 생검 방법과 위험을 물어보세요.']
+]),3,4],
+[2,'첫 유전상담에 어떤 자료를 가져가나요?',insightSteps([
+ ['본인과 배우자의 유전자검사 결과지','두 분 중 검사를 받은 분의 결과지를 준비해 주세요. 질환명과 유전자명, 정확한 변이 위치가 적혀 있는지 살펴보세요.'],
+ ['가족의 검사 기록','부모, 형제자매, 자녀 중 같은 질환으로 검사받은 분이 있다면 누가 어떤 검사를 받았는지 정리해 주세요. 동의를 받아 가져갈 수 있는 결과지가 있다면 상담에 도움이 돼요.'],
+ ['예약할 때 확인할 서류','진단서나 진료의뢰서가 필요한지, 검사 결과지는 사본으로도 되는지 방문할 병원에 미리 물어보세요.'],
+ ['결과지가 없다면','검사를 받은 병원에 재발급을 요청해 보세요. 아직 검사를 받지 않았다면 유전상담에서 누구에게 어떤 검사가 필요한지 먼저 확인해요.'],
+ ['PGT-M 가능 여부','보건복지부의 최신 공고에서 질환명을 찾아보세요. 상담할 때 해당 변이에 대한 검사법을 병원에서 마련할 수 있는지도 확인해 주세요.']
+]),4,0],
 [2,'가족 구성원의 채혈이 필요한가요?','같은 질환이라도 가족마다 유전자 변이의 위치와 주변 유전표지가 다를 수 있어요. 가족 안에서 변이가 어떻게 전달됐는지 확인하려고 부모나 자녀 등 가족의 검체가 필요할 수 있어요. 검사법에 따라 필요한 가족과 검체 종류가 달라지므로 미리 검사기관에 문의하세요.',4],
 [2,'유전자 지도나 맞춤형 검사 키트 제작은 얼마나 걸리나요?',insightSteps([
  ['가족별 맞춤형 검사법 제작','가족에게 확인된 유전자 변이와 유전 양상을 분석해요. 배아에서 해당 변이를 구별할 수 있도록 검사법을 설계하고 검증해요.'],
@@ -5576,7 +5586,7 @@ questions.forEach((q,i)=>q.id='base-'+(i+1))
 const ivfId=questions.at(-1).id
 questions.at(-1).date='2026-12-27'
 questions.splice(questions.findIndex(q=>q.id==='base-1'),1)
-for(const q of questions)if(['base-8','base-9','base-19'].includes(q.id))q.date='2026-12-27'
+for(const q of questions)if(['base-6','base-7','base-8','base-9','base-19'].includes(q.id))q.date='2026-12-27'
 questions.sort((a,b)=>a[0]-b[0])
 const icons=[
 '<rect x="4" y="4" width="12" height="12" rx="4"/><rect x="20" y="4" width="12" height="12" rx="4" opacity=".55"/><rect x="4" y="20" width="12" height="12" rx="4" opacity=".55"/><rect x="20" y="20" width="12" height="12" rx="4"/>',
@@ -5599,10 +5609,15 @@ document.addEventListener('click',event=>{
  button.closest('.insightSources').querySelectorAll('[data-extra-source]').forEach(item=>item.hidden=!expanded)
 })
 function answerSources(row,ids){
- const extra=['base-8','base-19'].includes(row.id)
- if(!extra&&row.id!==ivfId&&row.id!=='base-9')return sources(ids,row.date)
  const article=['여성경제신문 · 심포지엄 현장 보도','https://www.womaneconomy.co.kr/news/articleView.html?idxno=256148']
- const links=extra?[refs[ids[0]],article]:row.id===ivfId?[
+ const additional={
+  'base-6':[refs[3],['미국 로체스터대학교 의료센터 · 배아 생검','https://www.urmc.rochester.edu/strong-fertility-center/services/preimplantation-genetic-testing'],refs[4]],
+  'base-7':[refs[4],refs[5]],
+  'base-8':[refs[4],article],
+  'base-19':[refs[1],article]
+ }[row.id]
+ if(!additional&&row.id!==ivfId&&row.id!=='base-9')return sources(ids,row.date)
+ const links=additional?additional:row.id===ivfId?[
   ['서울아산병원 · 체외수정','https://www.amc.seoul.kr/asan/healthinfo/management/managementDetail.do?managementId=507'],
   ['차 여성의학연구소 강남 · 시험관아기 시술 과정','https://chaimc.chamc.co.kr/clinic/test-tube/procedure.cha']
  ]:[
