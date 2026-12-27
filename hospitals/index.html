@@ -1953,7 +1953,7 @@ body.atHome{background:white}
 .startHero h1{top:19%;font-size:6.2cqw;font-weight:700;letter-spacing:-.06em;line-height:1.23}
 .startHero span{top:54%;font-size:2.95cqw;font-weight:400;letter-spacing:-.035em;line-height:1.4}
 .shortcuts{display:grid;margin:16px 0 var(--section-gap);grid-template-columns:repeat(6,auto);justify-content:space-between}
-.shortcuts a{display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:400;white-space:nowrap}
+.shortcuts a{-webkit-tap-highlight-color:transparent;display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:400;white-space:nowrap}
 .shortcuts i{display:grid;place-items:center;width:min(13.2vw,64px);aspect-ratio:1;background:#f5f8f9;border-radius:27%}
 .shortcuts svg{width:49%;filter:drop-shadow(0 2px 1px #16284712)}
 #startPage h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
@@ -2919,8 +2919,8 @@ dialog.installSheet p{font-size:14px;line-height:1.65;color:#4b505a}
 body main :is(#startQuestions,#fqAnswers) details>summary:after{display:none}
 .icon-plus{position:relative;width:20px;height:20px;display:inline-block;flex-shrink:0;transition:transform .28s cubic-bezier(.25,.8,.25,1)}
 .icon-plus:before,.icon-plus:after{content:"";position:absolute;top:50%;left:50%;background:#8b95a1;border-radius:2px;transform:translate(-50%,-50%);transition:background-color .28s ease}
- :is(#startQuestions,#fqAnswers) .icon-plus:before{width:12px}
- :is(#startQuestions,#fqAnswers) .icon-plus:after{height:12px}
+ :is(#startQuestions,#fqAnswers) .icon-plus:before{width:10px}
+ :is(#startQuestions,#fqAnswers) .icon-plus:after{height:10px}
 .icon-plus:before{width:14px;height:1.8px}
 .icon-plus:after{width:1.8px;height:14px}
 details[open]>summary .icon-plus{transform:rotate(45deg)}
