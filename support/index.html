@@ -3069,6 +3069,7 @@ body main section .process article h2{min-width:0;overflow-wrap:anywhere}
 }
 @keyframes insightTint{from{background-position:0% 50%;color:#116560}to{background-position:100% 50%;color:#394da7}}
 @keyframes insightHue{from{filter:hue-rotate(-12deg)}to{filter:hue-rotate(22deg)}}
+:is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .fqAnswer>.pgtScroll.leadingTable{margin-top:0}
 body .menuDrawer .navGroup{padding-bottom:8px}
 body .menuDrawer .navGroup button{font-size:14px;min-height:38px;padding-block:3px;gap:9px}
 body .menuDrawer .navGroup h3,body .menuDrawer .navGroup h3 button{font-size:12px!important;min-height:30px;margin:0}
@@ -5737,7 +5738,7 @@ function referenceLink(row){
  link.textContent='참고 링크 · '+new URL(href).hostname+' ↗'
  return link.outerHTML
 }
-function richAnswer(row){return row[2]+(row.id==='base-2'?typesTable:'')}
+function richAnswer(row){return row[2].replace(/^<div class="pgtScroll"/,'<div class="pgtScroll leadingTable"')+(row.id==='base-2'?typesTable:'')}
 function faqRow(row,home=false){
  const [c,t,a,...ids]=row
  const [bg,ink]=topicColors[c]
