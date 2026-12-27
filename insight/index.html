@@ -5519,7 +5519,7 @@ function sourceCard([name,url,date="2026-12-21"]){
  </div>`
 }
 const norm=v=>v.toLowerCase().replace(/[\s·/-]/g,'')
-const matching=(category,q)=>questions.filter(([c,t,a,...ids])=>(!category||category===c)&&norm(cats[c]+t+a.replace(/<[^>]+>/g,'')+(a.includes('fqCycle')?(c===4?'난자채취기간':'배아이식기간'):'')+(ids.length?'':injectionLinks.map(([name])=>name).join(' ')+' 피고베리스')).includes(q))
+const matching=(category,q)=>questions.filter(([c,title])=>(!category||category===c)&&norm(title).includes(q))
 const chipPaths=[
  'M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z',
  'M12 1 15 9H23L16.5 14 19 22 12 17 5 22 7.5 14 1 9H9Z',
