@@ -2829,7 +2829,7 @@ body .pgtScroll .pgtCompare td{background:white;overflow-wrap:anywhere}
 #memo #editor :is(.memoText,.noteIdentity) :is(input,textarea):focus{outline:0;box-shadow:none}
 #write #survey :is(.control,.bday,#nicknameField,#where,textarea):focus-within{border:1px solid #f58231;outline:0;box-shadow:none}
 body main .hero.shared:has(.clinicArt){background:#D2E2FA!important}
-body .menuDrawer>div:first-child{justify-content:space-between}
+body .menuDrawer>div:first-child{justify-content:flex-end}
 body .menuDrawer>div:first-child button{box-shadow:none;-webkit-tap-highlight-color:transparent}
 body .menuDrawer>div:first-child button:not(:focus-visible){outline:0}
 body .menuDrawer>div:first-child button:focus-visible{outline:1px solid #222;outline-offset:-6px}
@@ -3056,6 +3056,19 @@ body main section .process article h2{min-width:0;overflow-wrap:anywhere}
 .fqShots .shotTable th{width:39%;background:#fff4ec;color:#ad501f;font-weight:600}
 .fqShots .shotTable tr+tr>*{border-top:1px solid #f1f2f4}
 .insightNote.ageResultNote{background:#fff;border:0;border-radius:12px;padding:14px 16px;margin-top:16px}
+.menuDrawer .menuQuick button.menuInsight{
+ border-radius:12px;color:#164c89;font-weight:700;
+ background:linear-gradient(110deg,#dcfaf5,#e2efff,#e7e5ff,#d9faf6);
+ background-size:260% 100%
+}
+.menuQuick:has(.menuInsight)::before{display:none}
+.menuQuick .menuInsight svg{width:21px;height:21px}
+@media(prefers-reduced-motion:no-preference){
+ .menuQuick .menuInsight{animation:insightTint 5s ease-in-out infinite alternate}
+ .menuInsight svg{animation:insightHue 5s ease-in-out infinite alternate}
+}
+@keyframes insightTint{from{background-position:0% 50%;color:#116560}to{background-position:100% 50%;color:#394da7}}
+@keyframes insightHue{from{filter:hue-rotate(-12deg)}to{filter:hue-rotate(22deg)}}
 body .menuDrawer .navGroup{padding-bottom:8px}
 body .menuDrawer .navGroup button{font-size:14px;min-height:38px;padding-block:3px;gap:9px}
 body .menuDrawer .navGroup h3,body .menuDrawer .navGroup h3 button{font-size:12px!important;min-height:30px;margin:0}
@@ -4943,15 +4956,12 @@ $('#menuOpen').onclick=()=>{
  const d=pop('전체 메뉴')
  d.classList.add('menuDrawer');d.setAttribute('aria-label','전체 메뉴')
  d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()}
- const art=["<svg viewBox=\"0 0 24 24\" fill=\"#8a8d94\"><path d=\"M11 2a10 10 0 1 0 11 11H11ZM13 1v10h10A10 10 0 0 0 13 1Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#8a8d94\"><path d=\"M1 13Q1 1 12 1T23 13v3q0 4-6 4l-4 3h-4v-2h4l4-3v-7h3Q19 4 12 4T4 11h3v9Q0 20 1 13\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#518eea\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 1C5 13 19 11 19 23M19 1C19 13 5 11 5 23M6 4H18M8 8H16M8 16H16M6 20H18\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#fa8275\"><path d=\"M1 8H7L19 2V20L7 14H6L9 22H5L2 14H1ZM21 9H24V13H21Z\"/><path fill=\"white\" d=\"\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#31bfaa\"><path d=\"M1 9H5V2H19V9H23V22H1Z\"/><path fill=\"white\" d=\"M11 4H13V6H15V8H13V10H11V8H9V6H11ZM9 16H15V22H9Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#4689ef\"><path d=\"M2 12h5v10H2zM10 7h5v15h-5zM18 2h5v20h-5z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#518eea\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 1C5 13 19 11 19 23M19 1C19 13 5 11 5 23M6 4H18M8 8H16M8 16H16M6 20H18\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#36bea7\"><path d=\"M2 6H22Q24 6 24 9V20Q24 22 21 22H3Q0 22 0 20V9Q0 6 2 6M7 6V2H17V6H15V4H9V6\"/><path fill=\"white\" d=\"M10 9H14V12H17V16H14V19H10V16H7V12H10Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#4eb6dc\"><path d=\"M17 14L24 21L21 24L14 17A9 9 0 1 1 17 14\"/><path fill=\"white\" d=\"M15 10A5 5 0 1 1 5 10A5 5 0 1 1 15 10\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ff8d73\"><path d=\"M12 22C-12 6 6 -4 12 6C18 -4 36 6 12 22\"/><path fill=\"white\" d=\"\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ffc244\"><path d=\"M2 16L17 1L23 7L8 22L1 23Z\"/><path fill=\"white\" d=\"M13 5L15 3L21 9L19 11Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ee9145\"><path d=\"M4 2H20V22H4Z\"/><path fill=\"white\" d=\"M7 7H17V9H7ZM7 12H17V14H7ZM7 17H14V19H7Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ff983c\"><path d=\"M1 5L18 1V5H23V21H1Z\"/><path fill=\"white\" d=\"M15 11H23V16H15Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#9766da\"><path d=\"M2 4H6V1H8V4H16V1H18V4H22V22H2Z\"/><path fill=\"white\" d=\"M5 10H19V19H5Z\"/></svg>"]
+ const art=["<svg viewBox=\"0 0 24 24\" fill=\"#8a8d94\"><path d=\"M11 2a10 10 0 1 0 11 11H11ZM13 1v10h10A10 10 0 0 0 13 1Z\"/></svg>", "<svg viewBox=\"0 0 24 24\"><defs><linearGradient id=\"insightGlow\" x1=\"0\" y1=\"1\" x2=\"0.75\" y2=\"0\"><stop stop-color=\"#5263ff\"/><stop offset=\".5\" stop-color=\"#219ffc\"/><stop offset=\"1\" stop-color=\"#09cfbc\"/></linearGradient></defs><g fill=\"url(#insightGlow)\"><ellipse cx=\"12\" cy=\"12\" rx=\"5.4\" ry=\"13\" transform=\"rotate(-45 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"5.4\" ry=\"13\" transform=\"rotate(45 12 12)\"/></g><path fill=\"white\" d=\"M12 7.5Q12.6 11.4 16.5 12Q12.6 12.6 12 16.5Q11.4 12.6 7.5 12Q11.4 11.4 12 7.5\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#518eea\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 1C5 13 19 11 19 23M19 1C19 13 5 11 5 23M6 4H18M8 8H16M8 16H16M6 20H18\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#fa8275\"><path d=\"M1 8H7L19 2V20L7 14H6L9 22H5L2 14H1ZM21 9H24V13H21Z\"/><path fill=\"white\" d=\"\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#31bfaa\"><path d=\"M1 9H5V2H19V9H23V22H1Z\"/><path fill=\"white\" d=\"M11 4H13V6H15V8H13V10H11V8H9V6H11ZM9 16H15V22H9Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#4689ef\"><path d=\"M2 12h5v10H2zM10 7h5v15h-5zM18 2h5v20h-5z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#518eea\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M5 1C5 13 19 11 19 23M19 1C19 13 5 11 5 23M6 4H18M8 8H16M8 16H16M6 20H18\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#36bea7\"><path d=\"M2 6H22Q24 6 24 9V20Q24 22 21 22H3Q0 22 0 20V9Q0 6 2 6M7 6V2H17V6H15V4H9V6\"/><path fill=\"white\" d=\"M10 9H14V12H17V16H14V19H10V16H7V12H10Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#4eb6dc\"><path d=\"M17 14L24 21L21 24L14 17A9 9 0 1 1 17 14\"/><path fill=\"white\" d=\"M15 10A5 5 0 1 1 5 10A5 5 0 1 1 15 10\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ff8d73\"><path d=\"M12 22C-12 6 6 -4 12 6C18 -4 36 6 12 22\"/><path fill=\"white\" d=\"\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ffc244\"><path d=\"M2 16L17 1L23 7L8 22L1 23Z\"/><path fill=\"white\" d=\"M13 5L15 3L21 9L19 11Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ee9145\"><path d=\"M4 2H20V22H4Z\"/><path fill=\"white\" d=\"M7 7H17V9H7ZM7 12H17V14H7ZM7 17H14V19H7Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#ff983c\"><path d=\"M1 5L18 1V5H23V21H1Z\"/><path fill=\"white\" d=\"M15 11H23V16H15Z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"#9766da\"><path d=\"M2 4H6V1H8V4H16V1H18V4H22V22H2Z\"/><path fill=\"white\" d=\"M5 10H19V19H5Z\"/></svg>"]
  d.querySelector('h2').remove()
- d.querySelector('button').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
- const back=d.querySelector('button')
- back.setAttribute('aria-label','뒤로 가기')
- const close=action('',()=>d.close())
+ const close=d.querySelector('button')
  close.setAttribute('aria-label','전체 메뉴 닫기')
  close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
- back.after(close)
+
  const hints={'기록모아':'비용 • 기간 통계','진행 과정':'7단계','병원 목록':'병원 정보','유전자검사':'비용 · 기간 입력','난임부부 시술비':'신청 방법'}
  function entry(label,id,go,hintText=hints[label]){
   const button=action(label,()=>{d.close();go()})
@@ -4970,6 +4980,7 @@ $('#menuOpen').onclick=()=>{
   if(current>=0)$('#profile .responses')?.scrollIntoView()
   else openRecords(true)
  },''),entry('인사이트',1,()=>show(5)))
+ quick.lastElementChild.classList.add('menuInsight')
  d.append(quick)
  const groupsMenu=[
  ['PGT-M',0,['진행 과정','배아·태아 검사 허용 질환'],['.process','#policy']],
