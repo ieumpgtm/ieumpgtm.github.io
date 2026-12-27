@@ -2810,7 +2810,11 @@ body main #faq #fqChips button[aria-pressed=true] svg{color:white;fill:white}
 #startQuestions .fqBadge{display:grid;place-items:center;width:40px;height:40px;border-radius:10px}
 #startPage #startQuestions details summary:after{content:"+";transform:none;color:#686c77;border:0;width:auto;height:auto;margin:0;font:600 19px/1 sans-serif}
 #startPage #startQuestions details[open] summary:after{content:"−"}
-#startQuestions .homeAnswer{font-size:14px;line-height:1.7;color:#505661;padding-bottom:12px;overflow-wrap:anywhere}
+#startQuestions .homeAnswer{
+ box-sizing:border-box;max-height:210px;overflow:hidden;overflow:clip;
+ -webkit-mask-image:linear-gradient(black 170px,transparent 210px);
+ mask-image:linear-gradient(black 170px,transparent 210px);
+ font-size:14px;line-height:1.7;color:#505661;padding-bottom:12px;overflow-wrap:anywhere}
 .pgtScroll{max-width:100%;overflow-x:auto;margin:16px 0}
 body main .pgtScroll .pgtCompare,#faqDock .pgtCompare{width:100%;min-width:278px;border-collapse:collapse;table-layout:auto;font-size:clamp(12px,3vw,14px);line-height:1.55;color:#333}
 .pgtCompare caption{text-align:left;font-weight:700;padding-bottom:8px}
@@ -5489,7 +5493,7 @@ const chipPaths=[
  'M12 21 3 12C-3 5 6-2 12 5 18-2 27 5 21 12Z',
  'M23 12a11 11 0 1 0-22 0 11 11 0 1 0 22 0M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
  'M12 0Q14 10 24 12 14 14 12 24 10 14 0 12 10 10 12 0',
- 'M11 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M21 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M11 17a4 4 0 1 1-8 0 4 4 0 1 1 8 0M21 17a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ 'M12 4C5-4-4 5 4 12-4 19 5 28 12 20 19 28 28 19 20 12 28 5 19-4 12 4',
  'M2 2h20q0 8-8 10 8 2 8 10H2q0-8 8-10Q2 10 2 2']
 const topicColors=[null,['#ffede7','#ef784a'],['#e0f6f1','#319f90'],['#e7f2ff','#639cdc'],['#fff2d9','#dc941b'],['#f2ebff','#a080df'],['#ffe9f2','#d96c97']]
 const topicIcon=(i,size)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="${chipPaths[i]}"/></svg>`
@@ -5739,15 +5743,15 @@ function homeFaq(){
  if(!visible.length)home.textContent='등록된 질문이 없어요.'
  visible.slice(0,3).forEach(row=>{
  const {id}=row
- const [,label,answer]=row
  const item=document.createElement('details')
  item.dataset.id=id;item.open=opened===id
  item.setAttribute('name','homeQuestion')
  const title=template(faqRow(row,true)).el.querySelector('summary')
  const points=document.createElement('div')
  points.className='homeAnswer'
- if(id==='base-2'||answer.includes('pgtCompare'))points.innerHTML=richAnswer(row)
- else points.innerHTML=answer.split('<figure')[0]
+ points.innerHTML=richAnswer(row)
+ points.querySelectorAll('.sourceCard').forEach(el=>el.remove())
+ points.querySelectorAll('a,[tabindex]').forEach(el=>el.inert=true)
  const shots=points.querySelector('.fqShots')
  if(shots?.children.length>1){
   shots.replaceChildren(shots.firstElementChild)
