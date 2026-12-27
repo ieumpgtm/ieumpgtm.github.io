@@ -2279,6 +2279,7 @@ body main section .clinicHint + .areaTop{margin-top:4px}
 #aid :is(.docGroup,.aidFold)>summary::-webkit-details-marker{display:none}
 #aid :is(.docGroup,.aidFold)>summary:after{content:"";width:7px;height:7px;border:solid #727985;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
 #aid :is(.docGroup,.aidFold)[open]>summary:after{transform:rotate(225deg)}
+@media(prefers-reduced-motion:no-preference){#aid :is(.docGroup,.aidFold)>summary:after{transition:transform .24s cubic-bezier(.22,1,.36,1)}}
 #aid .aidInfo .cycleChoice{grid-column:1/-1;word-break:keep-all}
 #aid .cycleOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0}
 #aid .cycleOptions>div{background:white;border:1px solid #e8e9ed;border-radius:12px;overflow:hidden;font-size:13px;line-height:1.55}
@@ -2953,7 +2954,7 @@ body main #startPage #startNotes button{padding-block:10.8px}
 #faq #fqAnswers .faqGroup{margin:0;padding:0;background:white;border:0}
 #faq #fqAnswers .faqGroup+.faqGroup{margin-top:24px}
 body main #faq #fqAnswers .faqGroup h2{display:flex;align-items:center;gap:7px;margin:0;padding:12px 0 10px;color:#4e5968;font-size:13px!important;font-weight:650;line-height:1.45}
-#faq #fqAnswers .faqGroup h2 span{display:flex}
+#faq #fqAnswers .faqGroup h2 .fqBadge{display:grid;place-items:center;width:28px;height:28px;border-radius:9px}
 #faq #fqAnswers .faqGroup h2+details{border-top:1px solid #e4e7eb}
 body main #faq #fqAnswers .faqGroup summary{grid-template-columns:minmax(0,1fr) 18px;min-height:51px;padding:14px 0}
 #faq #fqAnswers .faq-chevron{flex-shrink:0;color:#8b95a1;transform:rotate(0deg);transition:transform .24s cubic-bezier(.22,1,.36,1),color .2s ease}
@@ -5531,7 +5532,7 @@ function paint(){
  answers.innerHTML=Array.from(groups,([c,rows])=>{
   if(category)return rows.join('')
   const label=c===6?'지원사업':cats[c]
-  return `<section class="faqGroup"><h2><span style="color:${topicColors[c][1]}">${topicIcon(c,15)}</span>${label}</h2>${rows.join('')}</section>`
+  return `<section class="faqGroup"><h2><span class="fqBadge" aria-hidden="true" style="background:${topicColors[c][0]};color:${topicColors[c][1]}">${topicIcon(c,15)}</span>${label}</h2>${rows.join('')}</section>`
  }).join('')||'<p>검색 결과가 없어요. 다른 단어를 입력하거나 전체 질문을 확인해 보세요.</p><button type="button">전체 질문 보기</button>'
  if(!list.length)answers.querySelector('button').onclick=()=>select(0,true)
 }
