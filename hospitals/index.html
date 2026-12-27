@@ -3045,6 +3045,9 @@ body main #faq .fqHeading{margin-bottom:6px}
 :is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .pgtCompare.fitTable :is(th,td){padding:10px clamp(4px,1.5vw,9px);word-break:keep-all;overflow-wrap:anywhere;white-space:normal;vertical-align:middle}
 :is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .fitTable.durationTable th:first-child{width:58%}
 :is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .fitTable.transferLimits :is(th,td){text-align:center;width:33.33%}
+body main section .process article h2{min-width:0;overflow-wrap:anywhere}
+:is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .fitTable.prenatalTable th:first-child{width:20%}
+:is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .fitTable.prenatalTable thead th:nth-child(2){width:40%}
 body .menuDrawer .navGroup{padding-bottom:8px}
 body .menuDrawer .navGroup button{font-size:14px;min-height:38px;padding-block:3px;gap:9px}
 body .menuDrawer .navGroup h3,body .menuDrawer .navGroup h3 button{font-size:12px!important;min-height:30px;margin:0}
@@ -5478,7 +5481,11 @@ const questions=[
 [1,'PGT-A, PGT-M, PGT-SR은 어떻게 다른가요?','PGT-A는 염색체 수의 이상을, PGT-M은 가족에게 확인된 특정 유전자 변이를 살펴봐요. PGT-SR은 부모의 염색체 구조 재배열과 관련해 배아에 염색체 일부가 더 있거나 부족한지 확인해요.',3,4],
 [1,'국내에서 검사할 수 있는 질환은 어디서 찾나요?','보건복지부의 2026년 10월 15일 공고에는 기존 257개와 새로 추가된 7개를 합쳐 264개 질환이 실려 있어요. 공고 하단 PDF나 엑셀에서 질환명을 검색한 뒤, 결과지를 들고 진료실에서 해당 여부를 확인하세요.',0],
 [1,'공고에 없는 질환이라면 어떻게 하나요?','먼저 주치의와 질환명과 유전자명을 대조해 보세요. 질환 검토를 요청하려면 공고에 첨부된 필수 제출 정보 점검표와 유전자검사 결과지를 준비해야 해요. 검토 요청만으로 검사 허용이 확정되지는 않아요.',0],
-[1,'PGT-M 이후에도 양수검사가 필요한가요?','PGT-M에도 드물게 판정 오류가 생길 수 있어요. 임신 후 융모막검사나 양수검사로 결과를 확인하는 선택지를 안내받을 수 있어요. 검사 시기와 이점, 위험을 산부인과·유전상담 의료진과 상의해 결정하세요.',4],
+[1,'PGT-M 이후에도 융모막검사나 양수검사가 필요한가요?','PGT-M에도 드물게 판정 오류가 생길 수 있어요. 임신 후 가족에게 확인된 유전자 변이를 다시 확인하고 싶다면 두 검사 중 하나를 선택할 수 있어요.'+
+comparison('산전 진단검사 시기와 방법',['구분','융모막검사','양수검사'],[
+ ['보통 시기','임신 11~14주','임신 15~20주'],
+ ['검사 방법','초음파로 위치를 보며 복부에 바늘을 넣거나 자궁경부를 통해 태반 조직을 조금 채취해요.','초음파로 위치를 보며 복부에 가는 바늘을 넣어 양수를 조금 채취해요.']
+],'fitTable prenatalTable')+'두 검사 모두 드물게 유산 위험이 있어요. 가족의 변이를 확인하는 검사가 포함되는지, 어떤 검사와 시기가 적합한지 산부인과·유전상담 의료진과 상의하세요.',4],
 [3,'일반 시험관과 PGT-M은 어느 단계가 다른가요?','난자를 채취하고 수정해 배아를 키우는 과정은 공통이에요. PGT-M은 가족별 검사법을 준비하고 이식 전 배아 검사 결과를 확인하는 단계가 더해져요.',3,4],
 [2,'첫 유전상담에 어떤 자료를 가져가나요?',insightSteps([
  ['본인과 배우자의 유전자검사 결과지','두 분 중 검사를 받은 분의 결과지를 준비해 주세요. 질환명과 유전자명, 정확한 변이 위치가 적혀 있는지 살펴보세요.'],
@@ -5607,7 +5614,7 @@ questions.forEach((q,i)=>q.id='base-'+(i+1))
 const ivfId=questions.at(-1).id
 questions.at(-1).date='2026-12-27'
 questions.splice(questions.findIndex(q=>q.id==='base-1'),1)
-for(const q of questions)if(['base-27','base-7','base-8','base-9','base-19'].includes(q.id))q.date='2026-12-27'
+for(const q of questions)if(['base-5','base-27','base-7','base-8','base-9','base-19'].includes(q.id))q.date='2026-12-27'
 questions.sort((a,b)=>a[0]-b[0])
 const icons=[
 '<rect x="4" y="4" width="12" height="12" rx="4"/><rect x="20" y="4" width="12" height="12" rx="4" opacity=".55"/><rect x="4" y="20" width="12" height="12" rx="4" opacity=".55"/><rect x="20" y="20" width="12" height="12" rx="4"/>',
@@ -5632,6 +5639,7 @@ document.addEventListener('click',event=>{
 function answerSources(row,ids){
  const article=['여성경제신문 · 심포지엄 현장 보도','https://www.womaneconomy.co.kr/news/articleView.html?idxno=256148']
  const additional={
+  'base-5':[refs[4],['영국 국민보건서비스(NHS) · 융모막검사','https://www.nhs.uk/tests-and-treatments/chorionic-villus-sampling-cvs/'],['영국 국민보건서비스(NHS) · 양수검사','https://www.nhs.uk/tests-and-treatments/amniocentesis/']],
   'base-27':[refs[3],['미국 로체스터대학교 의료센터 · 배아 생검','https://www.urmc.rochester.edu/strong-fertility-center/services/preimplantation-genetic-testing'],refs[guideRef]],
   'base-7':[refs[4],refs[5]],
   'base-8':[refs[4],article],
@@ -6193,7 +6201,7 @@ function styleBanner(i,c,picture){
 }
 const areas={
  footer:[['소개 문구','footer .mission'],['문의 이메일','#contactEmail'],['저작권 문구','footer .legal span']],
- body5:[['진행 과정 소개','[data-edit=intro]'],['검사 허용 질환 안내','[data-edit=law]'],['진행 과정 참고 사항','.process .note']],
+ body5:[['진행 과정 카드 첫 문단','[data-edit=intro]'],['검사 허용 질환 안내','[data-edit=law]'],['진행 과정 참고 사항','.process .note'],['큰 제목','.process article h2']],
  body1:[['진행병원 안내','.clinicHint'],['병원별 비교 안내 · 모바일','.compareSwipe'],['병원별 비교 안내 · PC','.compareOverview']],
  body4:Array.from({length:6},(_,j)=>[(j<3?'지원 대상 ':'지원 내용 ')+(j%3+1),'.aidInfo>article:nth-child('+(j<3?1:2)+') ul>li:nth-child('+(j%3+1)+')'])
 }
@@ -6374,6 +6382,8 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  const pane=find('.editPane'),fields=find('.textFields'),panels=[...form.querySelectorAll('details')]
  const names=[['배너','검색제목','푸터'],['PGT-M','진행병원','지원사업','인사이트'],['메모장','함께보기']]
  const special=()=>group===1||group===0&&chip===2
+ // Keep saved text0–text2 keys stable while showing the new heading first.
+ const editorFields=()=>path()==='body5'?[3,0,1,2]:areas[path()].map((_,j)=>j)
  const path=()=>group===1?'body'+index:chip===2?'footer':original[index][0]
  const top=find('.primaryTabs'),sub=find('.subChips')
  posts.hidden=true
@@ -6398,7 +6408,8 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
 
   panels.forEach((el,j)=>{el.hidden=j!==4&&(special()||(k===0?j===3:j!==3));el.open=j===(k===0?0:3)})
   let container=fields,lastGroup
-  if(special())areas[path()].forEach(([text,selector,section='지원 대상과 내용'],j)=>{
+  if(special())editorFields().forEach(j=>{
+   const [text,,section='지원 대상과 내용']=areas[path()][j]
    if(path()==='body4'&&section!==lastGroup){
     lastGroup=section
     container=document.createElement('details')
@@ -6409,6 +6420,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
    const label=document.createElement('label'),box=document.createElement('textarea')
    label.textContent=text
    box.name='text'+j;box.rows=3;box.maxLength=600;box.placeholder=defaults[path()][j]
+   if(path()==='body5'&&j===3){box.rows=1;box.maxLength=48}
    if(path()==='body4')box.rows=box.placeholder.length>26?3:1
    label.append(box);container.append(label)
   })
@@ -6443,7 +6455,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   if(image)thumb.src=base+'/banner-'+image+'.webp'
   find('.destination').hidden=c.display!=='custom'
   target.value=original.some(p=>p[0]===c.link)?c.link:''
-  if(special())Array.from(fields.querySelectorAll('textarea')).forEach((el,j)=>el.value=c[el.name]||defaults[path()][j])
+  if(special())Array.from(fields.querySelectorAll('textarea')).forEach(el=>el.value=c[el.name]||el.placeholder)
   else panels[3].open=chip===1
  }
  function loaded(data,msg){
@@ -6522,7 +6534,8 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
    if(special()){
     const panel=frame.parentElement
     panel.replaceChildren()
-    areas[path()].forEach(([label],j)=>{
+    editorFields().forEach(j=>{
+     const [label]=areas[path()][j]
      const h=document.createElement('h3'),p=document.createElement('p')
      h.textContent=label;p.textContent=c['text'+j]||defaults[path()][j];p.style.whiteSpace='pre-line';panel.append(h,p)
     })
