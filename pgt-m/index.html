@@ -5516,7 +5516,7 @@ function referenceLink(row){
  link.textContent='참고 링크 · '+new URL(href).hostname+' ↗'
  return link.outerHTML
 }
-function richAnswer(row){return row[2]+(row.id==='base-2'?typesTable+sourceCard(refs[guideRef]):'')}
+function richAnswer(row){return row[2]+(row.id==='base-2'?typesTable:'')}
 const chevron='<svg class="faq-chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 function faqRow(row,home=false){
  const [c,t,a,...ids]=row
