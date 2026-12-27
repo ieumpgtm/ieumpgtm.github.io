@@ -1503,7 +1503,7 @@ dialog.sheet .recoverLink{display:block;margin:12px auto 0;font-size:13px;color:
 #fqCount{margin-top:20px;padding-bottom:8px}
 #fqAnswers details{border-top:1px solid #eeeff1}
 #fqAnswers summary small{margin-bottom:4px}
-#faq .fqAnswer{padding:16px;margin-bottom:16px;background:#f5f5f7;border:0;border-radius:12px;font-size:14px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+:is(#faq,#startQuestions) .fqAnswer{padding:16px;margin-bottom:16px;background:#f5f5f7;border:0;border-radius:12px;font-size:14px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
 :is(#faq,#faqDock) .fqRefs{border-top:1px solid #0001;margin-top:14px;padding-top:12px}
 :is(#faq,#faqDock) .fqRefs a{justify-content:flex-start;gap:7px;text-decoration:none;font-weight:600;color:#24272e;min-height:42px;font-size:14px}
 :is(#faq,#faqDock) .fqRefs span{margin-left:auto}
@@ -1530,17 +1530,17 @@ body:has(#faq:not([hidden])),body:has(#faq:not([hidden])) main,#faq{background:#
 #faq #fqFind[hidden]{display:none}
 #faq #fqFind{margin:6px 0 12px}
 :is(#faq,#faqDock) .fqInjection a{border-bottom:1px solid #0001;padding:10px 0;line-height:1.5;word-break:keep-all}:is(#faq,#faqDock) .fqInjection span{color:#bd5018}:is(#faq,#faqDock) .fqInjection small{display:block;margin-top:12px}
-:is(#faq,#faqDock) .fqCycle{margin:16px 0;background:#f6f7f9;border-radius:14px;overflow:hidden;line-height:1.5}
-:is(#faq,#faqDock) .fqCycle figcaption{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fff2e7;color:#a7430b;font-size:15px;font-weight:750}
-:is(#faq,#faqDock) .fqCycle figcaption span{font-size:12px;font-weight:500}
-:is(#faq,#faqDock) .fqCycle ol{margin:0;padding:17px 14px;list-style:none}
-:is(#faq,#faqDock) .fqCycle li{display:grid;grid-template-columns:clamp(80px,23vw,115px) 1fr;font-size:13px;color:#60646c}
-:is(#faq,#faqDock) .fqCycle li>span{color:#b5470b;font-weight:700;font-size:12px;padding:2px 7px 0 0}
-:is(#faq,#faqDock) .fqCycle li>div{position:relative;padding-left:15px;border-left:2px solid #ffdbc3}
-:is(#faq,#faqDock) .fqCycle li:not(:last-child)>div{padding-bottom:17px}
-:is(#faq,#faqDock) .fqCycle li:last-child>div{border-color:transparent}
-:is(#faq,#faqDock) .fqCycle li>div:before{content:'';position:absolute;left:-5px;top:6px;width:8px;height:8px;background:#f37a30;border-radius:50%;box-shadow:0 0 0 3px #f6f7f9}
-:is(#faq,#faqDock) .fqCycle strong{display:block;color:#24262b;font-size:14px;margin-bottom:3px}
+:is(#faq,#faqDock,#startQuestions) .fqCycle{margin:16px 0;background:#f6f7f9;border-radius:14px;overflow:hidden;line-height:1.5}
+:is(#faq,#faqDock,#startQuestions) .fqCycle figcaption{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fff2e7;color:#a7430b;font-size:15px;font-weight:750}
+:is(#faq,#faqDock,#startQuestions) .fqCycle figcaption span{font-size:12px;font-weight:500}
+:is(#faq,#faqDock,#startQuestions) .fqCycle ol{margin:0;padding:17px 14px;list-style:none}
+:is(#faq,#faqDock,#startQuestions) .fqCycle li{display:grid;grid-template-columns:clamp(80px,23vw,115px) 1fr;font-size:13px;color:#60646c}
+:is(#faq,#faqDock,#startQuestions) .fqCycle li>span{color:#b5470b;font-weight:700;font-size:12px;padding:2px 7px 0 0}
+:is(#faq,#faqDock,#startQuestions) .fqCycle li>div{position:relative;padding-left:15px;border-left:2px solid #ffdbc3}
+:is(#faq,#faqDock,#startQuestions) .fqCycle li:not(:last-child)>div{padding-bottom:17px}
+:is(#faq,#faqDock,#startQuestions) .fqCycle li:last-child>div{border-color:transparent}
+:is(#faq,#faqDock,#startQuestions) .fqCycle li>div:before{content:'';position:absolute;left:-5px;top:6px;width:8px;height:8px;background:#f37a30;border-radius:50%;box-shadow:0 0 0 3px #f6f7f9}
+:is(#faq,#faqDock,#startQuestions) .fqCycle strong{display:block;color:#24262b;font-size:14px;margin-bottom:3px}
 
 #faqDock,#faqDock [hidden]{display:none!important}
 footer #manage{background:none;border:0;box-shadow:none;padding:6px 0;color:#70747c;font-size:12px;font-weight:400}
@@ -1972,8 +1972,8 @@ body main #fqPreview #fqMore span{color:inherit}
 #startQuestions summary:after{content:"";width:7px;height:7px;flex:none;margin:0 6px 4px 0;border:solid #596273;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #startQuestions details[open] summary:after{transform:rotate(225deg);margin:4px 6px 0 0}
 #startQuestions ul{padding:4px 8px 16px 24px;margin:0;color:#596273;font-size:13px;line-height:1.65;list-style:disc;word-break:keep-all}
-#startQuestions li{display:list-item;list-style:disc}
-#startQuestions li+li{margin-top:4px}
+#startQuestions :where(ol:not(.fqCycle ol),ul):not(:where(.fqShots))>li{display:list-item;list-style:disc}
+#startQuestions :where(ol:not(.fqCycle ol),ul):not(:where(.fqShots))>li+li{margin-top:4px}
 #startNotes button:after{content:"";width:7px;height:7px;border:solid #596273;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 5px 0 auto;flex:none}
 #startPage .recordLink{margin:calc(var(--section-gap) * .7) 0;background:#484ac1;color:white;border-radius:13px;justify-content:space-between;padding:6px 5%;font-size:17px;font-weight:700}
 .recordLink small{display:block;font-size:13px;font-weight:400;margin-top:5px;color:#efefff}
@@ -2295,11 +2295,11 @@ body main section .clinicHint + .areaTop{margin-top:4px}
 .fqShots li::marker{color:#bc510f;font-weight:700}
 .fqShots strong{display:block;color:#20242c;margin-bottom:4px}
 .fqShots small{display:block;color:#515966;font-size:13px;line-height:1.65;background:#f5f6f8;border-radius:10px;padding:10px;margin-top:8px}
-#faq .fqProtocols{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;margin:16px 0;background:white;text-align:left;word-break:keep-all;overflow-wrap:anywhere;font-size:14px;line-height:1.6;color:#303642}
-#faq .fqProtocols :is(th,td){padding:11px 10px;vertical-align:top;border-bottom:1px solid #eef0f2;text-align:left}
-#faq .fqProtocols th[scope=row]{color:#596170;background:#fafafa;font-size:13px;padding-inline:6px;text-align:center}
-#faq .fqProtocols th[scope=rowgroup]{background:#fff0e4;color:#a44108;font-size:15px;padding-left:15px;border:0}
-#faq .fqProtocols tr:nth-child(2) td{font-weight:700}
+:is(#faq,#startQuestions) .fqProtocols{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;margin:16px 0;background:white;text-align:left;word-break:keep-all;overflow-wrap:anywhere;font-size:14px;line-height:1.6;color:#303642}
+:is(#faq,#startQuestions) .fqProtocols :is(th,td){padding:11px 10px;vertical-align:top;border-bottom:1px solid #eef0f2;text-align:left}
+:is(#faq,#startQuestions) .fqProtocols th[scope=row]{color:#596170;background:#fafafa;font-size:13px;padding-inline:6px;text-align:center}
+:is(#faq,#startQuestions) .fqProtocols th[scope=rowgroup]{background:#fff0e4;color:#a44108;font-size:15px;padding-left:15px;border:0}
+:is(#faq,#startQuestions) .fqProtocols tr:nth-child(2) td{font-weight:700}
 #faq .fqBox{background:transparent;padding-inline:0}
 #faq #fqChips button{display:inline-flex;align-items:center;gap:5px;padding:9px 13px}
 #faq #fqAnswers{display:flow-root;background:white;margin-top:14px}
@@ -2334,24 +2334,24 @@ body main #aid .aidPanel .aidFold>summary h2{font-size:calc(var(--section-size) 
 #aid .aidFold>p,#aid .cycleOptions p{font-size:14px;line-height:1.65;color:#535965}
 body main #aid .aidPanel :is(.aidDocs,.aidAmounts,.flow){border-radius:0!important}
 #faq #fqAnswers details[open]{padding-bottom:16px}
-#faq #fqAnswers .fqAnswer{margin:0;padding:14px}
-#faq #fqAnswers .fqAnswer:has(.fqCycle,.fqProtocols,.fqShots){padding:12px;font-size:13px!important}
-#faq .fqCycle,#faq .fqShots{background:#fff}
-#faq .fqCycle ol{padding:12px 10px}
-#faq .fqCycle figcaption{font-size:13px;padding:8px 10px}
-#faq .fqCycle li{grid-template-columns:clamp(76px,21vw,108px) 1fr;font-size:12px;line-height:1.45}
-#faq .fqCycle li>span{font-size:11.5px}
-#faq .fqCycle li>div{padding-left:11px}
-#faq .fqCycle li:not(:last-child)>div{padding-bottom:10px}
-#faq .fqCycle strong{font-size:13px;margin:0}
-#faq .fqShots{padding:4px 10px 4px 31px;border-radius:12px;font-size:12px;line-height:1.45}
-#faq .fqShots li{padding:8px 0}
-#faq .fqShots li:first-child{border:0}
-#faq .fqShots small{font-size:12px;line-height:1.45;padding:0;background:white;margin-top:4px}
-#faq .fqProtocols{font-size:12px;line-height:1.4;margin:12px 0}
-#faq .fqProtocols :is(th,td){padding:5px 7px}
-#faq .fqProtocols th[scope=row]{background:white;font-size:12px}
-#faq .fqProtocols th[scope=rowgroup]{font-size:13px;padding:6px 10px}
+:is(#faq #fqAnswers,#startPage #startQuestions) .fqAnswer{margin:0;padding:14px}
+:is(#faq #fqAnswers,#startPage #startQuestions) .fqAnswer:has(.fqCycle,.fqProtocols,.fqShots){padding:12px;font-size:13px!important}
+:is(#faq,#startQuestions) .fqCycle,:is(#faq,#startQuestions) .fqShots{background:#fff}
+:is(#faq,#startQuestions) .fqCycle ol{padding:12px 10px}
+:is(#faq,#startQuestions) .fqCycle figcaption{font-size:13px;padding:8px 10px}
+:is(#faq,#startQuestions) .fqCycle li{grid-template-columns:clamp(76px,21vw,108px) 1fr;font-size:12px;line-height:1.45}
+:is(#faq,#startQuestions) .fqCycle li>span{font-size:11.5px}
+:is(#faq,#startQuestions) .fqCycle li>div{padding-left:11px}
+:is(#faq,#startQuestions) .fqCycle li:not(:last-child)>div{padding-bottom:10px}
+:is(#faq,#startQuestions) .fqCycle strong{font-size:13px;margin:0}
+:is(#faq,#startQuestions) .fqShots{padding:4px 10px 4px 31px;border-radius:12px;font-size:12px;line-height:1.45}
+:is(#faq,#startQuestions) .fqShots li{padding:8px 0}
+:is(#faq,#startQuestions) .fqShots li:first-child{border:0}
+:is(#faq,#startQuestions) .fqShots small{font-size:12px;line-height:1.45;padding:0;background:white;margin-top:4px}
+:is(#faq,#startQuestions) .fqProtocols{font-size:12px;line-height:1.4;margin:12px 0}
+:is(#faq,#startQuestions) .fqProtocols :is(th,td){padding:5px 7px}
+:is(#faq,#startQuestions) .fqProtocols th[scope=row]{background:white;font-size:12px}
+:is(#faq,#startQuestions) .fqProtocols th[scope=rowgroup]{font-size:13px;padding:6px 10px}
 #aid .cycleOptions b{display:block;color:#bc4b0c;padding:0 10px}
 #aid .cycleOptions>div p{margin:4px 10px 12px;font-size:13px;line-height:1.5}
 #aid .aidRoute{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0;padding:0;list-style:none}
@@ -2391,9 +2391,9 @@ body main #aid .aidSteps li>b,#aid .aidRoute span{font-size:14px;font-weight:700
  body main #results .hero.shared .art.play img{scale:1.22}
 }
 #startQuestions li::marker,#aid .aidStar{color:#f57831}
-#startQuestions details>a{display:block;text-align:right;color:#c65112;font-size:13px;font-weight:600;padding:0 5px 16px}
-#faq .fqCycle li>div{font-size:11.5px}
-#faq .fqCycle li strong{font-size:12px;margin-bottom:5px}
+#startQuestions details>a{display:block;text-align:right;color:#c65112;font-size:13px;font-weight:600;padding:8px 5px 16px}
+:is(#faq,#startQuestions) .fqCycle li>div{font-size:11.5px}
+:is(#faq,#startQuestions) .fqCycle li strong{font-size:12px;margin-bottom:5px}
 .shotGuide{background:white;border-collapse:collapse;width:100%;margin:14px 0;font-size:13px}
 .shotGuide :is(th,td){padding:9px 6px;border-bottom:1px solid #eee;text-align:left;font-weight:500}
 .shotGuide thead{background:#e9ebee}
@@ -2936,15 +2936,15 @@ body main #faq #fqAnswers details[open]{padding-bottom:20px}
 body main #faq #fqAnswers summary{grid-template-columns:28px minmax(0,1fr) 20px;gap:12px;padding:14px 0;font-size:14px!important;font-weight:600;line-height:1.55;color:#191f28;word-break:normal}
 body main #faq #fqAnswers summary .fqBadge{width:28px;height:28px;border-radius:9px}
 body main #faq #fqAnswers .fqBadge svg{width:13px;height:13px}
-body main #faq #fqAnswers .fqAnswer{border-radius:16px;padding:16px;margin:0;color:#191f28;word-break:normal;font-size:13px!important;line-height:1.75;font-weight:400}
-body main #faq #fqAnswers .fqAnswer :is(p,li){font-size:13px!important;line-height:1.75}
-#faq #fqAnswers .pgtScroll{margin-top:20px}
-#faq #fqAnswers .pgtCompare{font-size:12px;line-height:1.55;border-collapse:separate;border-spacing:0;min-width:350px;table-layout:fixed;border-radius:12px;overflow:hidden}
-#faq #fqAnswers .pgtCompare caption{font-size:13px;color:#191f28;padding-bottom:12px}
-#faq #fqAnswers .pgtCompare :is(th,td){font-size:12px;padding:10px 9px;border:0;border-bottom:1px solid #f1f2f4;vertical-align:top;word-break:normal;color:#4e5968}
-#faq #fqAnswers .pgtCompare thead th{background:#fff4ec;color:#cd6529;border-color:#f5dfd1}
-#faq #fqAnswers .pgtCompare th:first-child{width:18%}
-#faq #fqAnswers .pgtCompare tbody th{color:#191f28;font-weight:550}
+body main :is(#faq #fqAnswers,#startPage #startQuestions) .fqAnswer{border-radius:16px;padding:16px;margin:0;color:#191f28;word-break:normal;font-size:13px!important;line-height:1.75;font-weight:400}
+body main :is(#faq #fqAnswers,#startPage #startQuestions) .fqAnswer :is(p,li){font-size:13px!important;line-height:1.75}
+:is(#faq #fqAnswers,#startPage #startQuestions) .pgtScroll{margin-top:20px}
+:is(#faq #fqAnswers,#startPage #startQuestions) .pgtCompare{font-size:12px;line-height:1.55;border-collapse:separate;border-spacing:0;min-width:350px;table-layout:fixed;border-radius:12px;overflow:hidden}
+:is(#faq #fqAnswers,#startPage #startQuestions) .pgtCompare caption{font-size:13px;color:#191f28;padding-bottom:12px}
+:is(#faq #fqAnswers,#startPage #startQuestions) .pgtCompare :is(th,td){font-size:12px;padding:10px 9px;border:0;border-bottom:1px solid #f1f2f4;vertical-align:top;word-break:normal;color:#4e5968}
+:is(#faq #fqAnswers,#startPage #startQuestions) .pgtCompare thead th{background:#fff4ec;color:#cd6529;border-color:#f5dfd1}
+:is(#faq #fqAnswers,#startPage #startQuestions) .pgtCompare th:first-child{width:18%}
+:is(#faq #fqAnswers,#startPage #startQuestions) .pgtCompare tbody th{color:#191f28;font-weight:550}
 #faq #fqAnswers .sourceCard small{font-size:11.5px;color:#4e5968}
 #faq #fqAnswers .sourceCard small+small{font-size:11px;color:#828d99}
 #faq #fqAnswers .fqRefs.sourceCard a{border:1px solid #e4e6e9;background:white;border-radius:20px;font-size:11.5px;padding:7px 11px;color:#191f28;font-weight:500;min-height:32px}
@@ -5750,6 +5750,7 @@ function homeFaq(){
  const points=document.createElement('div')
  points.className='homeAnswer'
  points.innerHTML=richAnswer(row)
+ if(points.querySelector('.fqCycle,.fqProtocols,.fqShots,.pgtCompare'))points.classList.add('fqAnswer')
  points.querySelectorAll('.sourceCard').forEach(el=>el.remove())
  points.querySelectorAll('a,[tabindex]').forEach(el=>el.inert=true)
  const shots=points.querySelector('.fqShots')
