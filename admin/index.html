@@ -2962,6 +2962,12 @@ body main #faq #fqAnswers .faqGroup summary{grid-template-columns:minmax(0,1fr) 
 #fqAnswers .faqGroup summary .faq-title{position:relative;padding-left:17px}
 #fqAnswers .faqGroup summary .faq-title::before{content:"";position:absolute;left:1px;top:.75em;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:var(--topic-ink)}
 body main #faq #fqAnswers summary>span.faq-title{color:#24272e}
+
+@media (max-width:820px){
+ body:not(.atHome):not(.adminPage)>main{
+  margin-bottom:calc(64px + env(safe-area-inset-bottom, 0px));
+ }
+}
 body .menuDrawer .navGroup{padding-bottom:8px}
 body .menuDrawer .navGroup button{font-size:14px;min-height:38px;padding-block:3px;gap:9px}
 body .menuDrawer .navGroup h3,body .menuDrawer .navGroup h3 button{font-size:12px!important;min-height:30px;margin:0}
