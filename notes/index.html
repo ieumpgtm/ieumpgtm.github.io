@@ -3492,7 +3492,12 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <form id="guideSearch" role="search" aria-label="인사이트">
 <div class="guideField">
 <input id="fqSearch" type="search" placeholder="궁금한 내용을 검색해 보세요." aria-label="질문 검색" maxlength="100" enterkeyhint="search">
-<button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+<button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" width="23" height="23" stroke="url(#insightLens)" stroke-width="2.35" stroke-linecap="round" fill="none" aria-hidden="true">
+<defs><linearGradient id="insightLens" gradientUnits="userSpaceOnUse" x1="2" y1="8" x2="21" y2="14">
+<stop stop-color="#0bcac1"/><stop offset=".54" stop-color="#438ef3"/><stop offset="1" stop-color="#8561e8"/>
+<animateTransform attributeName="gradientTransform" type="rotate" from="0 12 12" to="360 12 12" dur="4s" repeatCount="indefinite" begin="indefinite"/>
+</linearGradient></defs>
+<circle cx="10.5" cy="10.5" r="7.7"/><path d="M16 16L21 21"/></svg></button>
 </div></form>
 <div class=fqTools><div id=fqChips role=group aria-label="질문 카테고리"></div>
 <button type="button" id="chipExpand" aria-label="주제 펼치기" aria-expanded="false" aria-controls="fqChips"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M4.5 7L9 11.5L13.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -6009,6 +6014,13 @@ function homeFaq(){
 })
 }
 homeFaq()
+const lensMotion=$('#insightLens animateTransform')
+const lensPreference=matchMedia('(prefers-reduced-motion: reduce)')
+if(!lensPreference.matches)lensMotion.beginElement()
+lensPreference.addEventListener('change',e=>{
+ if(e.matches)lensMotion.endElement()
+ else lensMotion.beginElement()
+})
 $('#guideSearch').onsubmit=e=>{
  e.preventDefault()
  if(!search.value.trim()){search.focus();return}
