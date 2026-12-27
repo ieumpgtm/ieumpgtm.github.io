@@ -2959,6 +2959,8 @@ body main #faq #fqAnswers .faqGroup summary{grid-template-columns:minmax(0,1fr) 
 #faq #fqAnswers .faq-chevron{flex-shrink:0;color:#8b95a1;transform:rotate(0deg);transition:transform .24s cubic-bezier(.22,1,.36,1),color .2s ease}
 #faq #fqAnswers details[open]>summary .faq-chevron{color:#f57e17;transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){#faq #fqAnswers .faq-chevron{transition:none}}
+#fqAnswers .faqGroup summary .faq-title{position:relative;padding-left:13px}
+#fqAnswers .faqGroup summary .faq-title::before{content:"";position:absolute;left:1px;top:.75em;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:var(--topic-ink)}
 body .menuDrawer .navGroup{padding-bottom:8px}
 body .menuDrawer .navGroup button{font-size:14px;min-height:38px;padding-block:3px;gap:9px}
 body .menuDrawer .navGroup h3,body .menuDrawer .navGroup h3 button{font-size:12px!important;min-height:30px;margin:0}
@@ -5531,7 +5533,7 @@ function paint(){
  answers.innerHTML=Array.from(groups,([c,rows])=>{
   if(category)return rows.join('')
   const label=c===6?'지원사업':cats[c]
-  return `<section class="faqGroup"><h2><span class="fqBadge" aria-hidden="true" style="background:${topicColors[c][0]};color:${topicColors[c][1]}">${topicIcon(c,13)}</span>${label}</h2>${rows.join('')}</section>`
+  return `<section class="faqGroup" style="--topic-ink:${topicColors[c][1]}"><h2><span class="fqBadge" aria-hidden="true" style="background:${topicColors[c][0]};color:var(--topic-ink)">${topicIcon(c,13)}</span>${label}</h2>${rows.join('')}</section>`
  }).join('')||'<p>검색 결과가 없어요. 다른 단어를 입력하거나 전체 질문을 확인해 보세요.</p><button type="button">전체 질문 보기</button>'
  if(!list.length)answers.querySelector('button').onclick=()=>select(0,true)
 }
