@@ -3056,17 +3056,26 @@ body main section .process article h2{min-width:0;overflow-wrap:anywhere}
 .fqShots .shotTable th{width:39%;background:#fff4ec;color:#ad501f;font-weight:600}
 .fqShots .shotTable tr+tr>*{border-top:1px solid #f1f2f4}
 .insightNote.ageResultNote{background:#fff;border:0;border-radius:12px;padding:14px 16px;margin-top:16px}
+.menuDrawer .menuQuick{gap:8px;background:transparent}
+.menuDrawer .menuQuick button.menuRecords{
+ border-radius:12px;color:#474096;font-weight:700;
+ background:linear-gradient(110deg,#eee4ff,#e4eaff,#dbf1ff,#efe6ff);
+ background-size:260% 100%
+}
+.menuRecords svg path{fill:#6162ec}
 .menuDrawer .menuQuick button.menuInsight{
  border-radius:12px;color:#164c89;font-weight:700;
  background:linear-gradient(110deg,#dcfaf5,#e2efff,#e7e5ff,#d9faf6);
  background-size:260% 100%
 }
 .menuQuick:has(.menuInsight)::before{display:none}
-.menuQuick .menuInsight svg{width:21px;height:21px}
+.menuQuick svg{width:21px;height:21px}
 @media(prefers-reduced-motion:no-preference){
  .menuQuick .menuInsight{animation:insightTint 5s ease-in-out infinite alternate}
- .menuInsight svg{animation:insightHue 5s ease-in-out infinite alternate}
+ .menuQuick .menuRecords{animation:recordsTint 5s ease-in-out infinite alternate}
+ .menuRecords svg,.menuInsight svg{animation:insightHue 5s ease-in-out infinite alternate}
 }
+@keyframes recordsTint{from{background-position:0% 50%;color:#573b9e}to{background-position:100% 50%;color:#284fa3}}
 @keyframes insightTint{from{background-position:0% 50%;color:#116560}to{background-position:100% 50%;color:#394da7}}
 @keyframes insightHue{from{filter:hue-rotate(-12deg)}to{filter:hue-rotate(22deg)}}
 :is(#faq #fqAnswers,#startPage #startQuestions,#faqDock) .fqAnswer>.pgtScroll.leadingTable{margin-top:0}
@@ -4981,6 +4990,7 @@ $('#menuOpen').onclick=()=>{
   if(current>=0)$('#profile .responses')?.scrollIntoView()
   else openRecords(true)
  },''),entry('인사이트',1,()=>show(5)))
+ quick.firstElementChild.classList.add('menuRecords')
  quick.lastElementChild.classList.add('menuInsight')
  d.append(quick)
  const groupsMenu=[
