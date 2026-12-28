@@ -3401,8 +3401,13 @@ body dialog.menuDrawer .menuQuick button{min-height:48px}
 #faq .labHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 body main #faq .labHeading h1{color:#333d4b;margin:12px 0!important}
 body main #faq .labArchive .labView{display:inline-flex;align-items:center;gap:6px;color:#606975;font:500 14px P,sans-serif;padding:10px 0}
-.labView:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
-body main #faq .labIntro{font:400 15px/1.65 P,sans-serif;color:#687586;word-break:keep-all;margin:0 0 30px}
+body main #faq .labArchive .labView{width:44px;height:44px;padding:0;justify-content:center;margin-right:-10px}
+#faq .labHeading{margin-bottom:14px}
+body main #faq .labArchive .labEntry{margin-bottom:22px}
+#faq .labArchive .labEntry+.labEntry{border-top:1px solid #e6e9ee;padding-top:22px}
+@media(min-width:821px){
+ #faq .labArchive:not(.labCompact) .labHeading+.labEntry+.labEntry{border:0;padding-top:0}
+}
 #faq .labText{min-width:0}
 .labLabels{display:flex;gap:7px;margin:16px 0 10px}
 .labLabels span{background:#f2f4f6;color:#657285;border-radius:7px;padding:4px 9px;font:500 13px P,sans-serif}
@@ -6890,8 +6895,7 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
    ${link(current+1,'›','다음 페이지')}</div>`
   box.className='labArchive'+(compact?' labCompact':'')
   box.innerHTML=`<div class="labHeading"><h1>전체 아티클</h1>
-   <a class="labView" href="/articles/?page=${current}${compact?'':'&view=list'}">${compact?'카드 보기':'리스트 보기'}</a></div>
-   <p class="labIntro">난자 채취부터 배아 동결까지, 연구실에서 일어나는 일을 하루씩 살펴보세요.</p>
+   <a class="labView" aria-label="${compact?'카드 보기':'리스트 보기'}" title="${compact?'카드 보기':'리스트 보기'}" href="/articles/?page=${current}${compact?'':'&view=list'}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${compact?'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z':'M3 5h1M8 5h13M3 12h1M8 12h13M3 19h1M8 19h13'}"/></svg></a></div>
    ${stories.slice(offset,offset+limit).map(([name,tags,a,b,excerpt],index)=>`<a class="labEntry" href="/articles/?article=${offset+index+1}">
     <div class="labCover"><div class="labPic" style="background-position:center ${(offset+index)%3*50}%"></div></div>
     <div class="labText"><div class="labLabels"><span>${tags.split('|')[0]}</span><span>이음 에디터</span></div>
