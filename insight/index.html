@@ -3493,13 +3493,11 @@ body main #faq .labStory :is(.guideSources,.guideNote,.guideLimits) b{color:#333
 .guideSources>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font:400 14px/1.6 P,sans-serif}
 #faq .guideSources a{background:white;flex:none;color:#424b57;border:1px solid #dfe3e8;border-radius:25px;padding:6px 10px;text-decoration:none;font:600 12px P,sans-serif}
 #faq .guideSources>.sourceHead+div{margin-top:12px}
-body main #faq .labStory>h2:has(+p+.guideMatrix){font-size:clamp(23px,2vw + 5px,26px)!important}
-body main #faq .labStory:has(>.guideMatrix)>h2{margin:64px 0 20px}
 #faq .guideSources>div[hidden]{display:none}
 #faq .guideSources .sourceToggle{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;background:none;border:0;color:#424b57;font:500 14px P,sans-serif;padding:6px 4px;cursor:pointer}
 .sourceToggle:after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
 .sourceToggle[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
-body main #faq .labStory>h2{font:600 clamp(18px,2vw,21px)/1.45 P,sans-serif!important;margin:38px 0 12px}
+body main #faq .labStory>h2{font:600 clamp(22px,2vw + 4px,25px)/1.45 P,sans-serif!important;margin:64px 0 20px}
 body main #faq .labStory>p{color:#4e5968;margin:12px 0 22px}
 .guideMatrix{border-collapse:collapse;width:100%;font:400 14px/1.65 P,sans-serif;color:#4e5968;border-top:1.5px solid #333d4b}
 .guideMatrix :is(th,td){text-align:left;padding:12px 7px;border-bottom:1px solid #e5e8eb;vertical-align:top;word-break:normal}
@@ -3573,8 +3571,6 @@ body dialog.menuDrawer .menuTools svg{color:#535d6b;padding:4px}
 #hcgCalc .faqHero{position:relative;padding-bottom:24px}
 body main #faq #hcgCalc .questionArt .guideIntro{line-height:21px}
 body main #faq #hcgCalc .questionArt h1{line-height:1.35!important;line-height:round(nearest,1.35em,1px)!important}
-#hcgCalc .faqHero::after{content:"";position:absolute;inset:auto 0 0;height:1px;color:#dedee0;background:currentColor;box-shadow:0 0 0 100vmax currentColor;clip-path:inset(0 -100vmax)}
-@media(min-width:821px){#hcgCalc .faqHero::after{color:#bbb}}
 #hcgCalc .hcBody{max-width:620px;margin:auto;padding:28px 0;color:#333d4b;font:400 14px/1.6 P,sans-serif}
 #hcgCalc form{display:block;margin:0 0 36px}
 #hcgCalc label,#hcgCalc .hcResult>b{display:block;font-weight:600;font-size:15px}
@@ -3627,6 +3623,18 @@ body main #faq #hcgCalc .hcResult b{color:#333d4b}
 #hcgCalc .hcLegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
 #hcgCalc .hcLegend span:before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--ink)}
 #hcgCalc .hcPlot svg{display:block;width:100%;margin-top:8px;fill:#596574;font:12px P,sans-serif}
+
+#hcgCalc .hcBasis{display:flex;gap:5px;padding:4px;border-radius:14px;background:#f2f4f6;margin-top:10px}
+#hcgCalc .hcBasis button{flex:1;padding:4px 0;font-size:13px;min-height:38px;background:none;color:#596574;white-space:nowrap}
+#hcgCalc .hcBasis button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #14213b17;color:#191f28;border-radius:10px}
+#hcgCalc .hcWindow{max-height:380px;overflow:auto;border-bottom:1px solid #dfe3e8}
+#hcgCalc .hcUnits{display:block;text-align:right;margin:16px 0 8px;font-size:12px}
+#hcgCalc #hcPercentiles :is(th,td){text-align:right;padding:10px 6px;font-size:13px}
+#hcgCalc #hcPercentiles th:first-child{text-align:left}
+#hcgCalc #hcPercentiles thead th{position:sticky;top:0;background:#f7f8fa;color:#4e5968}
+#hcgCalc #hcPercentiles tr>:nth-child(3){font-weight:600}
+#hcgCalc .hcLegend{gap:8px;font-size:12px}
+@media(max-width:360px){#hcgCalc .hcBasis button{font-size:12px}#hcgCalc .hcLegend{gap:6px;font-size:11px}}
 
 
 
@@ -7038,6 +7046,13 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  panel.id='hcgCalc'
  panel.className='fqBox'
  faq.after(panel)
+ // 5th, 50th and 95th percentiles from the supplied Hofer et al. chart.
+ const transfer=[
+ [29,92,140],[38,114,194],[62,154,343],[92,238,495],[144,402,852],
+ [222,634,1423],[320,1072,2472],[411,1321,3285],[444,2094,5352],[743,2920,6710],
+ [1327,4198,9890],[2270,6122,13434],[3030,8250,18799],[3030,11470,24290],[3377,12639,30351],
+ [4098,15791,36277],[5266,19723,40884],[6917,21830,45372],[8572,27411,63106],[9725,30640,70729],
+ [11772,38984,88088],[12510,43906,90756],[19467,53731,108522],[26596,58445,114656],[29004,65508,131496]]
  const ranges=[['3','5 – 50'],['4','5 – 426'],['5','18 – 7,340'],['6','1,080 – 56,500'],['7 – 8','7,650 – 229,000'],['9 – 12','25,700 – 288,000']]
  const field=(id,label,example,value='')=>`${label?`<label for="${id}">${label}</label>`:""}<div class="hcField"><input id="${id}" inputmode="decimal" type="number" placeholder="예: ${example}" value="${value}" step="any" required><span>${id==='hcHours'?'시간':'mIU/mL'}</span></div>`
  panel.innerHTML=`<div class="faqHero"><div class="questionArt"><div class="fqHeading"><h1>hCG 계산기</h1></div><p class="guideIntro">두 번의 혈액검사로 hCG가 얼마나 변했는지 확인해 보세요.</p></div></div>
@@ -7047,13 +7062,28 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  <div class="hcInterval"><label for="hcHours">채혈 간격</label><small>일수를 고르거나 시간을 직접 입력하세요.</small><div>${[24,48,72,96,120,144,168].map(h=>`<button type="button" data-interval="${h}" aria-pressed="${h===48}">${h/24}일</button>`).join('')}</div></div>
  ${field('hcHours','','48',48)}
  <label for="hcDpo">1차 채혈일 <small>선택</small></label>
- <select id="hcDpo"><option value="">배란 후 경과일을 모르겠어요</option>${Array.from({length:29},(_,i)=>`<option value="${i}">배란 후 ${i}일</option>`).join('')}</select>
+ <div class="hcBasis" role="group" aria-label="1차 채혈일 기준"><button type="button" data-base="5">5일 배아 이식</button><button type="button" data-base="3">3일 배아 이식</button><button type="button" data-base="0">배란일</button></div>
+ <select id="hcDpo"></select>
  <label for="hcWeek">임신 주수 <small>선택</small></label>
  <select id="hcWeek"><option value="">주수를 선택해 주세요</option>${[3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">임신 ${n}주</option>`).join('')}</select>
  <p class="hcError" role="alert" hidden></p>
  <div class="hcActions"><button type="reset">초기화</button><button type="submit">계산하기</button></div>
  </form>
  <div class="hcResult" hidden aria-live="polite" tabindex="-1"></div>
+ <h2>배아이식 후 초기 hCG 참고 범위</h2>
+ <p>배아 한 개를 이식한 뒤 단태아를 만삭에 출산한 4,807주기의 자료예요. 이식 당일을 0일로 세어 주세요.</p>
+ <div class="hcBasis" role="group" aria-label="참고표의 배아 일수"><button type="button" data-days="5">5일 배아 이식 후</button><button type="button" data-days="3">3일 배아 이식 후</button></div>
+ <small class="hcUnits">단위　mIU/mL</small>
+ <div class="hcWindow" tabindex="0" role="region" aria-label="이식 후 일자별 수치, 아래로 스크롤해 전체 보기">
+ <table id="hcPercentiles"><thead><tr><th>이식 후</th><th>하위<br>5백분위</th><th>중앙값<br>50백분위</th><th>상위<br>95백분위</th></tr></thead><tbody></tbody></table></div>
+ <p>가운데 값이 중앙값이에요. 이 연구에서 같은 날 측정한 수치의 약 90%가 5백분위와 95백분위 사이에 있었어요. 이 범위는 개인의 임신 유지 확률이나 정상 여부를 뜻하지 않아요.</p>
+ <a href="https://pubmed.ncbi.nlm.nih.gov/42950943/" target="_blank" rel="noopener noreferrer">Hofer 등 · Fertility and Sterility (2026) ↗</a>
+ <h2>hCG가 두 배가 되기까지</h2>
+ <p>임신 초기에는 hCG가 빠르게 늘고, 수치가 높아질수록 두 배가 되는 데 더 오래 걸리는 경향이 있어요.</p>
+ <table><thead><tr><th>혈중 hCG (mIU/mL)</th><th>배가 시간 참고치</th></tr></thead><tbody>
+ <tr><td>1,200 미만</td><td>30~72시간</td></tr><tr><td>1,200~6,000</td><td>72~96시간</td></tr><tr><td>6,000 초과</td><td>96시간 초과</td></tr></tbody></table>
+ <p>48시간 만에 꼭 두 배가 되어야 하는 건 아니에요. 상승이 느리거나 수치가 떨어졌다면 담당 의료진과 재검사나 초음파 일정을 상담하세요. 특히 수치가 높아지면 배가 시간만으로 경과를 판단하기 어려워요.</p>
+ <a href="https://www.babymed.com/tools/hcg-calculator" target="_blank" rel="noopener noreferrer">BabyMed · hCG 배가 시간 안내 ↗</a>
  <h2>주수별 혈중 hCG 참고 범위</h2>
  <table><thead><tr><th>임신 주수</th><th>참고 범위 (mIU/mL)</th></tr></thead><tbody>${ranges.map(([week,val])=>`<tr><td>${week}주</td><td>${val}</td></tr>`).join('')}</tbody></table>
  <p>참고 범위는 개인과 검사 기관에 따라 달라요. hCG 수치만으로 임신 위치나 임신이 잘 진행되고 있는지 판단할 수 없어요. 결과는 담당 의료진과 함께 확인해 주세요.</p>
@@ -7063,6 +7093,28 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  addEventListener('hashchange',sync)
  const find=s=>panel.querySelector(s)
  const form=find('form'),hours=find('#hcHours'),week=find('#hcWeek'),dpo=find('#hcDpo'),result=find('.hcResult'),error=find('.hcError')
+ let basis=5,tableBasis=5
+ const firstDay=stage=>stage===5?7:9
+ function drawTable(stage){
+  tableBasis=stage
+  panel.querySelectorAll('[data-days]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.days)===stage))
+  const day=firstDay(stage)
+  const selected=dpo.value!==''&&basis===stage?+dpo.value-day:-1
+  find('#hcPercentiles tbody').innerHTML=transfer.map((values,i)=>`<tr class="${i===selected?'hcSelected':''}"><th scope="row">${day+i}일</th>${values.map(v=>'<td>'+v.toLocaleString('ko-KR')+'</td>').join('')}</tr>`).join('')
+  const win=find('.hcWindow')
+  win.scrollTop=Math.max(0,selected-2)*find('#hcPercentiles tbody tr').offsetHeight
+ }
+ function setBasis(stage){
+  basis=stage
+  panel.querySelectorAll('[data-base]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.base)===stage))
+  const label=stage?'이식':'배란'
+  dpo.innerHTML=`<option value="">${label} 후 경과일 선택</option>`+Array.from({length:stage?34:29},(_,i)=>`<option value="${i}">${label} 후 ${i}일</option>`).join('')
+  drawTable(stage||5)
+ }
+ panel.querySelectorAll('[data-days]').forEach(el=>el.onclick=()=>drawTable(+el.dataset.days))
+ panel.querySelectorAll('[data-base]').forEach(el=>el.onclick=()=>{if(+el.dataset.base!==basis){setBasis(+el.dataset.base);update()}})
+ dpo.onchange=()=>drawTable(basis||tableBasis)
+ setBasis(5)
  const presets=panel.querySelectorAll('[data-interval]')
  function update(){
   result.hidden=true
@@ -7072,20 +7124,22 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  }
  presets.forEach(btn=>btn.onclick=()=>{hours.value=btn.dataset.interval;update()})
  form.oninput=e=>{if(e.target!==week)update()}
- week.onchange=()=>panel.querySelectorAll('.hcBody>table tbody tr').forEach((row,i)=>row.classList.toggle('hcSelected',i===(+week.value>=9?5:+week.value>=7?4:+week.value-3)))
- form.onreset=()=>requestAnimationFrame(()=>{update();week.onchange();find('#hcFirst').focus()})
+ week.onchange=()=>panel.querySelectorAll('.hcBody>table:last-of-type tbody tr').forEach((row,i)=>row.classList.toggle('hcSelected',i===(+week.value>=9?5:+week.value>=7?4:+week.value-3)))
+ form.onreset=()=>requestAnimationFrame(()=>{setBasis(5);update();week.onchange();find('#hcFirst').focus()})
  const fmt=n=>n.toLocaleString('ko-KR',{maximumSignificantDigits:8})
  // BabyMed hCG Levels Chart and Calculator, DPO 14–28. Max is only available through day 24.
- const series=[
+ const ovulationSeries=[
   ['최대','#416bea',[119,147,223,429,758,1200,2250,4250,6000,8000,10000]],
   ['평균','#e44938',[48,59,95,132,292,303,522,1061,1600,2034,2637,3500,4500,6000,8000]],
   ['최소','#ef9909',[17,17,33,60,70,111,125,324,350,506,540,750,1250,1750,2250]]
  ]
  function chart(a,b,h,start){
   const compare=start!==null
+  const origin=basis?firstDay(basis):14
+  const series=basis?['95백분위','중앙값','5백분위'].map((name,i)=>[name,ovulationSeries[i][1],transfer.map(row=>row[2-i])]):ovulationSeries
   const end=compare?start+h/24:h
-  const from=compare?Math.min(start,14):0,to=compare?Math.max(end,28):end
-  const low=Math.min(a,b,compare?10:Infinity),high=Math.max(a,b,compare?10000:0)
+  const from=compare?Math.min(start,origin):0,to=compare?Math.max(end,origin+(basis?24:14)):end
+  const low=Math.min(a,b,compare?10:Infinity),high=Math.max(a,b,compare?(basis?131496:10000):0)
   const bottom=Math.floor(Math.log10(low)),top=Math.max(bottom+1,Math.ceil(Math.log10(high)))
   const left=62,right=343
   const x=v=>left+(v-from)/(to-from)*(right-left)
@@ -7094,7 +7148,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   for(let i=bottom;i<=top;i+=Math.ceil((top-bottom)/5))marks.push(i)
   if(marks.at(-1)!==top)marks.push(top)
   const tick=v=>Math.abs(v)>=1e6||Math.abs(v)<.01&&v!==0?v.toExponential(1):fmt(+v.toFixed(2))
-  const days=compare?Array.from({length:8},(_,i)=>from+(to-from)*i/7):[0,h/4,h/2,h*.75,h]
+  const days=compare?Array.from({length:7},(_,i)=>Math.round(from+(to-from)*i/6)):[0,h/4,h/2,h*.75,h]
   const green='#078567'
   const key=(name,color)=>`<span style="--ink:${color}">${name}</span>`
   const points=[[compare?start:0,a],[end,b]]
@@ -7103,11 +7157,11 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
    <svg viewBox="0 0 366 248" role="img" aria-label="1차 ${fmt(a)}, ${fmt(h)}시간 뒤 2차 ${fmt(b)} mIU/mL">
    ${marks.map(i=>{const pos=20+177*(top-i)/(top-bottom);return `<path d="M${left} ${pos}H${right}" stroke="#e3e7ec"/><text x="54" y="${pos+4}" text-anchor="end">${i>5||i< -2?'10^'+i:fmt(10**i)}</text>`}).join('')}
    ${days.map(v=>`<text x="${x(v)}" y="217" text-anchor="middle">${tick(v)}</text>`).join('')}
-   <text x="202" y="241" text-anchor="middle">${compare?'배란 후 경과일 (일)':'첫 채혈 후 경과 시간 (시간)'}</text>
-   ${compare?series.map(([n,c,vals])=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${vals.map((v,i)=>x(14+i)+','+y(v)).join(' ')}"><title>${n}</title></polyline>`).join(''):''}
+   <text x="202" y="241" text-anchor="middle">${compare?(basis?basis+'일 배아 이식 후 (일)':'배란 후 경과일 (일)'):'첫 채혈 후 경과 시간 (시간)'}</text>
+   ${compare?series.map(([n,c,vals])=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${vals.map((v,i)=>x(origin+i)+','+y(v)).join(' ')}"><title>${n}</title></polyline>`).join(''):''}
    <path d="M${x(points[0][0])} ${y(a)} L${x(end)} ${y(b)}" stroke="${green}" stroke-width="3"/>
    ${points.map(([d,v])=>`<circle cx="${x(d)}" cy="${y(v)}" r="5" stroke="white" stroke-width="1.5" fill="${green}"><title>${fmt(v)} mIU/mL</title></circle>`).join('')}</svg>
-   <p>${compare?'BabyMed의 배란 후 14~28일 참고값이에요. 최대값은 24일까지만 제공돼요. 그래프의 선은 정상 여부를 판정하는 기준이 아니에요.':'첫 채혈일의 배란 후 경과일을 선택하면 BabyMed의 최대·평균·최소 참고선과 비교할 수 있어요.'}</p></div>`
+   <p>${compare?basis?'이식 후 일자별 참고선은 아래 Hofer 연구 표와 같은 값이에요. 초록색 점은 두 번의 실제 측정값이에요.':'BabyMed의 배란 후 14~28일 참고값이에요. 최대값은 24일까지만 제공돼요. 그래프의 선은 정상 여부를 판정하는 기준이 아니에요.':'1차 채혈일에서 이식 또는 배란 후 경과일을 선택하면 참고선과 비교할 수 있어요.'}</p></div>`
  }
  const rate=n=>(n>0?'+':'')+n.toFixed(1)+'%'
  form.onsubmit=e=>{
