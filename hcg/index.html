@@ -3431,7 +3431,7 @@ body main #faq .labHeading h1{color:#333d4b;margin:12px 0!important}
 body main #faq .labArchive .labView{display:inline-flex;align-items:center;gap:6px;color:#606975;font:500 14px P,sans-serif;padding:10px 0}
 body main #faq .labArchive .labView{width:44px;height:44px;padding:0;justify-content:center;margin-right:-10px}
 #faq .labHeading{margin-bottom:14px}
-body main #faq .labArchive .labEntry{margin-bottom:22px}
+body main #faq .labArchive .labEntry{margin-bottom:28px}
 #faq .labCompact .labEntry+.labEntry{border-top:1px solid #e6e9ee;padding-top:18px}
 @media(max-width:820px){
  body main #faq .labStory>:is(p,ul){font:400 15px/25px P,sans-serif;color:#4e5968;word-break:normal;letter-spacing:-.025em;margin:28px 0}
@@ -3478,8 +3478,8 @@ body main #startPage #homeFilters button[aria-pressed=true]{background:#111;colo
 body main #faq .fqAnswer .sourceCard{border:1px solid #e1e5ea;border-radius:12px;padding:14px;margin:20px 0 4px;background:white}
 body main #faq .fqAnswer .sourceCard:before{display:none}
 body main #faq .labStory>h1,body main #faq .labStory>h2,body main #faq .labArchive .labEntry h2,body main #startPage h2,body main :is(#faq,#startPage) .labRail>div:first-child b,body main :is(.process,.clinicIntro,.compareTop,#policy,#write,.aidPanel,.responses) :is(h1,h2){color:#333d4b!important}
-body main #faq .labArchive .labEntry{margin-bottom:36px}
-body main #faq .labArchive.labCompact .labEntry{margin-bottom:22px}
+body main #faq .labArchive .labEntry{margin-bottom:44px}
+body main #faq .labArchive.labCompact .labEntry{margin-bottom:28px}
 #faq .labCompact .labEntry+.labEntry{padding-top:22px}
 #faq .labArchive .labEntry .labExcerpt{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
 #faq .labArchive.labCompact .labEntry .labExcerpt{display:none}
@@ -3497,8 +3497,13 @@ body main #faq .labStory :is(.guideSources,.guideNote,.guideLimits) b{color:#333
 #faq .guideSources .sourceToggle{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;background:none;border:0;color:#424b57;font:500 14px P,sans-serif;padding:6px 4px;cursor:pointer}
 .sourceToggle:after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
 .sourceToggle[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
-body main #faq .labStory>h2{font:600 clamp(22px,2vw + 4px,25px)/1.45 P,sans-serif!important;margin:64px 0 20px}
-body main #faq .labStory>p{color:#4e5968;margin:12px 0 22px}
+body main #faq .labStory>h2{font:600 clamp(22px,2vw + 4px,25px)/1.45 P,sans-serif!important;margin:64px 0 12px}
+body main #faq .labStory>p{color:#4e5968;margin:10px 0}
+body main #faq .labStory>:is(p,.storyPoints),body main #faq .labStory .guideLimits li{line-height:1.95}
+body main #faq .labStory>ul.storyPoints{margin:20px 0;padding:0 0 0 1.4em;border:0;font-weight:400;color:#4e5968}
+body main #faq .labStory>ul.storyPoints>li{font-weight:400;line-height:inherit}
+@media(min-width:821px){body main #faq .labStory>ul.storyPoints{font-size:17px}}
+body main #faq .labStory>ul.storyPoints>li+li{margin-top:10px}
 .guideMatrix{border-collapse:collapse;width:100%;font:400 14px/1.65 P,sans-serif;color:#4e5968;border-top:1.5px solid #333d4b}
 .guideMatrix :is(th,td){text-align:left;padding:12px 7px;border-bottom:1px solid #e5e8eb;vertical-align:top;word-break:normal}
 .guideMatrix th{white-space:nowrap;color:#333d4b}
@@ -3536,7 +3541,7 @@ body main #faq #fqAnswers .faqGroup summary .faq-title{padding:0;font-weight:600
 body main #faq #fqAnswers summary .fqBadge{display:block;background:none;color:#ff601c;width:auto;height:auto;font:700 14px P,sans-serif}
 body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus{transform:rotate(45deg)}
 body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus:before,body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus:after{opacity:1;background:#ff601c}
-body main #faq #fqAnswers .faqGroup h2{justify-content:space-between;border-bottom:1.5px solid #111827;font-size:16px!important}
+body main #faq #fqAnswers .faqGroup h2{justify-content:space-between;border-bottom:1px solid #e5e7eb;font-size:16px!important}
 body main #faq #fqAnswers .faqGroup h2+details{border-top:0}
 body main #faq #fqAnswers .faqGroup details{border-color:#e4e7eb}
 body main #faq #fqAnswers .faqGroup .fqAnswer{background:none;padding:0;margin:0 0 0 24px;border-radius:0;color:#4e5968;overflow-wrap:anywhere}
@@ -3556,7 +3561,7 @@ body main #faq .fqBox #guideSearch{margin-top:0;padding-top:18px}
  body main #faq .fqTools #fqChips button[aria-pressed]{font-size:13px}
  body main #faq .fqTools #fqChips button[aria-pressed=true]:after{background:#000}
 }
-body main #faq .fqTools{margin-bottom:8px}
+body main #faq .fqTools{margin-bottom:20px}
 body main #startPage #startQuestions details .homeAnswer:not(.expanded){max-height:5lh;overflow:hidden}
 #startQuestions .homeAnswer>span{display:block;font:inherit}
 body main #startPage #startQuestions details .homeAnswer.isLong:not(.expanded){mask-image:linear-gradient(#000 70%,transparent)}
@@ -3564,77 +3569,24 @@ body main #startPage #startQuestions details .homeAnswer.isLong{margin-bottom:4p
 #startQuestions .previewMore,.faqSources .sourceMore{display:block;width:fit-content;margin:0 0 10px auto;border:0;background:none;color:#4e5968;font:600 13px/20px P,sans-serif;padding:10px 4px;cursor:pointer}
 #startQuestions .previewMore[hidden],.faqSources [hidden]{display:none!important}
 .faqSources .sourceCard{margin-top:12px}
+
+body.reading>header:before{border-top:1px solid #dedee0}
+@media(min-width:821px){body.reading>header:before{border-top-color:#bbb}}
+body main #faq .fqBox .fqHeading h1,body main #faq .labArchive .labHeading h1{font:600 var(--section-size,20px)/1.35 P,sans-serif!important}
+body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body main #faq .labStory>ul.storyPoints{font-size:16px;line-height:1.95}
+@media(min-width:821px){body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body main #faq .labStory>ul.storyPoints{font-size:18px}}
+body main #faq .labStory .guideSources{margin-top:44px}
+body main #faq .guideSources .sourceToggle{margin-top:12px}
+body main #faq :is(.sourceCard,.guideSources) :is(span,small,time,a,b,strong,button),body main #faq .faqSources .sourceMore{color:#424b57!important}
+body dialog.menuDrawer .menuTools>button{display:flex;align-items:center;justify-content:center;background:#f5f6f8;border:1px solid #e2e5ea;border-radius:12px;min-height:48px;font-size:13px;gap:5px;padding:6px 2px;color:#333d4b}
+body dialog.menuDrawer .menuTools>button svg{background:none;padding:2px}
+body dialog.menuDrawer .hospitalLinks{row-gap:5px}
+body dialog.menuDrawer .menuArticles>button{grid-column:1/-1}
 #faq #guideSearch .guideField{border-radius:999px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
 body dialog.menuDrawer .menuTools svg{color:#535d6b;padding:4px}
-#hcgCalc .faqHero{position:relative;padding-bottom:24px}
-body main #faq #hcgCalc .questionArt .guideIntro{line-height:21px}
-body main #faq #hcgCalc .questionArt h1{line-height:1.35!important;line-height:round(nearest,1.35em,1px)!important}
-#hcgCalc .hcBody{max-width:620px;margin:auto;padding:28px 0;color:#333d4b;font:400 14px/1.6 P,sans-serif}
-#hcgCalc form{display:block;margin:0 0 36px}
-#hcgCalc label,#hcgCalc .hcResult>b{display:block;font-weight:600;font-size:15px}
-#hcgCalc .hcPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#hcgCalc .hcField,#hcgCalc select{width:100%;height:52px;margin:8px 0 24px;border:1px solid #dfe3e8;border-radius:13px;background:white;display:flex;align-items:center;gap:4px;padding:0 13px;color:#333d4b;font:400 15px P,sans-serif;box-sizing:border-box}
-#hcgCalc .hcField:focus-within{border-color:#ff7637;box-shadow:0 0 0 2px #fff0e7}
-#hcgCalc input{min-width:0;width:100%;height:100%;padding:0;border:none;background:transparent;outline:none;font:500 16px P,sans-serif;color:#202632;appearance:textfield}
-#hcgCalc input::-webkit-inner-spin-button{appearance:none}
-#hcgCalc small,#hcgCalc .hcField span{font:400 13px P,sans-serif;color:#707b89;white-space:nowrap}
-#hcgCalc .hcInterval,#hcgCalc .hcInterval div{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#hcgCalc button{border:none;cursor:pointer;font:600 15px P,sans-serif;background:#f2f4f6;color:#4e5968;border-radius:13px;min-height:50px}
-#hcgCalc .hcInterval button{min-height:34px;padding:0 12px;font-size:13px;border-radius:22px}
-#hcgCalc button[aria-pressed=true]{color:white;background:#202632}
-#hcgCalc .hcActions{display:grid;grid-template-columns:1fr 2fr;gap:10px}
-#hcgCalc button[type=submit]{background:#ff641f;color:white}
-#hcgCalc p{font:400 14px/1.75 P,sans-serif;color:#596574;margin:12px 0;word-break:keep-all;overflow-wrap:anywhere}
-#hcgCalc p.hcError{color:#be3616}
-#hcgCalc .hcResult{background:#f7f8fa;padding:24px;border-radius:18px;scroll-margin-top:72px;overflow-wrap:anywhere}
-#hcgCalc .hcResult strong{display:block;font:700 28px/1.5 P,sans-serif;color:#222b39}
-#hcgCalc dl{display:grid;grid-template-columns:auto 1fr;gap:12px 8px;padding:20px 0;margin:20px 0;border-block:1px solid #dfe3e8}
-#hcgCalc dd{margin:0;text-align:right;font-weight:600}
-#hcgCalc .hcBar{display:flex;align-items:center;gap:12px;margin:12px 0}
-#hcgCalc .hcBar div{flex:1;background:#e8ebef;border-radius:8px}
-#hcgCalc .hcBar i{display:block;height:9px;background:#99b7ed;border-radius:8px}
-#hcgCalc .hcBar+.hcBar i{background:#ff8b52}
-body main #faq #hcgCalc h2{font:600 18px/1.45 P,sans-serif!important;margin:40px 0 16px}
-#hcgCalc table{width:100%;border-collapse:collapse;border-top:2px solid #333d4b;font-variant-numeric:tabular-nums}
-#hcgCalc :is(th,td){padding:12px 10px;border-bottom:1px solid #e5e8eb;text-align:left}
-#hcgCalc :is(th,td):last-child{text-align:right}
-#hcgCalc .hcSelected{background:#fff2e8;color:#ad410c;font-weight:600}
-@media(max-width:420px){#hcgCalc .hcPair{gap:10px}#hcgCalc .hcField{padding-inline:9px}#hcgCalc .hcField span{font-size:11px}#hcgCalc .hcInterval button{padding:0 9px}}
-#hcgCalc label{padding:0;margin:0;border:0;min-height:0}
-#hcgCalc label small{display:inline;margin-left:4px}
-body main #faq #hcgCalc .hcResult b{color:#333d4b}
-#hcgCalc .hcResult:focus{outline:none}
-#hcgCalc .hcBar b{max-width:50%;text-align:right}
-
-#hcgCalc .hcInterval{display:block}
-#hcgCalc .hcInterval small{display:block;margin:4px 0 12px;white-space:normal}
-#hcgCalc .hcInterval div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-#hcgCalc .hcInterval button{padding:0;min-height:39px}
-#hcgCalc .hcResult{background:#fff;padding:0}
-#hcgCalc .hcResult table{margin-top:22px;font-size:14px}
-#hcgCalc .hcResult th{width:36%;font-weight:600}
-#hcgCalc .hcResult td small{display:block;margin-top:4px;color:#596574;white-space:normal}
-#hcgCalc .hcBody>a{color:#596574;font-size:13px}
-#hcgCalc .hcPlot{margin-top:32px}
-#hcgCalc .hcPlot>b{font-size:18px}
-#hcgCalc .hcPlot>small{display:block;margin:6px 0 18px}
-#hcgCalc .hcLegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
-#hcgCalc .hcLegend span:before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--ink)}
-#hcgCalc .hcPlot svg{display:block;width:100%;margin-top:8px;fill:#596574;font:12px P,sans-serif}
-
-#hcgCalc .hcBasis{display:flex;gap:5px;padding:4px;border-radius:14px;background:#f2f4f6;margin-top:10px}
-#hcgCalc .hcBasis button{flex:1;padding:4px 0;font-size:13px;min-height:38px;background:none;color:#596574;white-space:nowrap}
-#hcgCalc .hcBasis button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #14213b17;color:#191f28;border-radius:10px}
-#hcgCalc .hcWindow{max-height:380px;overflow:auto;border-bottom:1px solid #dfe3e8}
-#hcgCalc .hcUnits{display:block;text-align:right;margin:16px 0 8px;font-size:12px}
-#hcgCalc #hcPercentiles :is(th,td){text-align:right;padding:10px 6px;font-size:13px}
-#hcgCalc #hcPercentiles th:first-child{text-align:left}
-#hcgCalc #hcPercentiles thead th{position:sticky;top:0;background:#f7f8fa;color:#4e5968}
-#hcgCalc #hcPercentiles tr>:nth-child(3){font-weight:600}
-#hcgCalc .hcLegend{gap:8px;font-size:12px}
-@media(max-width:360px){#hcgCalc .hcBasis button{font-size:12px}#hcgCalc .hcLegend{gap:6px;font-size:11px}}
+#faq #hcgCalc{max-width:620px;margin:auto;padding:20px 16px 44px}
 
 
 
@@ -3852,7 +3804,7 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <section id=faq hidden><script>initSection()</script>
 <div class=fqBox>
 <div class="faqHero"><div class="questionArt"><div class=fqHeading><h1>자주 묻는 질문</h1></div>
-<p class="guideIntro">유전상담부터 배아 이식까지, 필요한 정보를 한눈에</p></div>
+<p class="guideIntro">필요한 정보를 한눈에</p></div>
 <form id="guideSearch" role="search" aria-label="자주 묻는 질문">
 <div class="guideField">
 <input id="fqSearch" type="search" placeholder="궁금한 내용을 검색해 보세요." aria-label="질문 검색" maxlength="100" enterkeyhint="search">
@@ -3874,7 +3826,7 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <a href="#pgt"><i><svg viewBox="0 0 32 32" stroke="#6f9fe5" stroke-width="3" fill="none"><path d="M8 2C8 19 24 13 24 30M24 2C24 19 8 13 8 30"/><path stroke-width="2" d="M9 6H23M11 11H21M11 21H21M9 26H23"/></svg></i>PGT-M</a>
 <a href="/hospitals" data-tab="hospitals"><i><svg viewBox="0 0 32 32"><rect x="1" y="12" width="30" height="18" rx="3" fill="#86baf6"/><rect x="7" y="2" width="18" height="28" rx="3" fill="#badfff"/><path stroke="#488fdb" stroke-width="5" d="M16 30V21"/><path stroke="#fff" stroke-width="3" d="M16 6V16M11 11H21"/></svg></i>진행병원</a>
 <a href="/records" data-tab="survey"><i><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="27" rx="4" fill="#63c9b4"/><rect x="7" y="7" width="18" height="21" rx="2" fill="white"/><rect x="10" y="1" width="12" height="8" rx="3" fill="#38af98"/><path fill="none" stroke="#49bfa8" stroke-width="2" d="M10 14l2 2 3-4M17 14h5M10 21l2 2 3-4M17 21h5"/></svg></i>함께기록</a>
-<a href="/hcg/"><i><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="28" rx="5" fill="#ffb435"/><rect x="8" y="5" width="16" height="7" rx="2" fill="#fff6d7"/><path d="M10 17h1m4 0h1m5 0h1m-12 5h1m4 0h1m5 0v3" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></i>계산기</a>
+<a href="/notes" aria-label="메모장" data-tab="memo"><i><svg viewBox="0 0 32 32"><rect x="5" y="4" width="23" height="26" rx="4" fill="#ffd26b"/><path stroke="#e79e32" stroke-width="3" d="M10 1V8M16 1V8M22 1V8"/><path stroke="#fff" stroke-width="2" d="M10 14h13M10 19h13M10 24h8"/></svg></i>메모</a>
 <a href="/articles/"><i><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="21" height="24" rx="4" fill="#ffc57d" transform="rotate(-9 15 18)"/><rect x="8" y="3" width="20" height="25" rx="4" fill="#ff9847"/><path d="M13 10h10m-10 5h10m-10 5h6" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg></i>아티클</a>
 <a href="#insight"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14C3 6 9 2 16 2s14 4 14 12-6 13-14 13h-3l-7 4 1-7Q3 20 3 14" fill="#a486ee"/><path d="M12 11a4 4 0 1 1 6 3.5q-2 1-2 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="22" r="1.65" fill="#fff"/></svg></i>질문</a>
 </div>
@@ -5330,7 +5282,7 @@ $('#menuOpen').onclick=()=>{
  }
  const quick=document.createElement('div')
  quick.className='navGroup menuTools'
- quick.innerHTML='<h3>정보와 도구</h3>'
+ quick.setAttribute('aria-label','정보와 도구')
  const utility=(label,path,go)=>{
   art.push('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>')
   return entry(label,art.length-1,go)
@@ -5339,6 +5291,8 @@ $('#menuOpen').onclick=()=>{
   utility('자주 묻는 질문','M21 11a9 9 0 1 0-16 5l-1 5 5-2a9 9 0 0 0 12-8M10 8a2.2 2.2 0 1 1 3 2l-1 1v1m0 3h.01',()=>show(5)),
   utility('아티클','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',()=>location.assign('/articles/')),
   utility('hCG 계산기','M4 2h16v20H4zM8 6h8v3H8zM8 13h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1',()=>location.assign('/hcg/')))
+ const articleLink=quick.children[1]
+ articleLink.remove()
  d.append(quick)
  const groupsMenu=[
  ['PGT-M',0,['진행 과정','검사 허용 질환'],['.process','#policy']],
@@ -5368,10 +5322,15 @@ $('#menuOpen').onclick=()=>{
     else openRecords(true)
    })
    records.firstChild.setAttribute('fill','#397cdb')
+   grid.classList.add('hospitalLinks')
    grid.append(records)
   }
   d.append(grid)
  }
+ const bottom=document.createElement('div')
+ bottom.className='navGroup menuArticles'
+ bottom.append(articleLink)
+ d.append(bottom)
  d.showModal()
 }
 const navBar=$('header nav')
@@ -7046,160 +7005,408 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  panel.id='hcgCalc'
  panel.className='fqBox'
  faq.after(panel)
- // 5th, 50th and 95th percentiles from the supplied Hofer et al. chart.
- const transfer=[
- [29,92,140],[38,114,194],[62,154,343],[92,238,495],[144,402,852],
- [222,634,1423],[320,1072,2472],[411,1321,3285],[444,2094,5352],[743,2920,6710],
- [1327,4198,9890],[2270,6122,13434],[3030,8250,18799],[3030,11470,24290],[3377,12639,30351],
- [4098,15791,36277],[5266,19723,40884],[6917,21830,45372],[8572,27411,63106],[9725,30640,70729],
- [11772,38984,88088],[12510,43906,90756],[19467,53731,108522],[26596,58445,114656],[29004,65508,131496]]
- const ranges=[['3','5 – 50'],['4','5 – 426'],['5','18 – 7,340'],['6','1,080 – 56,500'],['7 – 8','7,650 – 229,000'],['9 – 12','25,700 – 288,000']]
- const field=(id,label,example,value='')=>`${label?`<label for="${id}">${label}</label>`:""}<div class="hcField"><input id="${id}" inputmode="decimal" type="number" placeholder="예: ${example}" value="${value}" step="any" required><span>${id==='hcHours'?'시간':'mIU/mL'}</span></div>`
- panel.innerHTML=`<div class="faqHero"><div class="questionArt"><div class="fqHeading"><h1>hCG 계산기</h1></div><p class="guideIntro">두 번의 혈액검사로 hCG가 얼마나 변했는지 확인해 보세요.</p></div></div>
- <div class="hcBody">
- <form autocomplete="off" novalidate>
- <div class="hcPair"><div>${field('hcFirst','1차 hCG 수치','120')}</div><div>${field('hcSecond','2차 hCG 수치','265')}</div></div>
- <div class="hcInterval"><label for="hcHours">채혈 간격</label><small>일수를 고르거나 시간을 직접 입력하세요.</small><div>${[24,48,72,96,120,144,168].map(h=>`<button type="button" data-interval="${h}" aria-pressed="${h===48}">${h/24}일</button>`).join('')}</div></div>
- ${field('hcHours','','48',48)}
- <label for="hcDpo">1차 채혈일 <small>선택</small></label>
- <div class="hcBasis" role="group" aria-label="1차 채혈일 기준"><button type="button" data-base="5">5일 배아 이식</button><button type="button" data-base="3">3일 배아 이식</button><button type="button" data-base="0">배란일</button></div>
- <select id="hcDpo"></select>
- <label for="hcWeek">임신 주수 <small>선택</small></label>
- <select id="hcWeek"><option value="">주수를 선택해 주세요</option>${[3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">임신 ${n}주</option>`).join('')}</select>
- <p class="hcError" role="alert" hidden></p>
- <div class="hcActions"><button type="reset">초기화</button><button type="submit">계산하기</button></div>
- </form>
- <div class="hcResult" hidden aria-live="polite" tabindex="-1"></div>
- <h2>배아이식 후 초기 hCG 참고 범위</h2>
- <p>배아 한 개를 이식한 뒤 단태아를 만삭에 출산한 4,807주기의 자료예요. 이식 당일을 0일로 세어 주세요.</p>
- <div class="hcBasis" role="group" aria-label="참고표의 배아 일수"><button type="button" data-days="5">5일 배아 이식 후</button><button type="button" data-days="3">3일 배아 이식 후</button></div>
- <small class="hcUnits">단위　mIU/mL</small>
- <div class="hcWindow" tabindex="0" role="region" aria-label="이식 후 일자별 수치, 아래로 스크롤해 전체 보기">
- <table id="hcPercentiles"><thead><tr><th>이식 후</th><th>하위<br>5백분위</th><th>중앙값<br>50백분위</th><th>상위<br>95백분위</th></tr></thead><tbody></tbody></table></div>
- <p>가운데 값이 중앙값이에요. 이 연구에서 같은 날 측정한 수치의 약 90%가 5백분위와 95백분위 사이에 있었어요. 이 범위는 개인의 임신 유지 확률이나 정상 여부를 뜻하지 않아요.</p>
- <a href="https://pubmed.ncbi.nlm.nih.gov/42950943/" target="_blank" rel="noopener noreferrer">Hofer 등 · Fertility and Sterility (2026) ↗</a>
- <h2>hCG가 두 배가 되기까지</h2>
- <p>임신 초기에는 hCG가 빠르게 늘고, 수치가 높아질수록 두 배가 되는 데 더 오래 걸리는 경향이 있어요.</p>
- <table><thead><tr><th>혈중 hCG (mIU/mL)</th><th>배가 시간 참고치</th></tr></thead><tbody>
- <tr><td>1,200 미만</td><td>30~72시간</td></tr><tr><td>1,200~6,000</td><td>72~96시간</td></tr><tr><td>6,000 초과</td><td>96시간 초과</td></tr></tbody></table>
- <p>48시간 만에 꼭 두 배가 되어야 하는 건 아니에요. 상승이 느리거나 수치가 떨어졌다면 담당 의료진과 재검사나 초음파 일정을 상담하세요. 특히 수치가 높아지면 배가 시간만으로 경과를 판단하기 어려워요.</p>
- <a href="https://www.babymed.com/tools/hcg-calculator" target="_blank" rel="noopener noreferrer">BabyMed · hCG 배가 시간 안내 ↗</a>
- <h2>주수별 혈중 hCG 참고 범위</h2>
- <table><thead><tr><th>임신 주수</th><th>참고 범위 (mIU/mL)</th></tr></thead><tbody>${ranges.map(([week,val])=>`<tr><td>${week}주</td><td>${val}</td></tr>`).join('')}</tbody></table>
- <p>참고 범위는 개인과 검사 기관에 따라 달라요. hCG 수치만으로 임신 위치나 임신이 잘 진행되고 있는지 판단할 수 없어요. 결과는 담당 의료진과 함께 확인해 주세요.</p>
- <a href="https://www.babymed.com/tools/hcg-calculator" target="_blank" rel="noopener noreferrer">참고자료　BabyMed hCG Calculator ↗</a></div>`
  const sync=()=>{faq.hidden=!location.hash;panel.hidden=!faq.hidden}
  sync()
  addEventListener('hashchange',sync)
- const find=s=>panel.querySelector(s)
- const form=find('form'),hours=find('#hcHours'),week=find('#hcWeek'),dpo=find('#hcDpo'),result=find('.hcResult'),error=find('.hcError')
- let basis=5,tableBasis=5
- const firstDay=stage=>stage===5?7:9
- function drawTable(stage){
-  tableBasis=stage
-  panel.querySelectorAll('[data-days]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.days)===stage))
-  const day=firstDay(stage)
-  const selected=dpo.value!==''&&basis===stage?+dpo.value-day:-1
-  find('#hcPercentiles tbody').innerHTML=transfer.map((values,i)=>`<tr class="${i===selected?'hcSelected':''}"><th scope="row">${day+i}일</th>${values.map(v=>'<td>'+v.toLocaleString('ko-KR')+'</td>').join('')}</tr>`).join('')
-  const win=find('.hcWindow')
-  win.scrollTop=Math.max(0,selected-2)*find('#hcPercentiles tbody tr').offsetHeight
+ const root=panel.attachShadow({mode:'open'})
+ root.innerHTML="<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:\"\"}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.right-3{right:.75rem}.top-1\\/2{top:50%}.z-10{z-index:10}.z-50{z-index:50}.col-span-3{grid-column:span 3/span 3}.col-span-6{grid-column:span 6/span 6}.-mx-1{margin-left:-.25rem;margin-right:-.25rem}.-mx-2{margin-left:-.5rem;margin-right:-.5rem}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.-mb-px{margin-bottom:-1px}.-mr-1{margin-right:-.25rem}.-mt-0\\.5{margin-top:-.125rem}.-mt-5{margin-top:-1.25rem}.mb-1\\.5{margin-bottom:.375rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}.mt-0\\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2\\.5{margin-top:.625rem}.mt-3\\.5{margin-top:.875rem}.mt-5{margin-top:1.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-2{height:.5rem}.h-20{height:5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-\\[15px\\]{height:15px}.h-\\[18px\\]{height:18px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-\\[15px\\]{width:15px}.w-\\[18px\\]{width:18px}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\\[360px\\]{max-width:360px}.max-w-\\[440px\\]{max-width:440px}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\\/2{--tw-translate-y:-50%}.-translate-y-1\\/2,.rotate-180{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-180{--tw-rotate:180deg}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.resize{resize:both}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-6{gap:1.5rem}.space-y-1\\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-7>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-\\[\\#E5E7EB\\]>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(229 231 235/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-x-hidden{overflow-x:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-\\[\\#111827\\]{--tw-border-opacity:1;border-color:rgb(17 24 39/var(--tw-border-opacity,1))}.border-\\[\\#E5E7EB\\]{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-\\[\\#111827\\]{--tw-bg-opacity:1;background-color:rgb(17 24 39/var(--tw-bg-opacity,1))}.bg-\\[\\#4B5563\\]{--tw-bg-opacity:1;background-color:rgb(75 85 99/var(--tw-bg-opacity,1))}.bg-\\[\\#9CA3AF\\]{--tw-bg-opacity:1;background-color:rgb(156 163 175/var(--tw-bg-opacity,1))}.bg-\\[\\#E5E7EB\\]{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-\\[\\#F3F4F6\\]{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-\\[\\#F9FAFB\\]{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-\\[\\#FF5A1F\\]{--tw-bg-opacity:1;background-color:rgb(255 90 31/var(--tw-bg-opacity,1))}.bg-\\[\\#FFF3EE\\]{--tw-bg-opacity:1;background-color:rgb(255 243 238/var(--tw-bg-opacity,1))}.bg-\\[\\#FFF8F5\\]{--tw-bg-opacity:1;background-color:rgb(255 248 245/var(--tw-bg-opacity,1))}.bg-black\\/45{background-color:rgba(0,0,0,.45)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\\/20{background-color:hsla(0,0%,100%,.2)}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-white\\/85{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),hsla(0,0%,100%,.85) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-3{padding:.75rem}.p-3\\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\\.5{padding-left:.125rem;padding-right:.125rem}.px-1\\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\\.5{padding-left:.875rem;padding-right:.875rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\\.5{padding-top:.125rem;padding-bottom:.125rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}.pb-10{padding-bottom:2.5rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-3{padding-left:.75rem}.pl-6{padding-left:1.5rem}.pr-14{padding-right:3.5rem}.pt-0\\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.text-\\[10px\\]{font-size:10px}.text-\\[11\\.5px\\]{font-size:11.5px}.text-\\[11px\\]{font-size:11px}.text-\\[12\\.5px\\]{font-size:12.5px}.text-\\[12px\\]{font-size:12px}.text-\\[13\\.5px\\]{font-size:13.5px}.text-\\[13px\\]{font-size:13px}.text-\\[14\\.5px\\]{font-size:14.5px}.text-\\[14px\\]{font-size:14px}.text-\\[15\\.5px\\]{font-size:15.5px}.text-\\[15px\\]{font-size:15px}.text-\\[16px\\]{font-size:16px}.text-\\[18px\\]{font-size:18px}.text-\\[20px\\]{font-size:20px}.text-\\[22px\\]{font-size:22px}.text-\\[24px\\]{font-size:24px}.text-\\[26px\\]{font-size:26px}.text-\\[9\\.5px\\]{font-size:9.5px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.text-\\[\\#111827\\]{--tw-text-opacity:1;color:rgb(17 24 39/var(--tw-text-opacity,1))}.text-\\[\\#4B5563\\]{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-\\[\\#6B7280\\]{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-\\[\\#9CA3AF\\]{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-\\[\\#FF5A1F\\]{--tw-text-opacity:1;color:rgb(255 90 31/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\\/75{color:hsla(0,0%,100%,.75)}.text-white\\/80{color:hsla(0,0%,100%,.8)}.text-white\\/85{color:hsla(0,0%,100%,.85)}.underline{text-decoration-line:underline}.decoration-white\\/60{text-decoration-color:hsla(0,0%,100%,.6)}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-\\[0_1px_2px_rgba\\(17\\2c 24\\2c 39\\2c 0\\.04\\)\\]{--tw-shadow:0 1px 2px rgba(17,24,39,.04);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\\[0_20px_50px_-15px_rgba\\(17\\2c 24\\2c 39\\2c 0\\.28\\)\\]{--tw-shadow:0 20px 50px -15px rgba(17,24,39,.28);--tw-shadow-colored:0 20px 50px -15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\\[0_20px_60px_-15px_rgba\\(17\\2c 24\\2c 39\\2c 0\\.08\\)\\]{--tw-shadow:0 20px 60px -15px rgba(17,24,39,.08);--tw-shadow-colored:0 20px 60px -15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\\[0_4px_12px_rgba\\(17\\2c 24\\2c 39\\2c 0\\.1\\)\\]{--tw-shadow:0 4px 12px rgba(17,24,39,.1);--tw-shadow-colored:0 4px 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\\[0_6px_16px_-6px_rgba\\(17\\2c 24\\2c 39\\2c 0\\.4\\)\\]{--tw-shadow:0 6px 16px -6px rgba(17,24,39,.4);--tw-shadow-colored:0 6px 16px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.backdrop-blur-\\[2px\\]{--tw-backdrop-blur:blur(2px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-\\[max-height\\]{transition-property:max-height;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\\:bg-\\[\\#1F2937\\]:hover{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.hover\\:bg-\\[\\#E5E7EB\\]\\/60:hover{background-color:rgba(229,231,235,.6)}.hover\\:bg-\\[\\#F3F4F6\\]:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.hover\\:bg-\\[\\#F9FAFB\\]:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.hover\\:text-\\[\\#111827\\]:hover{--tw-text-opacity:1;color:rgb(17 24 39/var(--tw-text-opacity,1))}.focus\\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\\:ring-\\[\\#111827\\]\\/15:focus{--tw-ring-color:rgba(17,24,39,.15)}.active\\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\\:scale-95:active,.active\\:scale-\\[0\\.99\\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\\:scale-\\[0\\.99\\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}    input[type=\"date\"],\n    input[type=\"number\"],\n    select {\n      width: 100%;\n      max-width: 100%;\n      min-width: 0;\n      display: block;\n    }\n\n    @keyframes fadeSlideUp {\n      from {\n        opacity: 0;\n        transform: translateY(8px);\n      }\n      to {\n        opacity: 1;\n        transform: translateY(0);\n      }\n    }\n\n    .animate-result {\n      animation: fadeSlideUp 0.24s ease-out;\n    }\n:host{display:block;color:#111827;font:400 16px/1.5 P,sans-serif;letter-spacing:-.02em}\nbutton,input,select{font-family:inherit}\ninput[type=date]{appearance:none;text-align:left;min-height:42px;padding-inline:8px}\nbutton[type=submit]{height:44px;padding:0 18px;font-size:14px;font-weight:600;background:black;border-radius:10px;box-shadow:none}\n#btnEmbryoInfo,#btnDueInfo{width:19px;height:19px;padding:2px;color:#808080;background:none;position:relative}\n#btnEmbryoInfo:after,#btnDueInfo:after{content:'';position:absolute;inset:-8px}\nbutton svg[viewBox=\"0 0 24 24\"]:has(circle){width:15px;height:15px;transform:rotate(180deg);stroke-width:1.6}\n.interval{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px}\n.interval input{width:68px;margin-left:auto;border:1px solid #dfe3e8;padding:8px;border-radius:10px;text-align:center}\n.fixed>div{max-height:85dvh;overflow:auto}\n@media(max-width:370px){#hcgForm .grid.grid-cols-2{grid-template-columns:1fr}}\n</style>    <!-- 페이지 타이틀 & 한 줄 설명 -->\n    <header class=\"pt-1 pb-4\">\n      <h1 class=\"text-[24px] font-bold tracking-tight text-[#111827] leading-tight\">\n        계산기\n      </h1>\n      <p id=\"pageSubtitle\" class=\"mt-1 text-[13.5px] text-[#6B7280] leading-snug\">\n        hCG 수치 변화와 출산 예정일을 확인해 보세요.\n      </p>\n\n      <!-- 보더리스 가로 탭 (활성 탭 하단 블랙 언더라인) -->\n      <nav class=\"mt-5 flex items-center gap-6 border-b border-[#E5E7EB]\" role=\"tablist\" aria-label=\"계산기 선택\">\n        <button\n          id=\"tabHcg\"\n          type=\"button\"\n          role=\"tab\"\n          aria-selected=\"true\"\n          aria-controls=\"panelHcg\"\n          class=\"pb-3 text-[15px] font-bold text-[#111827] border-b-2 border-[#111827] -mb-px transition-colors whitespace-nowrap\"\n        >\n          hCG 계산기\n        </button>\n        <button\n          id=\"tabDue\"\n          type=\"button\"\n          role=\"tab\"\n          aria-selected=\"false\"\n          aria-controls=\"panelDue\"\n          class=\"pb-3 text-[15px] font-medium text-[#6B7280] border-b-2 border-transparent -mb-px hover:text-[#111827] transition-colors whitespace-nowrap\"\n        >\n          출산일 계산기\n        </button>\n      </nav>\n    </header>\n\n    <!-- 토스트 / 피드백 메시지 (alert 대체) -->\n    <div id=\"toastMsg\" class=\"hidden mb-4 px-3.5 py-2.5 rounded-xl bg-[#111827] text-white text-[12.5px] text-center\"></div>\n\n    <!-- ===================================================== -->\n    <!-- 탭 1: hCG 계산기                                       -->\n    <!-- ===================================================== -->\n    <main id=\"panelHcg\" role=\"tabpanel\" aria-labelledby=\"tabHcg\" class=\"space-y-6\">\n\n      <!-- 입력 폼 (보더리스 소프트 카드, 원형 배지 헤더, 인라인 단위, 풀위드 CTA) -->\n      <form id=\"hcgForm\" class=\"space-y-3 pt-1\" novalidate>\n\n        <!-- 1차 검사 카드 -->\n        <div class=\"bg-[#F9FAFB] rounded-2xl p-4 space-y-3\">\n          <div class=\"flex items-center justify-between\">\n            <h2 class=\"text-[15px] font-bold text-[#111827] tracking-tight\">1차 검사</h2>\n            <span class=\"text-[11.5px] font-medium text-[#6B7280]\">기준 수치</span>\n          </div>\n\n          <div class=\"grid grid-cols-2 gap-2.5\">\n            <div class=\"min-w-0\">\n              <label for=\"date1\" class=\"block text-[11.5px] font-medium text-[#6B7280] mb-1.5\">날짜</label>\n              <input\n                id=\"date1\"\n                type=\"date\"\n                \n                required\n                class=\"bg-white rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-[#111827] tabular-nums shadow-[0_1px_2px_rgba(17,24,39,0.04)] focus:outline-none focus:ring-2 focus:ring-[#111827]/15 transition-shadow\"\n              />\n            </div>\n            <div class=\"min-w-0\">\n              <label for=\"hcg1\" class=\"block text-[11.5px] font-medium text-[#6B7280] mb-1.5\">hCG 수치</label>\n              <div class=\"relative\">\n                <input\n                  id=\"hcg1\"\n                  type=\"number\"\n                  inputmode=\"decimal\"\n                  min=\"0.1\"\n                  step=\"any\"\n                  \n                  placeholder=\"120\"\n                  required\n                  class=\"bg-white rounded-xl pl-3 pr-14 py-2.5 text-[13.5px] font-semibold text-[#111827] tabular-nums shadow-[0_1px_2px_rgba(17,24,39,0.04)] focus:outline-none focus:ring-2 focus:ring-[#111827]/15 transition-shadow\"\n                />\n                <span class=\"absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-[#9CA3AF] pointer-events-none\">mIU/mL</span>\n              </div>\n            </div>\n          </div>\n        </div>\n\n        <!-- 2차 검사 카드 -->\n        <div class=\"bg-[#F9FAFB] rounded-2xl p-4 space-y-3\">\n          <div class=\"flex items-center justify-between\">\n            <h2 class=\"text-[15px] font-bold text-[#111827] tracking-tight\">2차 검사</h2>\n            <span class=\"text-[11.5px] font-semibold text-[#FF5A1F]\">비교 수치</span>\n          </div>\n\n          <div class=\"grid grid-cols-2 gap-2.5\">\n            <div class=\"min-w-0\">\n              <label for=\"date2\" class=\"block text-[11.5px] font-medium text-[#6B7280] mb-1.5\">날짜</label>\n              <input\n                id=\"date2\"\n                type=\"date\"\n                \n                required\n                class=\"bg-white rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-[#111827] tabular-nums shadow-[0_1px_2px_rgba(17,24,39,0.04)] focus:outline-none focus:ring-2 focus:ring-[#111827]/15 transition-shadow\"\n              />\n            </div>\n            <div class=\"min-w-0\">\n              <label for=\"hcg2\" class=\"block text-[11.5px] font-medium text-[#6B7280] mb-1.5\">hCG 수치</label>\n              <div class=\"relative\">\n                <input\n                  id=\"hcg2\"\n                  type=\"number\"\n                  inputmode=\"decimal\"\n                  min=\"0.1\"\n                  step=\"any\"\n                  \n                  placeholder=\"400\"\n                  required\n                  class=\"bg-white rounded-xl pl-3 pr-14 py-2.5 text-[13.5px] font-semibold text-[#111827] tabular-nums shadow-[0_1px_2px_rgba(17,24,39,0.04)] focus:outline-none focus:ring-2 focus:ring-[#111827]/15 transition-shadow\"\n                />\n                <span class=\"absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-medium text-[#9CA3AF] pointer-events-none\">mIU/mL</span>\n              </div>\n            </div>\n          </div>\n        </div>\n\n        <!-- 에러 메시지 -->\n        <label class=\"interval\">채혈 간격<input id=\"interval\" type=\"number\" inputmode=\"numeric\" min=\"1\" step=\"1\" placeholder=\"일수\">일</label>\n<p id=\"hcgError\" role=\"alert\" class=\"hidden text-[12.5px] font-medium text-[#FF5A1F] text-center\"></p>\n\n        <!-- 풀위드 프라이머리 CTA 버튼 -->\n        <div class=\"pt-1\">\n          <button\n            type=\"submit\"\n            class=\"w-full py-2.5 rounded-full bg-[#111827] hover:bg-[#1F2937] active:scale-[0.99] text-white text-[14.5px] font-bold transition-all shadow-[0_6px_16px_-6px_rgba(17,24,39,0.4)]\"\n          >\n            계산하기\n          </button>\n        </div>\n      </form>\n\n      <!-- 결과 섹션 (기본 예시 결과 즉시 노출) -->\n      <section id=\"resultSection\" class=\"hidden space-y-7 pt-1\">\n\n        <!-- 1) 통합 요약 컨테이너 (연오렌지/화이트/그레이 단일 묶음) -->\n        <div id=\"resultGroupCard\" class=\"bg-[#F3F4F6] rounded-2xl p-3.5 space-y-3 animate-result\">\n          <!-- 2분할 히어로 카드 -->\n          <div class=\"grid grid-cols-2 gap-2.5\">\n            <div class=\"bg-[#FF5A1F] text-white rounded-xl p-4 text-center flex flex-col justify-between\">\n              <span class=\"text-[11.5px] font-medium text-white/80\">48시간 상승률</span>\n              <span id=\"rate48HeroVal\" class=\"my-2 text-[26px] font-bold tabular-nums leading-none text-white\">+233.3%</span>\n              <span class=\"text-[11px] text-white/75\">48시간 기준 환산</span>\n            </div>\n            <div class=\"bg-white text-[#111827] rounded-xl p-4 text-center flex flex-col justify-between\">\n              <span class=\"text-[11.5px] font-medium text-[#6B7280]\">Doubling Time</span>\n              <span id=\"doublingTimeVal\" class=\"my-2 text-[26px] font-bold tabular-nums leading-none text-[#111827]\">27.7h</span>\n              <span id=\"doublingSubVal\" class=\"text-[11px] text-[#6B7280]\">약 <strong class=\"font-bold text-[#111827]\">27.7시간</strong>마다 2배</span>\n            </div>\n          </div>\n\n          <!-- 4칸 요약 스트립 -->\n          <div class=\"grid grid-cols-4 gap-1.5\">\n            <div class=\"bg-white rounded-lg py-2.5 px-1.5 text-center\">\n              <span id=\"summaryHcg1\" class=\"block text-[13px] font-bold text-[#111827] tabular-nums\">120</span>\n              <span class=\"mt-0.5 block text-[10px] text-[#6B7280] whitespace-nowrap\">1차 hCG</span>\n            </div>\n            <div class=\"bg-white rounded-lg py-2.5 px-1.5 text-center\">\n              <span id=\"summaryHcg2\" class=\"block text-[13px] font-bold text-[#111827] tabular-nums\">400</span>\n              <span class=\"mt-0.5 block text-[10px] text-[#6B7280] whitespace-nowrap\">2차 hCG</span>\n            </div>\n            <div class=\"bg-white rounded-lg py-2.5 px-1.5 text-center\">\n              <span id=\"summaryInterval\" class=\"block text-[13px] font-bold text-[#111827] tabular-nums whitespace-nowrap\">2일 0시간</span>\n              <span class=\"mt-0.5 block text-[10px] text-[#6B7280] whitespace-nowrap\">검사 간격</span>\n            </div>\n            <div class=\"bg-white rounded-lg py-2.5 px-1.5 text-center\">\n              <span class=\"block text-[13px] font-bold text-[#111827] tabular-nums\">63%</span>\n              <span class=\"mt-0.5 block text-[10px] text-[#6B7280] whitespace-nowrap\">NICE 기준</span>\n            </div>\n          </div>\n\n          <!-- 48시간 상승률 평가 게이지 -->\n          <div class=\"bg-white rounded-xl p-4 space-y-2.5\">\n            <h3 class=\"text-[13.5px] font-bold text-[#111827]\">48시간 상승률 평가</h3>\n            <div class=\"relative w-full h-7 rounded-full bg-[#E5E7EB] overflow-hidden\">\n              <div id=\"gaugeFill\" class=\"h-full rounded-full bg-[#FF5A1F] transition-all duration-300\" style=\"width: 100%\"></div>\n              <span id=\"gaugeLabel\" class=\"absolute inset-0 flex items-center justify-center text-[12px] font-bold text-white tabular-nums\">+233.3%</span>\n            </div>\n            <div class=\"flex items-center justify-between text-[11px] text-[#6B7280] tabular-nums px-0.5\">\n              <span>0%</span>\n              <span>35%</span>\n              <span>63%</span>\n              <span>100%</span>\n              <span>150%+</span>\n            </div>\n            <p id=\"gaugeDesc\" class=\"text-[12px] text-[#6B7280] leading-relaxed text-center pt-0.5\">\n              NICE (NG126)에서는 48시간 상승률 <strong class=\"font-semibold text-[#111827]\">63% 초과</strong>을 정상 자궁 내 임신 가능 범위로 봅니다.\n            </p>\n          </div>\n        </div>\n\n        <!-- 2) 1차 / 2차 비교 바 (FAQ 섹션 헤더 + 하단 1px #111827 라인) -->\n        <div class=\"space-y-3\">\n          <h3 class=\"text-[16px] font-bold text-[#111827] pb-2 border-b border-[#111827]\">수치 비교</h3>\n          <div class=\"divide-y divide-[#E5E7EB]\">\n            <div class=\"py-3 space-y-1.5\">\n              <div class=\"flex items-center justify-between text-[13px]\">\n                <span class=\"font-medium text-[#6B7280]\">1차 검사</span>\n                <span id=\"barVal1\" class=\"font-semibold text-[#111827] tabular-nums\">120 mIU/mL</span>\n              </div>\n              <div class=\"w-full h-2 rounded-full bg-[#F3F4F6] overflow-hidden\">\n                <div id=\"barFill1\" class=\"h-full bg-[#9CA3AF] rounded-full transition-all duration-300\" style=\"width: 30%\"></div>\n              </div>\n            </div>\n            <div class=\"py-3 space-y-1.5\">\n              <div class=\"flex items-center justify-between text-[13px]\">\n                <span class=\"font-medium text-[#6B7280]\">2차 검사</span>\n                <span id=\"barVal2\" class=\"font-semibold text-[#FF5A1F] tabular-nums\">400 mIU/mL</span>\n              </div>\n              <div class=\"w-full h-2 rounded-full bg-[#F3F4F6] overflow-hidden\">\n                <div id=\"barFill2\" class=\"h-full bg-[#FF5A1F] rounded-full transition-all duration-300\" style=\"width: 100%\"></div>\n              </div>\n            </div>\n          </div>\n        </div>\n\n        <!-- 3) 48시간 상승률 해석 기준 표 (헤어라인 행 구분) -->\n        <div class=\"space-y-3\">\n          <h3 class=\"text-[16px] font-bold text-[#111827] pb-2 border-b border-[#111827]\">48시간 상승률 해석 기준</h3>\n          <div class=\"divide-y divide-[#E5E7EB] border-b border-[#E5E7EB] text-[12.5px]\">\n            <div class=\"grid grid-cols-12 gap-2 py-2.5 text-[11.5px] font-semibold text-[#6B7280]\">\n              <span class=\"col-span-3\">상승률</span>\n              <span class=\"col-span-6\">해석</span>\n              <span class=\"col-span-3 text-right\">근거</span>\n            </div>\n            <div id=\"rowNiceGood\" class=\"grid grid-cols-12 gap-2 py-3 px-2 -mx-2 bg-[#FFF3EE]\">\n              <span class=\"col-span-3 font-bold text-[#FF5A1F] whitespace-nowrap\">63% 초과</span>\n              <span class=\"col-span-6 text-[#111827] font-medium leading-snug\">정상 자궁 내 임신 가능 범위와 일치합니다.</span>\n              <span class=\"col-span-3 text-right text-[11px] text-[#111827]\">NICE NG126</span>\n            </div>\n            <div id=\"rowNiceMid\" class=\"grid grid-cols-12 gap-2 py-3 px-2 -mx-2\">\n              <span class=\"col-span-3 font-semibold text-[#111827] whitespace-nowrap\">35~63%</span>\n              <span class=\"col-span-6 text-[#6B7280] leading-snug\">추적 관찰이 필요하나 일부 정상 임신에서도 보고됩니다.</span>\n              <span class=\"col-span-3 text-right text-[11px] text-[#6B7280]\">Morse 2012</span>\n            </div>\n            <div id=\"rowNiceLow\" class=\"grid grid-cols-12 gap-2 py-3 px-2 -mx-2\">\n              <span class=\"col-span-3 font-semibold text-[#111827] whitespace-nowrap\">35% 미만</span>\n              <span class=\"col-span-6 text-[#6B7280] leading-snug\">정상 최소 상승률보다 느려 신속한 진료가 필요합니다.</span>\n              <span class=\"col-span-3 text-right text-[11px] text-[#6B7280]\">Morse 2012</span>\n            </div>\n          </div>\n        </div>\n\n        <!-- 3-2) 주수별 혈중 hCG 참고 범위 -->\n        <div class=\"space-y-3\">\n          <div class=\"flex items-baseline justify-between pb-2 border-b border-[#111827]\">\n            <div class=\"flex items-center gap-1\">\n              <h3 class=\"text-[16px] font-bold text-[#111827]\">주수별 혈중 hCG 참고 범위</h3>\n              <button\n                id=\"btnEmbryoInfo\"\n                type=\"button\"\n                aria-label=\"3일·5일 배아 +일수 계산법 안내\"\n                class=\"w-[18px] h-[18px] inline-flex items-center justify-center rounded-full text-[#9CA3AF] hover:text-[#111827] hover:bg-[#F3F4F6] transition-colors shrink-0\"\n              >\n                <svg class=\"w-[15px] h-[15px]\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n                  <circle cx=\"12\" cy=\"12\" r=\"11\"></circle>\n                  <line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12.5\"></line>\n                  <circle cx=\"12\" cy=\"16\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle>\n                </svg>\n              </button>\n            </div>\n            <span class=\"text-[11.5px] font-medium text-[#6B7280]\">(mIU/mL)</span>\n          </div>\n\n          <!-- 접힘/펼침 컨테이너 (기본: 4주 6일까지 노출 + 5주 0일 일부 페이드) -->\n          <div class=\"relative\">\n            <div id=\"hcgRefWrapper\" class=\"relative overflow-hidden rounded-xl border border-[#E5E7EB] transition-[max-height] duration-300 ease-in-out\" style=\"max-height: 410px;\">\n              <div class=\"overflow-x-auto\">\n                <table id=\"hcgRefTable\" class=\"w-full border-collapse text-center text-[11.5px] tabular-nums\">\n                  <thead>\n                    <tr class=\"bg-[#F9FAFB] text-[#6B7280] font-semibold border-b border-[#E5E7EB]\">\n                      <th class=\"py-2.5 px-2 text-left whitespace-nowrap\">주수</th>\n                      <th class=\"py-2.5 px-1.5 whitespace-nowrap\">3일배아</th>\n                      <th class=\"py-2.5 px-1.5 whitespace-nowrap\">5일배아</th>\n                      <th class=\"py-2.5 px-1.5 text-right whitespace-nowrap\">평균</th>\n                      <th class=\"py-2.5 px-2 text-right whitespace-nowrap\">범위</th>\n                    </tr>\n                  </thead>\n                  <tbody class=\"divide-y divide-[#E5E7EB] bg-white\">\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">3주 5일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+10</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+8</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">25</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">0–50</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">3주 6일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+11</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+9</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">50</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">25–100</td>\n                    </tr>\n                    <tr class=\"bg-[#FFF8F5]\">\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">\n                        <span>4주 0일</span>\n                        <span class=\"ml-1 inline-block rounded-full bg-[#FFF3EE] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FF5A1F] align-middle\">월경 없음</span>\n                      </td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+12</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+10</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">75</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">50–100</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">4주 1일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+13</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+11</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">150</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">100–200</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">4주 2일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+14</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+12</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">300</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">200–400</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">4주 3일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+15</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+13</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">700</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">400–1,000</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">4주 4일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+16</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+14</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">1,710</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">1,050–2,800</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">4주 5일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+17</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+15</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">2,320</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">1,440–3,760</td>\n                    </tr>\n                    <tr id=\"rowWeek4d6\">\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">4주 6일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+18</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+16</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">3,100</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">1,940–4,980</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">5주 0일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+19</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+17</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">4,090</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">2,580–6,530</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">5주 1일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+20</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+18</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">5,340</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">3,400–8,450</td>\n                    </tr>\n                    <tr>\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">5주 2일</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+21</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+19</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">6,880</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">4,420–10,810</td>\n                    </tr>\n                    <tr class=\"bg-[#FFF8F5]\">\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">\n                        <span>5주 3일</span>\n                        <span class=\"ml-1 inline-block rounded-full bg-[#FFF3EE] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FF5A1F] align-middle\">난황 확인</span>\n                      </td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+22</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+20</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">8,770</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">5,680–13,660</td>\n                    </tr>\n                    <tr class=\"bg-[#FFF8F5]\">\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">\n                        <span>5주 4일</span>\n                        <span class=\"ml-1 inline-block rounded-full bg-[#FFF3EE] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FF5A1F] align-middle\">난황 확인</span>\n                      </td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+23</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+21</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">11,040</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">7,220–17,050</td>\n                    </tr>\n                    <tr class=\"bg-[#FFF8F5]\">\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">\n                        <span>5주 5일</span>\n                        <span class=\"ml-1 inline-block rounded-full bg-[#FFF3EE] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FF5A1F] align-middle\">난황 확인</span>\n                      </td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+24</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+22</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">13,730</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">9,050–21,040</td>\n                    </tr>\n                    <tr class=\"bg-[#FFF8F5]\">\n                      <td class=\"py-2 px-2 text-left font-semibold text-[#111827] whitespace-nowrap\">\n                        <span>5주 6일</span>\n                        <span class=\"ml-1 inline-block rounded-full bg-[#FFF3EE] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FF5A1F] align-middle\">난황 확인</span>\n                      </td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+25</td>\n                      <td class=\"py-2 px-1.5 text-[#6B7280]\">+23</td>\n                      <td class=\"py-2 px-1.5 text-right font-semibold text-[#111827]\">15,300</td>\n                      <td class=\"py-2 px-2 text-right text-[#6B7280] whitespace-nowrap\">10,140–23,340</td>\n                    </tr>\n                  </tbody>\n                </table>\n              </div>\n\n              <!-- 하단 오피시티 페이드 오버레이 -->\n              <div\n                id=\"hcgRefFade\"\n                class=\"pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/85 to-transparent transition-opacity duration-300\"\n              ></div>\n            </div>\n\n            <!-- 중앙 원형 화살표 토글 버튼 -->\n            <div class=\"flex justify-center -mt-5 relative z-10\">\n              <button\n                id=\"btnToggleHcgRef\"\n                type=\"button\"\n                aria-expanded=\"false\"\n                aria-label=\"주수별 참고 범위 더 보기\"\n                class=\"w-10 h-10 rounded-full bg-white border border-[#E5E7EB] shadow-[0_4px_12px_rgba(17,24,39,0.1)] flex items-center justify-center text-[#111827] hover:bg-[#F9FAFB] active:scale-95 transition-all\"\n              >\n                <svg id=\"hcgRefArrow\" class=\"w-4 h-4 transition-transform duration-300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n                  <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M19 9l-7 7-7-7\" />\n                </svg>\n              </button>\n            </div>\n          </div>\n\n          <p class=\"text-[12px] text-[#6B7280] leading-relaxed pt-1\">\n            참고 범위는 개인과 검사 기관에 따라 달라요. hCG 수치만으로 임신 위치나 임신이 잘 진행되고 있는지 판단할 수 없어요. 결과는 담당 의료진과 함께 확인해 주세요.\n          </p>\n        </div>\n\n        <!-- 4) FAQ 스타일 접힘/펼침 ('+' / '×') 안내 및 안전 수칙 -->\n        <div class=\"space-y-2\">\n          <h3 class=\"text-[16px] font-bold text-[#111827] pb-2 border-b border-[#111827]\">안내 및 주의사항</h3>\n          <div class=\"divide-y divide-[#E5E7EB] border-b border-[#E5E7EB]\">\n            <!-- 항목 1 -->\n            <div class=\"py-3.5\">\n              <button\n                type=\"button\"\n                class=\"faq-toggle w-full flex items-start justify-between gap-3 text-left\"\n                aria-expanded=\"true\"\n              >\n                <span class=\"flex items-start gap-2.5 text-[14px] font-semibold text-[#111827]\">\n                  <span class=\"text-[#FF5A1F] font-bold\">Q</span>\n                  <span id=\"faqTitle1\">현재 48시간 환산 상승률은 어떻게 해석하나요?</span>\n                </span>\n                <span class=\"faq-icon text-[18px] leading-none text-[#6B7280] shrink-0\">×</span>\n              </button>\n              <div class=\"faq-body mt-2.5 pl-6 text-[13px] text-[#6B7280] leading-relaxed\">\n                <p id=\"safetyMainText\">\n                  현재 48시간 환산 상승률은 +233.3%로 NICE 기준(63%)을 충족합니다. 다만 수치만으로 착상 위치나 임신 유지를 확진할 수는 없으므로 초음파 확인이 필요합니다.\n                </p>\n              </div>\n            </div>\n            <!-- 항목 2 -->\n            <div class=\"py-3.5\">\n              <button\n                type=\"button\"\n                class=\"faq-toggle w-full flex items-start justify-between gap-3 text-left\"\n                aria-expanded=\"false\"\n              >\n                <span class=\"flex items-start gap-2.5 text-[14px] font-semibold text-[#111827]\">\n                  <span class=\"text-[#FF5A1F] font-bold\">Q</span>\n                  <span>검사 간격이 정확히 48시간이 아니어도 되나요?</span>\n                </span>\n                <span class=\"faq-icon text-[18px] leading-none text-[#6B7280] shrink-0\">+</span>\n              </button>\n              <div class=\"faq-body hidden mt-2.5 pl-6 text-[13px] text-[#6B7280] leading-relaxed\">\n                <p>네, 선택한 1차·2차 검사 날짜 간격을 자동으로 반영해 48시간 기준 환산 상승률과 Doubling Time(배가 시간)을 계산합니다.</p>\n              </div>\n            </div>\n            <!-- 항목 3 -->\n            <div class=\"py-3.5\">\n              <button\n                type=\"button\"\n                class=\"faq-toggle w-full flex items-start justify-between gap-3 text-left\"\n                aria-expanded=\"false\"\n              >\n                <span class=\"flex items-start gap-2.5 text-[14px] font-semibold text-[#111827]\">\n                  <span class=\"text-[#FF5A1F] font-bold\">Q</span>\n                  <span>응급 진료가 필요한 증상은 무엇인가요?</span>\n                </span>\n                <span class=\"faq-icon text-[18px] leading-none text-[#6B7280] shrink-0\">+</span>\n              </button>\n              <div class=\"faq-body hidden mt-2.5 pl-6 text-[13px] text-[#6B7280] leading-relaxed\">\n                <p>심한 복통 또는 한쪽 아랫배 통증, 어깨 끝 통증, 심한 출혈, 어지러움이나 실신 증상이 있다면 계산 결과와 관계없이 즉시 병원을 방문하세요.</p>\n              </div>\n            </div>\n          </div>\n        </div>\n      </section>\n    </main>\n\n    <!-- ===================================================== -->\n    <!-- 탭 2: 출산일 계산기                                    -->\n    <!-- ===================================================== -->\n    <main id=\"panelDue\" role=\"tabpanel\" aria-labelledby=\"tabDue\" class=\"hidden space-y-6\">\n      <form id=\"dueForm\" class=\"space-y-3 pt-1\" novalidate>\n        <div class=\"bg-[#F9FAFB] rounded-2xl p-4 space-y-3\">\n          <div class=\"flex items-center justify-between\">\n            <div class=\"flex items-center gap-1\">\n              <h2 class=\"text-[15px] font-bold text-[#111827] tracking-tight\">기준 정보</h2>\n              <button\n                id=\"btnDueInfo\"\n                type=\"button\"\n                aria-label=\"기준 날짜 안내\"\n                class=\"w-[18px] h-[18px] inline-flex items-center justify-center rounded-full text-[#9CA3AF] hover:text-[#111827] hover:bg-[#E5E7EB]/60 transition-colors shrink-0\"\n              >\n                <svg class=\"w-[15px] h-[15px]\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n                  <circle cx=\"12\" cy=\"12\" r=\"11\"></circle>\n                  <line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12.5\"></line>\n                  <circle cx=\"12\" cy=\"16\" r=\"1\" fill=\"currentColor\" stroke=\"none\"></circle>\n                </svg>\n              </button>\n            </div>\n            <span class=\"text-[11.5px] font-medium text-[#6B7280]\">예정일 산출</span>\n          </div>\n          <div class=\"space-y-2.5\">\n            <div>\n              <label for=\"dueBasis\" class=\"block text-[11.5px] font-medium text-[#6B7280] mb-1.5\">계산 기준</label>\n              <select\n                id=\"dueBasis\"\n                class=\"bg-white rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.04)] focus:outline-none focus:ring-2 focus:ring-[#111827]/15 transition-shadow\"\n              >\n                <option value=\"266\">난자 채취일 (+266일)</option>\n                <option value=\"263\">3일 배아 이식 (+263일)</option>\n                <option value=\"261\" selected>5일 배아 이식 (+261일)</option>\n                <option value=\"260\">6일 배아 이식 (+260일)</option>\n                <option value=\"280\">마지막 생리 시작일 (+280일)</option>\n              </select>\n            </div>\n            <div>\n              <label for=\"dueBaseDate\" class=\"block text-[11.5px] font-medium text-[#6B7280] mb-1.5\">기준 날짜</label>\n              <input\n                id=\"dueBaseDate\"\n                type=\"date\"\n                \n                required\n                class=\"bg-white rounded-xl px-3 py-2.5 text-[13.5px] font-semibold text-[#111827] tabular-nums shadow-[0_1px_2px_rgba(17,24,39,0.04)] focus:outline-none focus:ring-2 focus:ring-[#111827]/15 transition-shadow\"\n              />\n            </div>\n          </div>\n        </div>\n\n        <p id=\"dueError\" class=\"hidden text-[12.5px] font-medium text-[#FF5A1F] text-center\"></p>\n\n        <div class=\"pt-1\">\n          <button\n            type=\"submit\"\n            class=\"w-full py-2.5 rounded-full bg-[#111827] hover:bg-[#1F2937] active:scale-[0.99] text-white text-[14.5px] font-bold transition-all shadow-[0_6px_16px_-6px_rgba(17,24,39,0.4)]\"\n          >\n            계산하기\n          </button>\n        </div>\n      </form>\n\n      <section id=\"dueDateResultSection\" class=\"hidden space-y-5 pt-1\">\n        <div id=\"dueHeroCard\" class=\"bg-[#FF5A1F] text-white rounded-2xl p-5 space-y-2\">\n          <div class=\"flex items-center justify-between text-[12px] text-white/80\">\n            <span>출산 예정일</span>\n            <span id=\"dueDDayBadge\" class=\"px-2.5 py-0.5 rounded-full bg-white/20 text-white font-bold text-[11.5px] tabular-nums\">D-253</span>\n          </div>\n          <div id=\"dueDateText\" class=\"text-[22px] font-bold tabular-nums leading-tight\">2027년 9월 7일 화요일</div>\n          <div class=\"pt-1 text-[12.5px] text-white/85\">\n            현재 임신 주수: <strong id=\"currentWeekText\" class=\"text-white font-bold underline underline-offset-2 decoration-white/60\">4주 0일</strong>\n          </div>\n        </div>\n\n        <div class=\"space-y-2\">\n          <h3 class=\"text-[16px] font-bold text-[#111827] pb-2 border-b border-[#111827]\">주요 주수 일정</h3>\n          <ul id=\"milestoneList\" class=\"divide-y divide-[#E5E7EB] border-b border-[#E5E7EB] text-[13px]\"></ul>\n        </div>\n      </section>\n    </main>\n\n  <!-- 3일·5일 배아 +일수 계산법 안내 팝업 모달 -->\n  <div\n    id=\"embryoInfoModal\"\n    class=\"hidden fixed inset-0 z-50 flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    aria-labelledby=\"embryoModalTitle\"\n  >\n    <div class=\"w-full max-w-[360px] bg-white rounded-2xl p-5 shadow-[0_20px_50px_-15px_rgba(17,24,39,0.28)] animate-result\">\n      <div class=\"flex items-start justify-between gap-3 pb-3 border-b border-[#E5E7EB]\">\n        <h4 id=\"embryoModalTitle\" class=\"text-[15.5px] font-bold text-[#111827] tracking-tight\">\n          3일 · 5일 배아 +일수 계산법\n        </h4>\n        <button\n          id=\"btnCloseEmbryoModal\"\n          type=\"button\"\n          aria-label=\"팝업 닫기\"\n          class=\"w-7 h-7 -mr-1 -mt-0.5 rounded-full flex items-center justify-center text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors text-[20px] leading-none\"\n        >\n          ×\n        </button>\n      </div>\n      <div class=\"mt-3.5 space-y-2.5 text-[12.5px] text-[#4B5563] leading-relaxed\">\n        <p>\n          <strong class=\"font-semibold text-[#111827]\">+10</strong>, <strong class=\"font-semibold text-[#111827]\">+8</strong> 같은 숫자는 <strong class=\"font-semibold text-[#111827]\">배아 이식일로부터 지난 경과 일수(이식 후 N일 차)</strong>를 뜻합니다.\n        </p>\n        <p>\n          자연 임신 주수(LMP 기준)는 배란·수정일을 <strong class=\"font-semibold text-[#111827]\">2주 0일(14일)</strong>로 계산하지만, 시험관 시술은 배아가 이미 자란 일수만큼 기준이 당겨집니다.\n        </p>\n        <div class=\"bg-[#F9FAFB] rounded-xl p-3 space-y-1.5 text-[12px]\">\n          <p>\n            <strong class=\"font-semibold text-[#111827]\">3일 배아 이식:</strong> 이식 당일이 약 <strong class=\"font-semibold text-[#111827]\">2주 3일(17일)</strong>에 해당합니다. (예: 이식 후 +10일 → 17 + 10 = 27일 → <strong class=\"font-bold text-[#FF5A1F]\">3주 6일</strong>)\n          </p>\n          <p>\n            <strong class=\"font-semibold text-[#111827]\">5일 배아 이식:</strong> 이식 당일이 약 <strong class=\"font-semibold text-[#111827]\">2주 5일(19일)</strong>에 해당합니다. (예: 이식 후 +8일 → 19 + 8 = 27일 → <strong class=\"font-bold text-[#FF5A1F]\">3주 6일</strong>)\n          </p>\n        </div>\n        <p class=\"text-[11.5px] text-[#6B7280] pt-0.5\">\n          병원마다 주수 산정 기준이 조금씩 다를 수 있으므로 실제 일정은 담당 병원을 기준으로 확인해 주세요.\n        </p>\n      </div>\n    </div>\n  </div>\n\n  <!-- 출산일 계산기 기준 날짜 안내 팝업 모달 -->\n  <div\n    id=\"dueInfoModal\"\n    class=\"hidden fixed inset-0 z-50 flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]\"\n    role=\"dialog\"\n    aria-modal=\"true\"\n    aria-labelledby=\"dueModalTitle\"\n  >\n    <div class=\"w-full max-w-[360px] bg-white rounded-2xl p-5 shadow-[0_20px_50px_-15px_rgba(17,24,39,0.28)] animate-result\">\n      <div class=\"flex items-start justify-between gap-3 pb-3 border-b border-[#E5E7EB]\">\n        <h4 id=\"dueModalTitle\" class=\"text-[15.5px] font-bold text-[#111827] tracking-tight\">\n          기준 날짜란?\n        </h4>\n        <button\n          id=\"btnCloseDueModal\"\n          type=\"button\"\n          aria-label=\"팝업 닫기\"\n          class=\"w-7 h-7 -mr-1 -mt-0.5 rounded-full flex items-center justify-center text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827] transition-colors text-[20px] leading-none\"\n        >\n          ×\n        </button>\n      </div>\n      <div class=\"mt-3.5 space-y-2.5 text-[12.5px] text-[#4B5563] leading-relaxed\">\n        <p>\n          위에서 선택한 <strong class=\"font-semibold text-[#111827]\">계산 기준이 실제로 일어난 날짜</strong>를 입력해 주세요.\n        </p>\n        <div class=\"bg-[#F9FAFB] rounded-xl p-3 space-y-1.5 text-[12px]\">\n          <p><strong class=\"font-semibold text-[#111827]\">난자 채취일 (+266일):</strong> 난자를 채취한 날</p>\n          <p><strong class=\"font-semibold text-[#111827]\">3일·5일·6일 배아 이식:</strong> 배아를 이식한 날</p>\n          <p><strong class=\"font-semibold text-[#111827]\">마지막 생리 시작일 (+280일):</strong> 마지막 생리 첫날</p>\n        </div>\n        <p class=\"text-[11.5px] text-[#6B7280] pt-0.5\">\n          실제 출산 예정일은 임신 초기 초음파 소견에 따라 담당 의료진이 최종 확정합니다.\n        </p>\n      </div>\n    </div>\n  </div>\n"
+    // 상단 아이콘 동작 (alert/confirm 미사용)
+    const toastMsg = root.getElementById('toastMsg');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toastMsg.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastMsg.classList.add('hidden');
+      }, 2200);
+    }
+
+    // 탭 전환
+    const tabHcg = root.getElementById('tabHcg');
+    const tabDue = root.getElementById('tabDue');
+    const panelHcg = root.getElementById('panelHcg');
+    const panelDue = root.getElementById('panelDue');
+    const pageSubtitle = root.getElementById('pageSubtitle');
+
+    function switchTab(target) {
+      const isHcg = target === 'hcg';
+      panelHcg.classList.toggle('hidden', !isHcg);
+      panelDue.classList.toggle('hidden', isHcg);
+
+      tabHcg.setAttribute('aria-selected', String(isHcg));
+      tabDue.setAttribute('aria-selected', String(!isHcg));
+
+      tabHcg.className = isHcg
+        ? 'pb-3 text-[15px] font-bold text-[#111827] border-b-2 border-[#111827] -mb-px transition-colors whitespace-nowrap'
+        : 'pb-3 text-[15px] font-medium text-[#6B7280] border-b-2 border-transparent -mb-px hover:text-[#111827] transition-colors whitespace-nowrap';
+
+      tabDue.className = !isHcg
+        ? 'pb-3 text-[15px] font-bold text-[#111827] border-b-2 border-[#111827] -mb-px transition-colors whitespace-nowrap'
+        : 'pb-3 text-[15px] font-medium text-[#6B7280] border-b-2 border-transparent -mb-px hover:text-[#111827] transition-colors whitespace-nowrap';
+
+      pageSubtitle.textContent = 'hCG 수치 변화와 출산 예정일을 확인해 보세요.';
+    }
+
+    tabHcg.addEventListener('click', () => switchTab('hcg'));
+    tabDue.addEventListener('click', () => switchTab('due'));
+
+    // FAQ 아코디언 ('+' / '×')
+    root.querySelectorAll('.faq-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const nextState = !expanded;
+        btn.setAttribute('aria-expanded', String(nextState));
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        if (body) body.classList.toggle('hidden', !nextState);
+        if (icon) icon.textContent = nextState ? '×' : '+';
+      });
+    });
+
+    // 날짜 유틸리티 (UTC 기준)
+    function parseDateUTC(dateStr) {
+      if (!dateStr) return NaN;
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return NaN;
+      return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function formatKoreanDate(utcMs, withWeekday = true) {
+      const d = new Date(utcMs);
+      const weekdays = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      const y = d.getUTCFullYear();
+      const m = d.getUTCMonth() + 1;
+      const day = d.getUTCDate();
+      if (!withWeekday) return `${y}년 ${m}월 ${day}일`;
+      return `${y}년 ${m}월 ${day}일 ${weekdays[d.getUTCDay()]}`;
+    }
+
+    // -----------------------------------------
+    // 탭 1: hCG 계산기
+    // -----------------------------------------
+    const hcgForm = root.getElementById('hcgForm');
+    const date1Input = root.getElementById('date1');
+    const date2Input = root.getElementById('date2');
+    const hcg1Input = root.getElementById('hcg1');
+    const hcg2Input = root.getElementById('hcg2');
+    const hcgError = root.getElementById('hcgError');
+    const resultSection = root.getElementById('resultSection');
+    const resultGroupCard = root.getElementById('resultGroupCard');
+
+    const rate48HeroVal = root.getElementById('rate48HeroVal');
+    const doublingTimeVal = root.getElementById('doublingTimeVal');
+    const doublingSubVal = root.getElementById('doublingSubVal');
+    const summaryHcg1 = root.getElementById('summaryHcg1');
+    const summaryHcg2 = root.getElementById('summaryHcg2');
+    const summaryInterval = root.getElementById('summaryInterval');
+    const gaugeFill = root.getElementById('gaugeFill');
+    const gaugeLabel = root.getElementById('gaugeLabel');
+    const gaugeDesc = root.getElementById('gaugeDesc');
+    const barVal1 = root.getElementById('barVal1');
+    const barVal2 = root.getElementById('barVal2');
+    const barFill1 = root.getElementById('barFill1');
+    const barFill2 = root.getElementById('barFill2');
+    const rowNiceGood = root.getElementById('rowNiceGood');
+    const rowNiceMid = root.getElementById('rowNiceMid');
+    const rowNiceLow = root.getElementById('rowNiceLow');
+    const safetyMainText = root.getElementById('safetyMainText');
+
+    function setRowHighlight(level) {
+      rowNiceGood.className = level === 'good'
+        ? 'grid grid-cols-12 gap-2 py-3 px-2 -mx-2 bg-[#FFF3EE]'
+        : 'grid grid-cols-12 gap-2 py-3 px-2 -mx-2';
+      rowNiceMid.className = level === 'mid'
+        ? 'grid grid-cols-12 gap-2 py-3 px-2 -mx-2 bg-[#FFF3EE]'
+        : 'grid grid-cols-12 gap-2 py-3 px-2 -mx-2';
+      rowNiceLow.className = level === 'low'
+        ? 'grid grid-cols-12 gap-2 py-3 px-2 -mx-2 bg-[#FFF3EE]'
+        : 'grid grid-cols-12 gap-2 py-3 px-2 -mx-2';
+    }
+
+    function calculateHcg() {
+      const d1 = parseDateUTC(date1Input.value);
+      const d2 = parseDateUTC(date2Input.value);
+      const v1 = parseFloat(hcg1Input.value);
+      const v2 = parseFloat(hcg2Input.value);
+
+      if (Number.isNaN(d1) || Number.isNaN(d2)) {
+        hcgError.textContent = '1차와 2차 검사 날짜를 모두 선택해 주세요.';
+        hcgError.classList.remove('hidden');
+        return;
+      }
+
+      const diffHours = (d2 - d1) / (1000 * 60 * 60);
+      if (diffHours <= 0) {
+        hcgError.textContent = '2차 검사 날짜는 1차 검사 날짜보다 늦어야 합니다.';
+        hcgError.classList.remove('hidden');
+        return;
+      }
+
+      if (!Number.isFinite(v1) || v1 <= 0 || !Number.isFinite(v2) || v2 <= 0) {
+        hcgError.textContent = 'hCG 수치는 0보다 큰 숫자로 입력해 주세요.';
+        hcgError.classList.remove('hidden');
+        return;
+      }
+
+      hcgError.classList.add('hidden');
+
+      const ratio = v2 / v1;
+      const rate48 = (Math.pow(ratio, 48 / diffHours) - 1) * 100;
+      if(!Number.isFinite(rate48)){hcgError.textContent='검사 수치와 날짜를 다시 확인해 주세요.';hcgError.classList.remove('hidden');return}
+      const formattedRate48 = `${rate48 >= 0 ? '+' : ''}${rate48.toFixed(1)}%`;
+
+      rate48HeroVal.textContent = formattedRate48;
+
+      if (v2 > v1) {
+        const dtHours = (diffHours * Math.LN2) / Math.log(ratio);
+        doublingTimeVal.textContent = `${dtHours.toFixed(1)}h`;
+        doublingSubVal.innerHTML = `약 <strong class="font-bold text-[#111827]">${dtHours.toFixed(1)}시간</strong>마다 2배`;
+      } else if (v2 === v1) {
+        doublingTimeVal.textContent = '정체';
+        doublingSubVal.textContent = '수치 변화 없음';
+      } else {
+        doublingTimeVal.textContent = '하락';
+        doublingSubVal.textContent = '1차 대비 수치 감소';
+      }
+
+      summaryHcg1.textContent = v1.toLocaleString('ko-KR');
+      summaryHcg2.textContent = v2.toLocaleString('ko-KR');
+      summaryInterval.textContent = `${Math.floor(diffHours / 24)}일 ${Math.round(diffHours % 24)}시간`;
+
+      const clampedPct = Math.max(0, Math.min(100, (rate48 / 150) * 100));
+      gaugeFill.style.width = `${rate48 > 0 ? Math.max(14, clampedPct) : 0}%`;
+      gaugeLabel.textContent = formattedRate48;
+
+      if (rate48 > 63) {
+        gaugeFill.className = 'h-full rounded-full bg-[#FF5A1F] transition-all duration-300';
+        gaugeLabel.className = 'absolute inset-0 flex items-center justify-center text-[12px] font-bold text-white tabular-nums';
+        setRowHighlight('good');
+      } else if (rate48 >= 35) {
+        gaugeFill.className = 'h-full rounded-full bg-[#4B5563] transition-all duration-300';
+        gaugeLabel.className = 'absolute inset-0 flex items-center justify-center text-[12px] font-bold text-white tabular-nums';
+        setRowHighlight('mid');
+      } else {
+        gaugeFill.className = 'h-full rounded-full bg-[#111827] transition-all duration-300';
+        gaugeLabel.className = `absolute inset-0 flex items-center justify-center text-[12px] font-bold tabular-nums ${rate48 <= 18 ? 'text-[#111827]' : 'text-white'}`;
+        setRowHighlight('low');
+      }
+
+      gaugeDesc.textContent='두 검사 사이의 변화율이 일정하다고 가정해 48시간으로 환산했어요. 임신 위치나 경과는 이 수치만으로 판단할 수 없어요.'
+      safetyMainText.textContent='임신 위치가 아직 확인되지 않았다면 검사 간격과 실제 수치 변화를 의료진과 확인하세요. 심한 복통이나 출혈, 어지럼이 있으면 즉시 진료를 받으세요.'
+      barVal1.textContent = `${v1.toLocaleString('ko-KR')} mIU/mL`;
+      barVal2.textContent = `${v2.toLocaleString('ko-KR')} mIU/mL`;
+      const maxVal = Math.max(v1, v2, 1);
+      barFill1.style.width = `${Math.max(6, (v1 / maxVal) * 100)}%`;
+      barFill2.style.width = `${Math.max(6, (v2 / maxVal) * 100)}%`;
+
+      resultSection.classList.remove('hidden');requestAnimationFrame(updateHcgRefState);
+      resultGroupCard.classList.remove('animate-result');
+      void resultGroupCard.offsetWidth;
+      resultGroupCard.classList.add('animate-result');
+      resultSection.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    hcgForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calculateHcg();
+    });
+
+    // -----------------------------------------
+    // 탭 2: 출산일 계산기
+    // -----------------------------------------
+    const dueForm = root.getElementById('dueForm');
+    const dueBasis = root.getElementById('dueBasis');
+    const dueBaseDate = root.getElementById('dueBaseDate');
+    const dueError = root.getElementById('dueError');
+    const dueDateResultSection = root.getElementById('dueDateResultSection');
+    const dueHeroCard = root.getElementById('dueHeroCard');
+    const dueDateText = root.getElementById('dueDateText');
+    const dueDDayBadge = root.getElementById('dueDDayBadge');
+    const currentWeekText = root.getElementById('currentWeekText');
+    const milestoneList = root.getElementById('milestoneList');
+
+    const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+    function calculateDueDate() {
+      const baseMs = parseDateUTC(dueBaseDate.value);
+      const addDays = Number(dueBasis.value);
+
+      if (Number.isNaN(baseMs)) {
+        dueError.textContent = '기준 날짜를 선택해 주세요.';
+        dueError.classList.remove('hidden');
+        return;
+      }
+
+      dueError.classList.add('hidden');
+
+      const eddMs = baseMs + addDays * MS_PER_DAY;
+      const lmpEquivalentMs = eddMs - 280 * MS_PER_DAY;
+
+      const now = new Date();
+      const todayMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const daysLeft = Math.round((eddMs - todayMs) / MS_PER_DAY);
+      const gestationalDays = Math.round((todayMs - lmpEquivalentMs) / MS_PER_DAY);
+
+      dueDateText.textContent = formatKoreanDate(eddMs, true);
+      if (daysLeft > 0) {
+        dueDDayBadge.textContent = `D-${daysLeft}`;
+      } else if (daysLeft === 0) {
+        dueDDayBadge.textContent = 'D-Day';
+      } else {
+        dueDDayBadge.textContent = `D+${Math.abs(daysLeft)}`;
+      }
+
+      if (gestationalDays >= 0) {
+        currentWeekText.textContent = `${Math.floor(gestationalDays / 7)}주 ${gestationalDays % 7}일`;
+      } else {
+        currentWeekText.textContent = '기준일 이전';
+      }
+
+      const milestones = [
+        { week: 12, label: '12주 (초기 정밀·목투명대)' },
+        { week: 20, label: '20주 (중기 정밀 초음파)' },
+        { week: 28, label: '28주 (후기 시작 · 임당 검사)' },
+        { week: 37, label: '37주 (만삭 진입)' },
+        { week: 40, label: '40주 (출산 예정일)' },
+      ];
+
+      milestoneList.innerHTML = milestones.map((item) => {
+        const dateMs = lmpEquivalentMs + item.week * 7 * MS_PER_DAY;
+        const isPast = gestationalDays >= item.week * 7;
+        return `
+          <li class="flex items-center justify-between py-3 gap-2">
+            <span class="${isPast ? 'text-[#9CA3AF]' : 'text-[#111827] font-medium'}">${item.label}</span>
+            <span class="tabular-nums text-[12.5px] ${item.week === 40 ? 'text-[#FF5A1F] font-bold' : isPast ? 'text-[#9CA3AF]' : 'text-[#6B7280]'}">
+              ${formatKoreanDate(dateMs, false)}
+            </span>
+          </li>
+        `;
+      }).join('');
+
+      dueDateResultSection.classList.remove('hidden');
+      dueHeroCard.classList.remove('animate-result');
+      void dueHeroCard.offsetWidth;
+      dueHeroCard.classList.add('animate-result');
+      dueDateResultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    dueForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calculateDueDate();
+    });
+
+    // -----------------------------------------
+    // 3일·5일 배아 +일수 계산법 안내 팝업 모달
+    // -----------------------------------------
+    const btnEmbryoInfo = root.getElementById('btnEmbryoInfo');
+    const embryoInfoModal = root.getElementById('embryoInfoModal');
+    const btnCloseEmbryoModal = root.getElementById('btnCloseEmbryoModal');
+
+    function openEmbryoModal() {
+      embryoInfoModal.classList.remove('hidden');
+    }
+
+    function closeEmbryoModal() {
+      embryoInfoModal.classList.add('hidden');
+    }
+
+    btnEmbryoInfo.addEventListener('click', openEmbryoModal);
+    btnCloseEmbryoModal.addEventListener('click', closeEmbryoModal);
+    embryoInfoModal.addEventListener('click', (e) => {
+      if (e.target === embryoInfoModal) closeEmbryoModal();
+    });
+
+    // -----------------------------------------
+    // 출산일 계산기 기준 날짜 안내 팝업 모달
+    // -----------------------------------------
+    const btnDueInfo = root.getElementById('btnDueInfo');
+    const dueInfoModal = root.getElementById('dueInfoModal');
+    const btnCloseDueModal = root.getElementById('btnCloseDueModal');
+
+    btnDueInfo.addEventListener('click', () => dueInfoModal.classList.remove('hidden'));
+    btnCloseDueModal.addEventListener('click', () => dueInfoModal.classList.add('hidden'));
+    dueInfoModal.addEventListener('click', (e) => {
+      if (e.target === dueInfoModal) dueInfoModal.classList.add('hidden');
+    });
+
+    // -----------------------------------------
+    // 주수별 혈중 hCG 참고 범위 접힘/펼침 (기본 4주 6일)
+    // -----------------------------------------
+    const hcgRefWrapper = root.getElementById('hcgRefWrapper');
+    const hcgRefTable = root.getElementById('hcgRefTable');
+    const rowWeek4d6 = root.getElementById('rowWeek4d6');
+    const hcgRefFade = root.getElementById('hcgRefFade');
+    const btnToggleHcgRef = root.getElementById('btnToggleHcgRef');
+    const hcgRefArrow = root.getElementById('hcgRefArrow');
+    let isHcgRefExpanded = false;
+
+    function getCollapsedRefHeight() {
+      const tableRect = hcgRefTable.getBoundingClientRect();
+      const rowRect = rowWeek4d6.getBoundingClientRect();
+      if (tableRect.height === 0 || rowRect.height === 0) return 410;
+      return Math.round(rowRect.bottom - tableRect.top + 32);
+    }
+
+    function updateHcgRefState() {
+      if (isHcgRefExpanded) {
+        hcgRefWrapper.style.maxHeight = `${hcgRefTable.scrollHeight + 8}px`;
+        hcgRefFade.classList.add('opacity-0');
+        hcgRefArrow.classList.add('rotate-180');
+        btnToggleHcgRef.setAttribute('aria-expanded', 'true');
+        btnToggleHcgRef.setAttribute('aria-label', '주수별 참고 범위 접기');
+      } else {
+        hcgRefWrapper.style.maxHeight = `${getCollapsedRefHeight()}px`;
+        hcgRefFade.classList.remove('opacity-0');
+        hcgRefArrow.classList.remove('rotate-180');
+        btnToggleHcgRef.setAttribute('aria-expanded', 'false');
+        btnToggleHcgRef.setAttribute('aria-label', '주수별 참고 범위 더 보기');
+      }
+    }
+
+    btnToggleHcgRef.addEventListener('click', () => {
+      isHcgRefExpanded = !isHcgRefExpanded;
+      updateHcgRefState();
+    });
+
+    window.addEventListener('resize', () => {
+      if (isHcgRefExpanded) {
+        hcgRefWrapper.style.maxHeight = `${hcgRefTable.scrollHeight + 8}px`;
+      } else {
+        hcgRefWrapper.style.maxHeight = `${getCollapsedRefHeight()}px`;
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hcgRefWrapper.style.maxHeight = `${getCollapsedRefHeight()}px`;
+    });
+ const interval=root.getElementById('interval')
+ const day=86400000
+ function applyDays(){
+   if(!interval.value||!interval.validity.valid){date2Input.value='';return}
+   const ms=interval.valueAsNumber*day
+   if(date1Input.value)date2Input.valueAsNumber=date1Input.valueAsNumber+ms
+   else if(date2Input.value)date1Input.valueAsNumber=date2Input.valueAsNumber-ms
  }
- function setBasis(stage){
-  basis=stage
-  panel.querySelectorAll('[data-base]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.base)===stage))
-  const label=stage?'이식':'배란'
-  dpo.innerHTML=`<option value="">${label} 후 경과일 선택</option>`+Array.from({length:stage?34:29},(_,i)=>`<option value="${i}">${label} 후 ${i}일</option>`).join('')
-  drawTable(stage||5)
- }
- panel.querySelectorAll('[data-days]').forEach(el=>el.onclick=()=>drawTable(+el.dataset.days))
- panel.querySelectorAll('[data-base]').forEach(el=>el.onclick=()=>{if(+el.dataset.base!==basis){setBasis(+el.dataset.base);update()}})
- dpo.onchange=()=>drawTable(basis||tableBasis)
- setBasis(5)
- const presets=panel.querySelectorAll('[data-interval]')
- function update(){
-  result.hidden=true
-  result.replaceChildren()
-  error.hidden=true
-  presets.forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.interval)===hours.valueAsNumber))
- }
- presets.forEach(btn=>btn.onclick=()=>{hours.value=btn.dataset.interval;update()})
- form.oninput=e=>{if(e.target!==week)update()}
- week.onchange=()=>panel.querySelectorAll('.hcBody>table:last-of-type tbody tr').forEach((row,i)=>row.classList.toggle('hcSelected',i===(+week.value>=9?5:+week.value>=7?4:+week.value-3)))
- form.onreset=()=>requestAnimationFrame(()=>{setBasis(5);update();week.onchange();find('#hcFirst').focus()})
- const fmt=n=>n.toLocaleString('ko-KR',{maximumSignificantDigits:8})
- // BabyMed hCG Levels Chart and Calculator, DPO 14–28. Max is only available through day 24.
- const ovulationSeries=[
-  ['최대','#416bea',[119,147,223,429,758,1200,2250,4250,6000,8000,10000]],
-  ['평균','#e44938',[48,59,95,132,292,303,522,1061,1600,2034,2637,3500,4500,6000,8000]],
-  ['최소','#ef9909',[17,17,33,60,70,111,125,324,350,506,540,750,1250,1750,2250]]
- ]
- function chart(a,b,h,start){
-  const compare=start!==null
-  const origin=basis?firstDay(basis):14
-  const series=basis?['95백분위','중앙값','5백분위'].map((name,i)=>[name,ovulationSeries[i][1],transfer.map(row=>row[2-i])]):ovulationSeries
-  const end=compare?start+h/24:h
-  const from=compare?Math.min(start,origin):0,to=compare?Math.max(end,origin+(basis?24:14)):end
-  const low=Math.min(a,b,compare?10:Infinity),high=Math.max(a,b,compare?(basis?131496:10000):0)
-  const bottom=Math.floor(Math.log10(low)),top=Math.max(bottom+1,Math.ceil(Math.log10(high)))
-  const left=62,right=343
-  const x=v=>left+(v-from)/(to-from)*(right-left)
-  const y=v=>20+177*(top-Math.log10(v))/(top-bottom)
-  const marks=[]
-  for(let i=bottom;i<=top;i+=Math.ceil((top-bottom)/5))marks.push(i)
-  if(marks.at(-1)!==top)marks.push(top)
-  const tick=v=>Math.abs(v)>=1e6||Math.abs(v)<.01&&v!==0?v.toExponential(1):fmt(+v.toFixed(2))
-  const days=compare?Array.from({length:7},(_,i)=>Math.round(from+(to-from)*i/6)):[0,h/4,h/2,h*.75,h]
-  const green='#078567'
-  const key=(name,color)=>`<span style="--ink:${color}">${name}</span>`
-  const points=[[compare?start:0,a],[end,b]]
-  return `<div class="hcPlot"><b>hCG 변화 그래프</b><small>mIU/mL · 로그 눈금</small>
-   <div class="hcLegend">${compare?series.map(([n,c])=>key(n,c)).join(''):''}${key('내 수치',green)}</div>
-   <svg viewBox="0 0 366 248" role="img" aria-label="1차 ${fmt(a)}, ${fmt(h)}시간 뒤 2차 ${fmt(b)} mIU/mL">
-   ${marks.map(i=>{const pos=20+177*(top-i)/(top-bottom);return `<path d="M${left} ${pos}H${right}" stroke="#e3e7ec"/><text x="54" y="${pos+4}" text-anchor="end">${i>5||i< -2?'10^'+i:fmt(10**i)}</text>`}).join('')}
-   ${days.map(v=>`<text x="${x(v)}" y="217" text-anchor="middle">${tick(v)}</text>`).join('')}
-   <text x="202" y="241" text-anchor="middle">${compare?(basis?basis+'일 배아 이식 후 (일)':'배란 후 경과일 (일)'):'첫 채혈 후 경과 시간 (시간)'}</text>
-   ${compare?series.map(([n,c,vals])=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${vals.map((v,i)=>x(origin+i)+','+y(v)).join(' ')}"><title>${n}</title></polyline>`).join(''):''}
-   <path d="M${x(points[0][0])} ${y(a)} L${x(end)} ${y(b)}" stroke="${green}" stroke-width="3"/>
-   ${points.map(([d,v])=>`<circle cx="${x(d)}" cy="${y(v)}" r="5" stroke="white" stroke-width="1.5" fill="${green}"><title>${fmt(v)} mIU/mL</title></circle>`).join('')}</svg>
-   <p>${compare?basis?'이식 후 일자별 참고선은 아래 Hofer 연구 표와 같은 값이에요. 초록색 점은 두 번의 실제 측정값이에요.':'BabyMed의 배란 후 14~28일 참고값이에요. 최대값은 24일까지만 제공돼요. 그래프의 선은 정상 여부를 판정하는 기준이 아니에요.':'1차 채혈일에서 이식 또는 배란 후 경과일을 선택하면 참고선과 비교할 수 있어요.'}</p></div>`
- }
- const rate=n=>(n>0?'+':'')+n.toFixed(1)+'%'
- form.onsubmit=e=>{
-  e.preventDefault()
-  update()
-  const inputs=[find('#hcFirst'),find('#hcSecond'),hours]
-  const invalid=inputs.find(el=>!(el.valueAsNumber>0))
-  const fail=(msg,el)=>{error.textContent=msg;error.hidden=false;el.focus()}
-  if(invalid)return fail(invalid===hours?'채혈 간격을 0시간보다 길게 입력해 주세요.':'두 검사 수치를 모두 0보다 크게 입력해 주세요.',invalid)
-  const [a,b,h]=inputs.map(el=>el.valueAsNumber)
-  const k=Math.log(b/a)/h
-  const day=Math.expm1(24*k)*100,two=Math.expm1(48*k)*100,doubling=Math.LN2/k
-  if(![day,two,k].every(Number.isFinite)||(b>a&&!Number.isFinite(doubling)))return fail('수치와 채혈 간격의 단위를 다시 확인해 주세요.',hours)
-  const total=(b-a)/a*100,projected=a*Math.exp(48*k)
-  if(![total,projected].every(Number.isFinite))return fail('입력한 수치와 채혈 간격을 다시 확인해 주세요.',hours)
-  const duration=n=>n>=24?Math.floor(n/24)+'일 '+fmt(+(n%24).toFixed(2))+'시간':''
-  const dt=b>a?doubling.toFixed(2)+'시간':b===a?'변화 없음':'수치 감소'
-  const row=(name,value,hint='')=>`<tr><th scope="row">${name}</th><td>${value}${hint?'<small>'+hint+'</small>':''}</td></tr>`
-  result.innerHTML=`<small>예상 배가 시간</small><strong>${dt}</strong>
-  <p>${b>a?'같은 속도로 증가할 때 수치가 두 배가 되는 데 걸리는 시간이에요.':'수치가 오르지 않아 배가 시간을 계산할 수 없어요. 의료진과 결과를 확인해 주세요.'}</p>
-  <table aria-label="hCG 변화 요약"><tbody>
-  ${row('실제 측정값',fmt(a)+' → '+fmt(b)+' mIU/mL',fmt(h)+'시간 간격')}
-  ${row('총 변화량',(b>a?'+':'')+fmt(b-a)+' mIU/mL',rate(total))}
-  ${row('배가 시간',dt,b>a?duration(+doubling.toFixed(2)):'')}
-  ${row('24시간 변화율',rate(day),h===24?'실측':'환산')}
-  ${row('48시간 수치',fmt(+projected.toFixed(2))+' mIU/mL',(h===48?'실측':'환산')+' · '+rate(two))}
-  </tbody></table>
-  <p>환산값은 두 검사 사이의 변화 속도가 일정하다고 가정한 계산값이에요. 실제 검사 결과와 다를 수 있어요.</p>
-  ${chart(a,b,h,dpo.value===''?null:Number(dpo.value))}`
-  result.hidden=false
-  result.focus({preventScroll:true})
-  result.scrollIntoView({block:'start'})
- }
+ interval.max='36500'
+ interval.addEventListener('input',applyDays)
+ for(const field of [date1Input,date2Input])field.addEventListener('input',()=>{
+   if(!field.value){interval.value='';return}
+   if(!date1Input.value||!date2Input.value){if(interval.value)applyDays();return}
+   const n=(date2Input.valueAsNumber-date1Input.valueAsNumber)/day
+   interval.value=n>0?n:''
+ })
+ hcgForm.addEventListener('input',()=>{resultSection.classList.add('hidden');hcgError.classList.add('hidden')})
+ dueForm.addEventListener('input',()=>dueDateResultSection.classList.add('hidden'))
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEmbryoModal();dueInfoModal.classList.add('hidden')}})
+
 })()
 
 ;(()=>{
 const stories=[
-['난자 채취부터 배양 4일째까지, 배아는 어떻게 자랄까요?','난자 채취|수정 확인|배아 배양','채취한 난자 수와 정상 수정이 확인된 수는 다를 수 있어요.','배양 중에는 매일 등급을 매기거나 결과를 알려주지 않는 날도 있어요.',
+['난자 채취부터 배양 5일째까지, 배아는 어떻게 자랄까요?','난자 채취|수정 확인|배아 배양','채취한 난자 수와 정상 수정이 확인된 수는 다를 수 있어요.','배양 중에는 매일 등급을 매기거나 결과를 알려주지 않는 날도 있어요.',
 '“어제 들은 숫자보다 줄었는데, 무슨 일이 있었을까요?” 병원에서 전화를 받으면 두 숫자부터 비교하게 돼요. 영국 케임브리지 IVF의 안내를 따라 연구실에서 어떤 사실을 새로 확인했는지 살펴볼게요.',
 '#채취 당일에 알 수 있는 것','연구실은 난포에서 얻은 액체 속에서 난자를 찾아요. 이때 알려주는 첫 숫자가 채취한 난자 수예요.',
 '일반 체외수정에서는 배양 접시 안에서 난자와 정자가 만나도록 해요. 미세수정(ICSI)은 성숙한 난자에 정자 한 개를 직접 넣는 방식이에요. 그래서 아직 성숙하지 않은 난자는 미세수정 대상에서 빠질 수 있어요.',
@@ -7210,7 +7417,11 @@ const stories=[
 '#2일째, 배양기 안에서 세포가 나뉘어요','한 개였던 세포가 둘로, 다시 넷으로 나뉘어요. 이 센터에서는 특별한 이유가 없으면 이날 현미경으로 관찰하기 위해 배아를 꺼내지 않아요. 배양기 안에서 계속 자라도록 두는 거예요.',
 '#3일째, 같은 날에도 서로 다른 모습','보통 여덟 개 안팎의 세포가 보이는 시기예요. 연구실은 배아마다 발달 상태를 살펴 등급을 매겨요. 같은 날 수정된 배아도 자라는 속도가 달라 여러 등급을 안내받을 수 있어요.',
 '#4일째, 세포의 경계가 흐려져요','따로 보이던 세포들이 산딸기 한 알처럼 촘촘하게 모여요. 이 단계의 배아를 상실배라고 해요. 이어서 안쪽에 작은 공간이 생기고 액체가 차기 시작해요.',
-'이처럼 모양이 빠르게 바뀌는 동안에는 등급을 매기기 어려워 이 센터는 4일째 평가를 쉬어요. 다음 안내일을 미리 확인하고 예정된 연락이 오지 않으면 병원에 문의해 보세요.'],
+'이처럼 모양이 빠르게 바뀌는 동안에는 등급을 매기기 어려워 이 센터는 4일째 평가를 쉬어요. 다음 안내일을 미리 확인하고 예정된 연락이 오지 않으면 병원에 문의해 보세요.',
+'#5일째, 배반포의 안쪽과 바깥쪽이 구별돼요',
+'일부 배아는 5일째에 배반포로 자라요. 액체가 찬 공간이 커지면서 한쪽에 모인 세포 덩어리와 바깥을 감싸는 세포층이 구별돼요. 안쪽 세포는 태아로 자라고, 바깥 세포층은 태반을 만드는 데 참여해요.',
+'배반포는 자라면서 자신을 감싼 얇은 막인 투명대를 벗어나요. 이 과정을 부화라고 해요. 부화한 배반포는 자궁내막에 착상할 수 있어요.',
+'배아마다 발달 속도가 달라요. 5일째에 아직 배반포가 되지 않은 배아는 6일째에 다시 살펴보기도 해요.'],
 null,
 ['5일째에 동결하지 않은 배아, 왜 하루 더 지켜볼까요?','배반포|유리화 동결|배아 배양','배아마다 배반포에 도달하는 시점이 달라요.','일부 배아는 6일째 다시 평가할 수 있어요.',
 '배양 5일째, 배아 세 개 중 두 개를 동결하고 한 개는 하루 더 지켜보는 경우가 있어요. 남은 배아는 아직 동결 기준에 이르지 않았지만, 하루 더 자라면서 기준을 충족할 수 있어요. 그래서 6일째에 상태를 다시 보고 동결할지 결정해요.',
@@ -7232,10 +7443,11 @@ stories.push(['PGT, 착상 전 유전검사에 대해 궁금해요!','착상 전
 '나이 때문에 고민이 되거나 착상 실패나 유산을 반복해서 겪었다면, 지금까지의 시술 경험과 배아 수를 바탕으로 어떤 도움을 기대할 수 있을지 의료진과 상의해 보세요.',
 '#검사 전에 알아둘 세 가지','@limits',
 '#비용은 어떻게 확인하나요?',
-'병원마다 검사비를 계산하는 방식이 달라요. “배아를 한 개 검사할 때와 세 개 검사할 때 총비용이 각각 얼마인가요? 냉동비와 보관료도 포함되나요?”라고 물어보면 실제 부담할 금액을 가늠하기 쉬워요.'])
+'병원마다 검사비를 계산하는 방식이 달라요. 상담할 때 다음 세 가지를 물어보세요.',
+['배아 한 개를 검사할 때 총비용은 얼마인가요?', '세 개를 검사하면 총비용이 얼마로 달라지나요?', '배아 냉동비와 보관료도 포함되나요?']])
 const cover=n=>n===3?'background:#c6d6fc url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDI9Ii40NSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4ZWI1ZmYiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzQ0N2FmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0NDhjNiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgyPSIuMyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNGYxZmYiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InJvc2UiIHgyPSIuNDUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZjOWM2Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZmOGVhOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YxNWM4YSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xhc3MiIGN4PSIuMzIiIGN5PSIuMjgiIHI9Ii44Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iI2UyZWJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JjY2JmOCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMjJRMi0yIDE5IDBRMiAyIDAgMjJRLTIgMi0xOSAwUS0yLTIgMC0yMiIgZmlsbD0id2hpdGUiLz4KPC9kZWZzPgo8cGF0aCBmaWxsPSIjYzZkNmZjIiBkPSJNMCAwaDgwMHY0MDBIMHoiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjAgMzApIHNjYWxlKC44NSkiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xMSAzNTkgMjAwKSI+CjxyZWN0IHg9IjI2MiIgeT0iNjgiIHdpZHRoPSIyMjAiIGhlaWdodD0iMjgxIiByeD0iMjYiIGZpbGw9IiM5MWFlZjAiIG9wYWNpdHk9Ii41OCIvPgo8cmVjdCB4PSIyNTMiIHk9IjU1IiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjI4MSIgcng9IjI2IiBmaWxsPSJ1cmwoI3BhcGVyKSIvPgo8cmVjdCB4PSIzMTEiIHk9IjQxIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjM4IiByeD0iMTMiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHBhdGggc3Ryb2tlPSIjYjZjY2ZmIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0yODkgMTE0aDUxTTI4OSAxNDRoMTIwTTI4OSAyNThoMTEzTTI4OSAyODdoNjgiLz4KPGcgZmlsbD0idXJsKCNibHVlKSI+PHJlY3QgeD0iMjg1IiB5PSIyMDMiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyOCIgcng9IjciLz48cmVjdCB4PSIzMDkiIHk9IjE4MCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjUxIiByeD0iNyIvPjxyZWN0IHg9IjMzMyIgeT0iMTkxIiB3aWR0aD0iMTQiIGhlaWdodD0iNDAiIHJ4PSI3Ii8+PC9nPjwvZz4KPGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTUxMyAyNjFsNzAgNzAiIHN0cm9rZT0iIzI1M2ZiYyIgc3Ryb2tlLXdpZHRoPSIzNyIvPgo8cGF0aCBkPSJNNTE2IDI1Nmw3MCA3MCIgc3Ryb2tlPSJ1cmwoI2JsdWUpIiBzdHJva2Utd2lkdGg9IjI5Ii8+CjxjaXJjbGUgY3g9IjQ1MSIgY3k9IjE4OCIgcj0iMTA4IiBmaWxsPSJ1cmwoI2dsYXNzKSIgc3Ryb2tlPSJ1cmwoI2JsdWUpIiBzdHJva2Utd2lkdGg9IjE5Ii8+CjxjaXJjbGUgY3g9IjQ1MSIgY3k9IjE4OCIgcj0iOTYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDIyIDQ1MSAxODgpIj4KPHBhdGggZD0iTTQyMiAxNDJoNThtLTQ4IDIxaDM4bS0zOCA1MWgzOG0tNDggMjFoNTgiIHN0cm9rZT0iI2E2YmRmYSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CjxwYXRoIGQ9Ik00MTQgMTI2YzAgNjYgNzQgNTggNzQgMTI0IiBzdHJva2U9InVybCgjcm9zZSkiIHN0cm9rZS13aWR0aD0iMjEiLz4KPHBhdGggZD0iTTQ4OCAxMjZjMCA2Ni03NCA1OC03NCAxMjQiIHN0cm9rZT0idXJsKCNibHVlKSIgc3Ryb2tlLXdpZHRoPSIyMSIvPjwvZz4KPHBhdGggZD0iTTM3NSAxNDdxMTMtMjQgMzUtMzIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iOSIvPjwvZz4KPHVzZSBocmVmPSIjc3BhcmsiIHg9IjU2OSIgeT0iNzkiLz48dXNlIGhyZWY9IiNzcGFyayIgeD0iMjE0IiB5PSIyNDYiLz48Y2lyY2xlIGN4PSI1ODkiIGN5PSIxMDkiIHI9IjYiIGZpbGw9IndoaXRlIi8+PC9nPjwvc3ZnPgo=) center/cover no-repeat':'background-position:center '+50*n+'%'
 const pgtSources=[["한화손해보험 · PGT 안내", "https://www.hwgi.kr/guide/pgt-test"], ["영국 HFEA · 유전질환 검사", "https://www.hfea.gov.uk/treatments/embryo-testing-and-treatments-for-disease/pre-implantation-genetic-testing-for-monogenic-disorders-pgt-m-and-pre-implantation-genetic-testing-for-chromosomal-structural-rearrangements-pgt-sr/"], ["미국 ASRM · PGT-A의 효과", "https://www.asrm.org/practice-guidance/practice-committee-documents/the-use-of-preimplantation-genetic-testing-for-aneuploidy-a-committee-opinion-2024/"]]
-const briefs=['난자 채취부터 배양 4일째까지의 변화를 살펴봐요.',null,'배아마다 동결 시기가 다른 이유를 알아봐요.','PGT 세 종류의 차이와 검사 한계를 정리했어요.']
+const briefs=['난자 채취부터 배양 5일째까지의 변화를 살펴봐요.',null,'배아마다 동결 시기가 다른 이유를 알아봐요.','PGT 세 종류의 차이와 검사 한계를 정리했어요.']
 const categoryFor=n=>['시험관','','배아/이식','PGT-M'][n]
 const tablePGT=`<table class="guideMatrix" aria-label="착상 전 유전검사 종류별 비교"><thead><tr><th>검사</th><th>확인하는 것</th><th>상담할 때</th></tr></thead><tbody>
 <tr><th scope="row">PGT-A</th><td>염색체 수가 많거나 적은지</td><td>나이와 이식 경험을 고려해 배아 선택에 도움이 될지 물어봐요.</td></tr>
@@ -7250,9 +7462,9 @@ const limits=`<ol class="guideLimits">
 const guideLinks=(n)=>{
  const links=n===3?pgtSources:[['케임브리지 IVF · 배아 발달 과정','https://www.cambridge-ivf.nhs.uk/your-journey/what-happens-in-the-lab/']]
  const control=links.length>1?'<button type="button" class="sourceToggle" aria-expanded="false">더보기</button>':''
- return '<section class="guideSources"><div class="sourceHead"><b>참고자료</b>'+control+'</div>'+links.map(([name,url],index)=>`<div${index?" hidden":""}><span>${name}</span><a href="${url}" target="_blank" rel="noopener" aria-label="${name} 바로가기">바로가기 ↗</a></div>`).join('')+'</section>'
+ return '<section class="guideSources"><div class="sourceHead"><b>참고자료</b></div>'+links.map(([name,url],index)=>`<div${index?" hidden":""}><span>${name}</span><a href="${url}" target="_blank" rel="noopener" aria-label="${name} 바로가기">바로가기 ↗</a></div>`).join('')+control+'</section>'
 }
-const block=x=>x==='@table'?tablePGT:x==='@limits'?limits:x.startsWith('#')?'<h2>'+x.slice(1)+'</h2>':'<p>'+x+'</p>'
+const block=x=>Array.isArray(x)?'<ul class="storyPoints">'+x.map(item=>'<li>'+item+'</li>').join('')+'</ul>':x==='@table'?tablePGT:x==='@limits'?limits:x.startsWith('#')?'<h2>'+x.slice(1)+'</h2>':'<p>'+x+'</p>'
 const dates=['2026-12-28',null,'2026-12-28','2026-12-28']
 const newest=stories.map((story,i)=>({story,i,date:dates[i]})).filter(row=>row.story)
  .sort((a,b)=>b.date.localeCompare(a.date)||b.i-a.i)
@@ -7283,7 +7495,7 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
   const tag=new URLSearchParams(location.search).get('tag')
   const filtered=tag?newest.filter(({story})=>story[1].split('|').includes(tag)):newest
   const tagQuery=tag?'&tag='+encodeURIComponent(tag):''
-  const limit=6
+  const limit=12
   const pages=Math.max(1,Math.ceil(filtered.length/limit))
   const requested=Number(new URLSearchParams(location.search).get('page'))
   const current=Number.isInteger(requested)?Math.min(pages,Math.max(1,requested)):1
@@ -7306,7 +7518,7 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
     <h2>${name}</h2><p class="labExcerpt">${briefs[i]}</p><time datetime="${date}">${date.replaceAll('-','. ')}</time></div></a>`).join('')}${pager}`
   return
  }
- box.innerHTML=`<div class="labStory"><strong>${i===3?'자주 묻는 질문 시리즈':'배아연구실의 일주일'}</strong><h1>${title}</h1><div class="labMeta">${dates[i].replaceAll('-','.')}　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${cover(i)}"></div><ul><li>${a}</li><li>${b}</li></ul>${copy.map(block).join('')}<div class="labTags" aria-label="태그">${tags.split('|').map(t=>'<a href="/articles/?tag='+encodeURIComponent(t)+'">'+t+'</a>').join('')}</div>${guideLinks(i)}${rail(true)}</div>`
+ box.innerHTML=`<div class="labStory"><strong>${i===3?'자주 묻는 질문 시리즈':'배아연구실의 일주일'}</strong><h1>${title}</h1><div class="labMeta">${dates[i].replaceAll('-','.')}　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${cover(i)}"></div><ul><li>${a}</li><li>${b}</li></ul>${copy.map(block).join('')}${guideLinks(i)}${rail(true)}</div>`
  const toggle=box.querySelector('.sourceToggle')
  if(toggle)toggle.onclick=()=>{
   const expanded=toggle.getAttribute('aria-expanded')==='true'
