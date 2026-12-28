@@ -2544,11 +2544,11 @@ body #profile .contact .clinicBio.full{display:block}
 .clinicTags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .clinicTags span{font-size:12px;color:#41414a;padding:5px 9px;background:#f4f5f7;border-radius:18px}
 #profile .responses{border:1px solid #e5e6ea;box-shadow:0 1px 4px #0000000a}
-#aid .docToggle{display:flex;padding:3px;background:#f4f5f7;border-radius:10px;margin:10px 0}
-#aid .docToggle button{flex:auto;padding:8px 2px;border:none;border-radius:8px;background:none;color:#636673}
+#aid .docToggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;background:#f4f5f7;border-radius:10px;margin:10px 0}
+#aid .docToggle button{min-width:0;word-break:keep-all;padding:8px 2px;border:none;border-radius:8px;background:none;color:#636673}
 #aid .docToggle button[aria-pressed=true]{background:white;color:#18181b;font-weight:700;box-shadow:0 1px 3px #0001}
 #aid .docGroups{display:block}
-#aid .docGroups .docGroup{padding:14px;border:0;border-radius:12px;background:#f8f9fb}
+#aid .docGroups .docGroup{padding:14px;border:1px solid #e2e4e8;border-radius:12px;background:white}
 #aid .docGroups .docGroup[hidden]{display:none}
 .ieumOptions,#profile .caseFilters details>div,#memo .sortWrap>div{padding:5px!important;background:white!important;border:1px solid #dde1e8!important;border-radius:11px!important;box-shadow:0 8px 24px #18233b19!important}
 .ieumOptions{position:fixed;inset:auto;margin:0;overflow:auto;overscroll-behavior:contain;max-width:96vw}
