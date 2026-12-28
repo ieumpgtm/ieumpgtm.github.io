@@ -3639,6 +3639,9 @@ body main #startPage>h2:has(>a[href="#insight"]){font-size:calc(var(--menu-title
 body dialog.menuDrawer .menuTools svg{color:#535d6b;padding:4px}
 body.reading main #faq>.fqBox{max-width:none;width:100%}
 #faq #hcgCalc{margin:auto;padding:20px 0 44px}
+@media(max-width:820px){
+ body #faq #hcgCalc,body #startPage .shortcuts{width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px)}
+}
 body dialog.picker.calcPicker{width:min(302px,calc(100vw - 28px));padding:16px;border:1px solid #cfd5dc;border-radius:16px;box-shadow:0 10px 34px #1118271a}
 #startPage .hcgPromo small{font-size:clamp(10px,3.2cqw,16px);word-break:keep-all}
 body dialog.picker.calcPicker button{outline:none;-webkit-tap-highlight-color:transparent}
