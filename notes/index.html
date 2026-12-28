@@ -2628,7 +2628,7 @@ body #startPage .startHero span{opacity:1;font-weight:400}
 @media(min-width:821px){
  body #startPage .startHero:before{background-size:auto 100%;mask-image:linear-gradient(90deg,transparent calc(50% - 194px),black calc(50% - 135px),black calc(50% + 135px),transparent calc(50% + 194px))}
  body #startPage .startHero:after{background:linear-gradient(90deg,rgba(0,0,0,.5),#0004 30%,transparent 50%)}
- body #startPage .startHero .heroMark{display:flex}
+
 }
 body #startPage #startClinics button[data-h] .brandTop img.hospitalLogo{height:13.6cqw;max-width:100%;width:auto;margin:0;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
 #profile .hospitalMenu summary{border-radius:999px}
@@ -3277,6 +3277,81 @@ body #startPage .startHero a.studioCta:after{content:"  ›";color:#676f79}
  body #startPage .startHero.flexCopy a.studioCta{font-size:16px;line-height:1.5;padding:11px 21px}
 }
 body dialog.sheet.faqEditor footer button.deleteFaq{color:#b33434;background:#f3f4f6}
+
+@media(min-width:821px){
+ body #startPage .startHero:not(.customArt){background:#d9dade}
+ body #startPage .startHero:not(.customArt)[data-slide="2"]{background:#bedbf1}
+ body #startPage .startHero .notebook,body #startPage .startHero:before,body #startPage .startHero img.studioImage{left:58%!important;width:42%!important;right:0;mask-image:none;background-position:center;background-size:contain}
+ body #startPage .startHero[data-slide="3"]:before,body #startPage .startHero:after{background:none}
+ body #startPage .startHero:not(.customArt) :is(h1,span){color:#191f28!important;text-shadow:none}
+ body #startPage .heroSwitch{left:calc(min(4vw,52px) - 16px);right:auto;top:auto!important;bottom:10%;transform:none}
+ body #startPage .heroSwitch button:before{background:#848a92}
+ body #startPage .heroSwitch button[aria-pressed=true]:before{background:#222}
+}
+.labPic{display:block;aspect-ratio:2;background:url(/lab-wide-v2.png) center top/100.5% 301%;border-radius:0}
+body.adminPage div.ieumStudio .primaryTabs{padding-inline:9px;gap:2px}
+body.adminPage div.ieumStudio .primaryTabs button{font-size:clamp(12px,3.6vw,14px);letter-spacing:-.04em}
+.labPrompt h2{margin:22px 0 10px;font-size:19px}
+.labPrompt .labPic{width:min(100%,420px);margin:15px auto}
+div.ieumStudio .labPrompt button{background:#ff8615;color:white;width:100%;margin:16px 0;border-radius:32px}
+#faq #fqAnswers{scroll-margin-top:160px}
+#faq #fqAnswers [hidden],#faq .fqBox[hidden],#faq .labRefs button[hidden]{display:none!important}
+body main #faq #fqAnswers button.labAll{display:block;width:100%;background:#f4f5f7;color:#191f28;border:0;padding:14px;border-radius:10px;margin:15px 0;font:500 14px P,sans-serif}
+.labRail{margin:34px 0}
+.labRail>div:first-child,.labMeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;font-size:19px}
+#faq :is(.labRail,.labMeta,.labRefs) button{background:none;color:#525968;font:400 14px P,sans-serif;padding:8px 0}
+.labCards{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.labCards.expanded{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,45%),1fr))}
+#faq .labCards a{flex:0 0 min(72%,360px);scroll-snap-align:start;font:500 15px/1.5 P,sans-serif;color:#000;text-decoration:none;word-break:keep-all}
+.labCards em{font:400 21px P,sans-serif;background:none;color:#000}
+.labCards .labPic{margin:8px 0 13px}
+.labCards time{display:block;margin-top:9px;color:#737986;font-size:13px}
+#faq .labStory{max-width:640px;margin:20px auto 60px;word-break:keep-all;color:#20242a}
+#faq .labStory>strong{display:block;margin:34px 0 12px;color:black}
+body main #faq .labStory h1{font:700 27px/1.4 P,sans-serif!important;margin:0 0 10px}
+#faq .labStory .labMeta{font-size:14px;color:#727983}
+.labStory>.labPic{max-width:100%;margin:auto}
+body main #faq .labStory :is(p,ul){font:400 17px/1.83 P,sans-serif;color:#424c58;margin:16px 0}
+body main #faq .labStory ul{padding:0 0 20px 22px;list-style:disc;font-size:15px;border-bottom:1px solid #eee}
+body main #faq .labStory h2{font:650 20px/1.45 P,sans-serif!important;margin:32px 0 14px}
+.labRefs{padding:18px;background:#f5f6f8;border-radius:14px;margin:28px 0}
+.labRefs div{font:400 14px/22px P,sans-serif;margin-top:12px;color:#545d6a;word-break:normal}
+.labRefs:not(.expanded):has(button:not([hidden])) div{max-height:66px;overflow:hidden;mask-image:linear-gradient(black 64%,#0003)}
+.labRefs button{display:block;margin:5px 0 0 auto}
+.labStory mark{display:inline-block;border-radius:24px;padding:7px 10px;margin-right:6px;background:#f0f2f5;color:#303641;font-size:13px}
+
+body main #faq .labRail>div:first-child b{color:#000}
+body main #faq .labRail>div:first-child .labAllLink{text-decoration:none;width:auto;min-width:0;background:none;border:0;padding:8px 0;font:500 13px P,sans-serif;color:#62656b}
+ 
+#faq .labArchive{max-width:720px;margin:16px auto 64px;color:#111}
+#faq .labArchive a{color:inherit;text-decoration:none}
+body main #faq .labArchive h1{font:700 25px/1.35 P,sans-serif!important;margin:22px 0}
+#faq .labEntry{display:block;margin-bottom:clamp(30px,5vw,48px)}
+.labCover{aspect-ratio:5/3;overflow:hidden;border-radius:clamp(14px,4vw,24px)}
+.labCover .labPic{height:100%;width:100%;background-size:120.5% 301%}
+body main #faq .labArchive h2{display:block;color:black;font:600 clamp(16px,2vw,22px)/1.5 P,sans-serif!important;margin:15px 5px 5px;word-break:keep-all}
+#faq .labEntry time{display:block;margin-left:5px;color:#626975;font-size:14px}
+#faq .labEntry:is(:hover,:focus-visible) h2{text-decoration:underline}
+#faq .labPager{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1vw,8px)}
+#faq .labPager>*{display:grid;place-items:center;width:min(11vw,42px);height:min(11vw,42px);border-radius:10px;font:600 16px P,sans-serif;color:#646878}
+#faq .labPager [aria-current]{background:#eff6ff;color:#0b1038}
+#faq .labPager>:is(:first-child,:last-child){font:24px Arial;color:#252a31}
+#faq .labPager [aria-disabled]{opacity:.3}
+
+@media(min-width:821px){
+ body>header nav{position:absolute;inset:0 100px;display:flex;justify-content:center;align-items:center;overflow:visible}
+ body>header nav .inner{width:max-content;justify-content:center}
+ #startPage .shortcuts{justify-content:center}
+}
+body main #startPage #startClinicTitle a,body main #faq .labRail>div:first-child .labAllLink{
+ display:inline-flex;align-items:center;gap:4px;color:#62656b;font:500 13px P,sans-serif;letter-spacing:-.03em
+}
+#startClinicTitle a::after,.labAllLink::after,#faq button.labAll[aria-expanded=false]::after{
+ content:"";display:inline-block;vertical-align:middle;width:6px;height:10px;background:currentColor;clip-path:polygon(0 0,20% 0,100% 50%,20% 100%,0 100%,80% 50%)
+}
+#faq button.labAll::after{margin-left:5px}
+#faq .labCards a{scroll-snap-align:start}
+@media(min-width:821px){#faq .labCards a{flex-basis:calc((100% - 32px)/3)}}
 footer .contactLinks{display:flex;position:relative;align-items:center;justify-content:center;gap:11px;color:#626771;font:500 14px/1.5 P,sans-serif}
 footer .contactLinks button,body footer .contactLinks a{margin:0;padding:0;border:none;background:none;font:inherit;color:inherit;text-decoration:none;cursor:pointer;line-height:36px}
 footer .contactLinks span{color:#c0c3c9;font-weight:400}
@@ -3514,7 +3589,7 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <a href="/support" aria-label="난임부부 지원사업" data-tab="support"><i><svg viewBox="0 0 32 32"><circle cx="18" cy="11" r="10" fill="#ffd263"/><rect x="1" y="8" width="29" height="22" rx="5" fill="#ff9c53"/><rect x="18" y="14" width="14" height="10" rx="4" fill="#ffbe75"/><circle cx="23" cy="19" r="2" fill="white"/></svg></i>지원사업</a>
 <a href="#insight"><i><svg viewBox="0 0 32 32"><path fill="#ac8ae8" d="M6 25C-4 16 2 2 16 2S36 19 24 26Q20 29 12 28L5 31Z"/><path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" d="M16 8v10M16 23v.1"/></svg></i>인사이트</a>
 </div>
-<h2 id="startClinicTitle">진행병원<a href="/hospitals" data-tab="hospitals">전체보기 〉</a></h2>
+<h2 id="startClinicTitle">진행병원<a href="/hospitals" data-tab="hospitals">전체보기</a></h2>
 <div id="startClinics" class="directory" role="group" aria-labelledby="startClinicTitle"></div>
 <h2>인사이트<a href="#insight">더보기 〉</a></h2>
 <div id="startQuestions"></div>
@@ -5778,6 +5853,25 @@ function paint(){
   const label=c===1?'PGT 검사':cats[c]
   return `<section class="faqGroup" style="--topic-ink:${topicColors[c][1]}"><h2><span class="fqBadge" aria-hidden="true" style="background:${topicColors[c][0]};color:var(--topic-ink)">${topicIcon(c,13)}</span>${label}</h2>${rows.join('')}</section>`
  }).join('')||'<p>검색 결과가 없어요. 다른 단어를 입력하거나 전체 질문을 확인해 보세요.</p><button type="button">전체 질문 보기</button>'
+ if(list.length>6&&!q){
+  const rows=[...answers.querySelectorAll('details')]
+  const groups=[...answers.querySelectorAll('.faqGroup')]
+  let expanded=false
+  const full=action('전체보기',()=>{
+   expanded=!expanded
+   draw()
+   if(!expanded)answers.scrollIntoView({block:'start'})
+  })
+  full.className='labAll'
+  answers.append(full)
+  function draw(){
+   rows.forEach((row,j)=>row.hidden=!expanded&&j>=6)
+   groups.forEach(group=>group.hidden=!group.querySelector('details:not([hidden])'))
+   full.textContent=expanded?'접기':'전체보기'
+   full.setAttribute('aria-expanded',expanded)
+  }
+  draw()
+ }
  if(!list.length)answers.querySelector('button').onclick=()=>select(0,true)
 }
 function select(i,reset){
@@ -5837,6 +5931,7 @@ function applyPosts(posts){
  questions.splice(0,questions.length,...Array.from(merged.values()).sort((a,b)=>a[0]-b[0]||Number(originals.has(a.id))-Number(originals.has(b.id))))
  paint()
  const opened=Array.from(answers.querySelectorAll('details')).find(d=>d.dataset.id===current)
+ if(opened?.hidden)answers.querySelector(".labAll")?.click()
  if(opened)opened.open=true
  if(!panel.hidden)dockPaint()
  homeFaq()
@@ -5979,7 +6074,7 @@ function homeFaq(){
  home.replaceChildren()
  const visible=homeCategory?questions.filter(q=>q[0]===homeCategory):featured.map(id=>questions.find(q=>q.id===id)).filter(Boolean)
  if(!visible.length)home.textContent='등록된 질문이 없어요.'
- visible.slice(0,3).forEach(row=>{
+ visible.slice(0,2).forEach(row=>{
  const {id}=row
  const item=document.createElement('details')
  item.dataset.id=id;item.open=opened===id
@@ -6004,6 +6099,7 @@ function homeFaq(){
   window.addEventListener("hashchange",()=>{
    select(0,true)
    const row=answers.querySelectorAll('details')[questions.findIndex(q=>q.id===id)]
+   if(row.hidden)answers.querySelector('.labAll')?.click()
    row.open=true
    requestAnimationFrame(()=>row.scrollIntoView({block:"start"}))
   },{once:true})
@@ -6445,14 +6541,43 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  }
  let group=0,chip=0
  const pane=find('.editPane'),fields=find('.textFields'),panels=[...form.querySelectorAll('details')]
- const names=[['배너','검색제목','푸터'],['PGT-M','진행병원','지원사업','인사이트'],['메모장','함께보기']]
+ const names=[['배너','검색제목','푸터'],['PGT-M','진행병원','지원사업','인사이트'],['메모장','함께보기'],[]]
  const special=()=>group===1||group===0&&chip===2
  // Keep saved text0–text2 keys stable while showing the new heading first.
  const editorFields=()=>path()==='body5'?[3,0,1,2]:areas[path()].map((_,j)=>j)
  const path=()=>group===1?'body'+index:chip===2?'footer':original[index][0]
  const top=find('.primaryTabs'),sub=find('.subChips')
  posts.hidden=true
- d.append(posts)
+ const prompts=document.createElement('section')
+ prompts.hidden=true
+ prompts.className='labPrompt'
+ prompts.innerHTML=`<h2>썸네일 프롬프트 만들기</h2>장면과 비율을 고른 뒤 프롬프트를 복사해 이미지 생성 창에 붙여 넣으세요.
+ <label>스타일 예시<select><option>수정 확인</option><option>배아의 변화</option><option>배반포 동결</option></select></label>
+ <div class="labPic"></div>
+ <label>그림에 담을 장면<textarea rows="3"></textarea></label>
+ <label>이미지 비율<select><option>가로 2:1 아티클 표지</option><option>정사각형 1:1 카드</option><option>가로 4:3 인사이트 썸네일</option></select></label>
+ <label>완성된 프롬프트<textarea rows="7"></textarea></label>
+ <button type="button" aria-live="polite">프롬프트 복사</button>`
+ const [example,ratio]=prompts.querySelectorAll('select')
+ const [scene,result]=prompts.querySelectorAll('textarea')
+ const copyPrompt=prompts.querySelector('button')
+ function compose(){
+  result.value=ratio.value+' 일러스트 한 장을 그려 줘. '+scene.value+' 밝은 파스텔 배경과 선명한 블루 포인트과 매끄러운 기하학적 색면, 부드러운 명암만 사용한 한국 모바일 매거진의 플랫 벡터 그래픽. 종이결과 노이즈, 거친 재질감 없이 깨끗하게 표현해 줘. 인물은 검은 머리, 살구색 피부, 단순한 얼굴. 핵심 사물은 중앙에 모으고 네 모서리까지 배경을 채워 줘. 글자, 로고, 테두리, 둥근 모서리는 제외해 줘.'
+  copyPrompt.textContent='프롬프트 복사'
+ }
+ example.onchange=()=>{
+  prompts.querySelector('.labPic').style.backgroundPosition='center '+example.selectedIndex*50+'%'
+  scene.value=['연분홍 배경에 두 전핵이 보이는 커다란 난자와 현미경을 보는 작은 연구원.','부드러운 하늘색 배경에 달력과 네 개의 분홍색 세포가 든 투명한 구체.','연한 민트색 배경에 눈 결정과 푸른 장갑을 낀 두 손 사이로 떠 있는 배반포.'][example.selectedIndex]
+  compose()
+ }
+ scene.oninput=ratio.onchange=compose
+ result.oninput=()=>copyPrompt.textContent='프롬프트 복사'
+ example.onchange()
+ copyPrompt.onclick=async()=>{
+  try{await navigator.clipboard.writeText(result.value);copyPrompt.textContent='복사했어요'}
+  catch{result.focus();result.select();copyPrompt.textContent='선택된 글을 직접 복사해 주세요'}
+ }
+ d.append(posts,prompts)
  const discard=()=>!dirty||confirm('저장하지 않은 내용을 버리고 이동할까요?')
  function selectArea(g,k,first=false){
   if(!first&&(busy||!discard()))return
@@ -6463,7 +6588,10 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   }))
   const faqMode=g===1&&k===3
   posts.hidden=g!==2&&!faqMode
-  pane.hidden=find('.studioFoot').hidden=g===2||faqMode
+  prompts.hidden=g!==3
+  sub.hidden=g===3
+  pane.hidden=find('.studioFoot').hidden=g>=2||faqMode
+  if(g===3)return
   if(!posts.hidden){board(faqMode?2:k);return}
   index=g===1?[5,1,4][k]:0
   page.value=index;page.parentElement.hidden=special()
@@ -6492,7 +6620,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   pane.scrollTop=0
   if(first)loaded(initial,'');else load()
  }
- ;['사이트 설정','콘텐츠 관리','참여글 관리'].forEach((text,j)=>top.append(action(text,()=>selectArea(j,0))))
+ ;['사이트 설정','콘텐츠 관리','참여글 관리','썸네일 만들기'].forEach((text,j)=>top.append(action(text,()=>selectArea(j,0))))
  const keys=[...find('.slideKeys').children],slides=[...form.querySelectorAll('.slideFields')]
  let selected=1
  function choose(n){
@@ -6621,6 +6749,74 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
  selectArea(0,0,true)
 
+}
+})()
+
+;(()=>{
+const stories=[
+['난자 채취 다음 날, 수정 결과는 어떻게 읽을까요?','난자 채취|미세수정|수정 확인','채취한 난자 수와 수정된 수는 달라질 수 있어요.','2PN은 전핵이 두 개 보였다는 뜻이에요.',
+'“어제 들은 숫자보다 줄었는데, 무슨 일이 있었을까요?” 병원에서 전화를 받으면 두 숫자부터 비교하게 돼요. 영국 케임브리지 IVF의 안내를 따라 연구실에서 어떤 사실을 새로 확인했는지 살펴볼게요.',
+'#채취 당일에 알 수 있는 것','연구실은 난포에서 얻은 액체 속에서 난자를 찾아요. 이때 알려주는 첫 숫자가 채취한 난자 수예요.',
+'일반 체외수정에서는 배양 접시 안에서 난자와 정자가 만나도록 해요. 미세수정(ICSI)은 성숙한 난자에 정자 한 개를 직접 넣는 방식이에요. 그래서 아직 성숙하지 않은 난자는 미세수정 대상에서 빠질 수 있어요.',
+'#다음 날, 두 개의 작은 원을 찾아요','이 센터는 수정 시도 약 18시간 후에 난자 안을 살펴봐요. 정자와 난자에서 온 유전정보가 각각 작은 원처럼 보이는데, 이를 전핵이라고 불러요. 전핵 두 개가 보이면 2PN이라고 기록해요. 연구실은 극체라는 작은 구조도 함께 살펴 정상 수정 여부를 판단해요.',
+'통화할 때는 ‘채취한 수 → 수정을 시도한 수 → 정상 수정을 확인한 수’ 순으로 적어 보세요. 어느 단계에서 숫자가 달라졌는지 알 수 있어요. 다음으로는 배아가 얼마나 자랐는지 언제 들을 수 있는지도 물어보세요.'],
+['배양 2~4일째, 연락이 없는 날엔 무슨 일이 일어날까요?','배아 배양|배아 등급|상실배','관찰과 연락 일정은 병원마다 달라요.','4일째에는 세포가 서로 가까이 붙으며 모양이 바뀌어요.',
+'수정 소식을 들은 뒤 하루가 지났는데 전화가 오지 않으면 휴대폰을 자꾸 확인하게 돼요. 영국 케임브리지 IVF의 배양 일정을 따라가 보면 매일 새 등급을 알려주기 어려운 이유를 알 수 있어요.',
+'#2일째, 배양기 안에서 세포가 나뉘어요','한 개였던 세포가 둘로, 다시 넷으로 나뉘어요. 이 센터에서는 특별한 이유가 없으면 이날 현미경으로 관찰하기 위해 배아를 꺼내지 않아요. 배양기 안에서 계속 자라도록 두는 거예요.',
+'#3일째, 같은 날에도 서로 다른 모습','보통 여덟 개 안팎의 세포가 보이는 시기예요. 연구실은 배아마다 발달 상태를 살펴 등급을 매겨요. 같은 날 수정된 배아도 자라는 속도가 달라 여러 등급을 안내받을 수 있어요.',
+'#4일째, 세포의 경계가 흐려져요','따로 보이던 세포들이 산딸기 한 알처럼 촘촘하게 모여요. 이 단계의 배아를 상실배라고 해요. 이어서 안쪽에 작은 공간이 생기고 액체가 차기 시작해요.',
+'이처럼 모양이 빠르게 바뀌는 동안에는 등급을 매기기 어려워 이 센터는 4일째 평가를 쉬어요. 다음 안내일을 미리 확인하고 예정된 연락이 오지 않으면 병원에 문의해 보세요.'],
+['5일째에 동결하지 않은 배아, 왜 하루 더 지켜볼까요?','배반포|유리화 동결|동결배아 이식','배아마다 배반포에 도달하는 시점이 달라요.','일부 배아는 6일째 다시 평가할 수 있어요.',
+'“오늘 두 개를 동결했고, 한 개는 내일 다시 볼게요.” 이런 안내를 받았다면 오늘 확인된 숫자와 내일까지 기다려야 하는 숫자를 따로 적어 두세요. 하루 사이에 배아의 모습이 달라질 수 있거든요.',
+'#배반포가 되면 무엇이 달라질까요?','배아 속에 액체가 찬 공간이 커지면 한쪽에 모여 있는 세포와 바깥을 둘러싼 세포가 구별돼요. 이 단계의 배아가 배반포예요. 안쪽 세포 덩어리는 앞으로 태아가 될 부분이고 바깥 세포층은 태반 형성에 참여해요.',
+'#하루 더 관찰하는 이유','영국 케임브리지 IVF에서는 5일째 이식이나 동결에 적합한지 살펴봐요. 이날 기준에 이르지 못한 배아 중에는 6일째 배반포로 자라는 경우가 있어요. 다음 날 다시 평가해 동결할 배아가 더 있는지 확인해요.',
+'#유리화 동결은 어떤 뜻인가요?','배아를 아주 빠르게 냉각해 보관하는 방법이에요. 보관에 동의한 기간 안에 이 배아를 사용한다면 새로 난자를 채취하고 수정하는 과정을 다시 거치지 않고 이식을 준비할 수 있어요.',
+'마지막 통화에서는 “오늘까지 동결한 배아가 모두 몇 개인가요?”라고 물어보세요. 날짜별로 들은 숫자가 그날 추가한 수인지, 지금까지 합한 수인지 구분하기 쉬워져요.']]
+const rail=detail=>`<div class="labRail"><div><b>${detail?'전체 아티클':'아티클'}</b><a class="labAllLink" href="/insight/?article=all">전체보기</a></div><div class="labCards">${stories.map(([title],i)=>`<a href="/insight/?article=${i+1}">${detail?'':'<em>0'+(i+1)+'</em>'}<div class="labPic" style="background-position:center ${50*(i%3)}%"></div>${title}<time>2026. 12. 28</time></a>`).join('')}</div></div>`
+let box=document.querySelector('#faq .fqBox')
+box.insertAdjacentHTML('beforeend',rail(false))
+const article=new URLSearchParams(location.search).get('article')
+const archive=article==='all'
+const i=Number(article)-1
+if((archive||stories[i])&&location.pathname.startsWith('/insight')){
+ const [title,tags,a,b,...copy]=archive?['전체 아티클']:stories[i]
+ const list=box
+ box=document.createElement('div')
+ list.after(box)
+ function syncStory(){
+  const active=!location.hash
+  list.hidden=active
+  box.hidden=!active
+  if(active)document.title=title+' | 이음'
+ }
+ addEventListener('hashchange',syncStory)
+ syncStory()
+ if(archive){
+  const limit=6
+  const pages=Math.max(1,Math.ceil(stories.length/limit))
+  const requested=Number(new URLSearchParams(location.search).get('page'))
+  const current=Number.isInteger(requested)?Math.min(pages,Math.max(1,requested)):1
+  const offset=(current-1)*limit
+  const start=Math.max(1,Math.min(current-2,pages-4))
+  const link=(n,label,desc)=>n<1||n>pages
+   ?`<span aria-disabled="true" aria-label="${desc}">${label}</span>`
+   :`<a href="/insight/?article=all&page=${n}" aria-label="${desc}" ${n===current?'aria-current="page"':''}>${label}</a>`
+  const pager=`<div class="labPager" role="navigation" aria-label="아티클 페이지">
+   ${link(current-1,'‹','이전 페이지')}
+   ${Array.from({length:Math.min(5,pages)},(_,j)=>link(start+j,start+j,(start+j)+'페이지')).join('')}
+   ${link(current+1,'›','다음 페이지')}</div>`
+  box.className='labArchive'
+  box.innerHTML=`<a href="/insight">‹ 인사이트</a><h1>전체 아티클</h1>
+   ${stories.slice(offset,offset+limit).map(([name],index)=>`<a class="labEntry" href="/insight/?article=${offset+index+1}">
+    <div class="labCover"><div class="labPic" style="background-position:center ${(offset+index)%3*50}%"></div></div>
+    <h2>${name}</h2><time datetime="2026-12-28">2026. 12. 28</time></a>`).join('')}${pager}`
+  return
+ }
+ box.innerHTML=`<div class="labStory"><a href="/insight">‹ 인사이트</a><strong>배아연구실의 일주일</strong><h1>${title}</h1><div class="labMeta">2026.12.28　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="background-position:center ${50*(i%3)}%"></div><ul><li>${a}</li><li>${b}</li></ul>${copy.map(x=>x.startsWith('#')?'<h2>'+x.slice(1)+'</h2>':'<p>'+x+'</p>').join('')}<div class="labRefs"><b>참고문헌</b><div>Cambridge IVF, Cambridge University Hospitals NHS Foundation Trust.<br><a target="_blank" rel="noopener" href="https://www.cambridge-ivf.nhs.uk/your-journey/what-happens-in-the-lab/">What happens in the lab? ↗</a><br>참고한 부분　${['난자 채취와 수정 방법, 수정 여부 확인','초기 세포 분열, 배아 등급 평가와 상실배 형성','배반포 평가와 유리화 동결, 동결배아 이식'][i]}</div><button aria-expanded="false">더보기 ⌄</button></div><h2>태그</h2>${tags.split('|').map(t=>'<mark>'+t+'</mark>').join('')}${rail(true)}</div>`
+ box.querySelector('#labShare').onclick=async e=>{const btn=e.currentTarget;try{if(navigator.share)await navigator.share({title,url:location.href});else{await navigator.clipboard.writeText(location.href);btn.textContent='복사했어요'}}catch(err){if(err.name!=='AbortError')prompt('링크 복사',location.href)}}
+ const ref=box.querySelector('.labRefs'),toggle=ref.querySelector('button')
+ toggle.onclick=()=>{const on=ref.classList.toggle('expanded');toggle.textContent=on?'접기 ⌃':'더보기 ⌄';toggle.setAttribute('aria-expanded',on)}
+ new ResizeObserver(()=>toggle.hidden=ref.querySelector('div').scrollHeight<=66).observe(ref)
 }
 })()
 </script><script>;(()=>{
