@@ -2933,8 +2933,8 @@ body main #faq #fqAnswers details[open]{padding-bottom:20px}
 body main #faq #fqAnswers summary{grid-template-columns:28px minmax(0,1fr) 20px;gap:12px;padding:14px 0;font-size:14px!important;font-weight:600;line-height:1.55;color:#191f28;word-break:normal}
 body main #faq #fqAnswers summary .fqBadge{width:28px;height:28px;border-radius:9px}
 body main #faq #fqAnswers .fqBadge svg{width:13px;height:13px}
-body main :is(#faq #fqAnswers,#startPage #startQuestions) .fqAnswer{border-radius:16px;padding:20px;margin:0;color:#191f28;word-break:normal;font-size:13px!important;line-height:1.75;font-weight:400}
-body main :is(#faq #fqAnswers,#startPage #startQuestions) .fqAnswer :is(p,li){font-size:13px!important;line-height:1.75}
+body main :is(#faq #fqAnswers,#startPage #startQuestions) .fqAnswer{border-radius:16px;padding:20px;margin:0;color:#191f28;word-break:normal;font-size:14px!important;line-height:1.75;font-weight:400}
+body main :is(#faq #fqAnswers,#startPage #startQuestions) .fqAnswer :is(p,li){font-size:14px!important;line-height:1.75}
 :is(#faq #fqAnswers,#startPage #startQuestions) .pgtScroll{margin-top:20px}
 :is(#faq #fqAnswers,#startPage #startQuestions) .pgtCompare{font-size:12px;line-height:1.55;border-collapse:separate;border-spacing:0;min-width:350px;table-layout:fixed;border-radius:12px;overflow:hidden}
 :is(#faq #fqAnswers,#startPage #startQuestions) .pgtCompare caption{font-size:13px;color:#191f28;padding-bottom:12px}
@@ -3419,7 +3419,7 @@ body main #faq .fqTools{padding:0;border-bottom:1px solid #eceef2}
 body main #faq .fqTools:after{display:none}
 #faq #chipExpand,#faq #fqChips svg{display:none}
 #faq .fqTools #fqChips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;mask:none;position:relative}
-body main #faq .fqTools #fqChips button[aria-pressed]{flex:none;width:auto;height:44px;padding:0 3px;background:none;color:#737d8d;border-radius:0!important;font:500 15px/1.3 P,sans-serif;position:relative}
+body main #faq .fqTools #fqChips button[aria-pressed]{flex:none;width:auto;height:44px;padding:0 3px;background:none;color:#737d8d;border-radius:0!important;font:500 16px/1.3 P,sans-serif;position:relative}
 body main #faq .fqTools #fqChips button[aria-pressed=true]{color:#181e27;font-weight:600}
 #faq .fqTools #fqChips button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 0;height:2px;border-radius:2px;background:currentColor}
 body dialog.menuDrawer .navGroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px;padding:15px 0}
@@ -3473,7 +3473,11 @@ body main #faq .questionArt .guideIntro{font-size:clamp(13px,3.6vw,17px);margin-
 body main #faq .fqTools{margin-bottom:18px}
 body main #startPage #startQuestions details summary{grid-template-columns:14px minmax(0,1fr) 16px;gap:8px}
 body main #startPage #startQuestions .fqBadge{background:none!important;color:#ff601c!important;width:14px;font:500 15px P,sans-serif}
-body main #startPage #startQuestions details summary .faq-title{font-weight:500;font-size:14px}
+body main :is(#startPage #startQuestions,#faq #fqAnswers,#faqDock) details summary .faq-title{font:500 14px/1.5 P,sans-serif}
+body main #faq #fqAnswers .fqAnswer .fqCycle li>div,#faqDock .fqCycle li>div{font:400 14px/1.6 P,sans-serif}
+body main #faq #fqAnswers .fqAnswer .fqCycle li strong,#faqDock .fqCycle li strong{font:500 14px/1.5 P,sans-serif}
+#faqDock .fqAnswer{font:400 14px/1.75 P,sans-serif}
+:is(#faq,#faqDock,#startQuestions) .fqCycle>ol{background:#f6f7f9}
 body main #startPage #homeFilters button{background:white;color:#535b67;border:1px solid #e5e7eb;border-radius:25px}
 body main #startPage #homeFilters button[aria-pressed=true]{background:#111;color:white;border-color:#111}
 body main #faq .fqAnswer .sourceCard{border:1px solid #e1e5ea;border-radius:12px;padding:14px;margin:20px 0 4px;background:white}
@@ -3540,13 +3544,13 @@ body main #startPage #startQuestions details+details{border-top:1px solid #e4e7e
 body main :is(#faq #fqAnswers .faqGroup,#startPage #startQuestions) details summary{display:grid;grid-template-columns:14px minmax(0,1fr) 18px;align-items:center;gap:8px;padding:16px 0}
 body main #faq #fqAnswers .faqGroup summary .faq-title{padding:0;font-weight:500;color:#111827}
 #faq #fqAnswers .faqGroup summary .faq-title:before{display:none}
-body main #faq #fqAnswers summary .fqBadge{display:block;background:none;color:#ff601c;width:auto;height:auto;font:700 14px P,sans-serif}
+body main #faq #fqAnswers summary .fqBadge{display:block;background:none;color:#ff601c;width:auto;height:auto;font:500 15px P,sans-serif}
 body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus{transform:rotate(45deg)}
 body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus:before,body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus:after{opacity:1;background:#ff601c}
 body main #faq #fqAnswers .faqGroup h2{justify-content:space-between;border-bottom:1px solid #e5e7eb;font-size:16px!important}
 body main #faq #fqAnswers .faqGroup h2+details{border-top:0}
 body main #faq #fqAnswers .faqGroup details{border-color:#e4e7eb}
-body main #faq #fqAnswers .faqGroup .fqAnswer{background:none;padding:0;margin:0 24px;border-radius:0;color:#4e5968;overflow-wrap:anywhere}
+body main #faq #fqAnswers .faqGroup .fqAnswer{font:400 14px/1.75 P,sans-serif;background:none;padding:0;margin:0 24px;border-radius:0;color:#4e5968;overflow-wrap:anywhere}
 body main #faq #fqAnswers .fqAnswer .sourceCard{background:white;border:1px solid #dfe4eb;padding:14px;gap:8px;border-radius:12px}
 body main #faq #fqAnswers .fqAnswer .pgtCompare{border-radius:0;border-top:1.5px solid #111827;width:100%;min-width:0}
 body main #faq #fqAnswers .fqAnswer .pgtCompare :is(th,td){background:white;color:#4e5968;border-bottom:1px solid #e4e7eb;padding:10px 4px;overflow-wrap:anywhere}
@@ -3560,7 +3564,7 @@ body.reading:has(#faq .fqBox:not([hidden]))>header{margin-bottom:0}
 body main #faq .fqBox .questionArt,body main #faq .fqBox #guideSearch{background:#f8f9fb}
 body main #faq .fqBox #guideSearch{margin-top:0;padding-top:18px}
 @media(max-width:820px){
- body main #faq .fqTools #fqChips button[aria-pressed]{font-size:13px}
+ body main #faq .fqTools #fqChips button[aria-pressed]{font-size:15px}
  body main #faq .fqTools #fqChips button[aria-pressed=true]:after{background:#000}
 }
 body main #faq .fqTools{margin-bottom:20px}
@@ -6362,7 +6366,7 @@ function homeFaq(){
  title.querySelector('.fqBadge').textContent='Q'
  const preview=document.createElement('div')
  preview.innerHTML=richAnswer(row)
- preview.querySelectorAll('table,.sourceCard,svg,button,figure').forEach(el=>el.remove())
+ preview.querySelectorAll('table,.sourceCard,svg,button,figure').forEach(el=>el.replaceWith(' '))
  preview.querySelectorAll('li,p,strong,b,br,h3,h4').forEach(el=>el.after(' '))
  const inner=document.createElement('span')
  inner.textContent=preview.textContent.replace(/\s+/g,' ').trim()||'본문에서 자세한 내용을 확인해 보세요.'
