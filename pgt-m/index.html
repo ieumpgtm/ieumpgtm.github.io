@@ -3612,6 +3612,22 @@ body main #faq #hcgCalc .hcResult b{color:#333d4b}
 #hcgCalc .hcResult:focus{outline:none}
 #hcgCalc .hcBar b{max-width:50%;text-align:right}
 
+#hcgCalc .hcInterval{display:block}
+#hcgCalc .hcInterval small{display:block;margin:4px 0 12px;white-space:normal}
+#hcgCalc .hcInterval div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#hcgCalc .hcInterval button{padding:0;min-height:39px}
+#hcgCalc .hcResult{background:#fff;padding:0}
+#hcgCalc .hcResult table{margin-top:22px;font-size:14px}
+#hcgCalc .hcResult th{width:36%;font-weight:600}
+#hcgCalc .hcResult td small{display:block;margin-top:4px;color:#596574;white-space:normal}
+#hcgCalc .hcBody>a{color:#596574;font-size:13px}
+#hcgCalc .hcPlot{margin-top:32px}
+#hcgCalc .hcPlot>b{font-size:18px}
+#hcgCalc .hcPlot>small{display:block;margin:6px 0 18px}
+#hcgCalc .hcLegend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+#hcgCalc .hcLegend span:before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--ink)}
+#hcgCalc .hcPlot svg{display:block;width:100%;margin-top:8px;fill:#596574;font:12px P,sans-serif}
+
 
 
 
@@ -7028,8 +7044,10 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  <div class="hcBody">
  <form autocomplete="off" novalidate>
  <div class="hcPair"><div>${field('hcFirst','1차 hCG 수치','120')}</div><div>${field('hcSecond','2차 hCG 수치','265')}</div></div>
- <div class="hcInterval"><label for="hcHours">채혈 간격</label><div>${[24,48,72].map(h=>`<button type="button" data-interval="${h}" aria-pressed="${h===48}">${h}시간</button>`).join('')}</div></div>
+ <div class="hcInterval"><label for="hcHours">채혈 간격</label><small>일수를 고르거나 시간을 직접 입력하세요.</small><div>${[24,48,72,96,120,144,168].map(h=>`<button type="button" data-interval="${h}" aria-pressed="${h===48}">${h/24}일</button>`).join('')}</div></div>
  ${field('hcHours','','48',48)}
+ <label for="hcDpo">1차 채혈일 <small>선택</small></label>
+ <select id="hcDpo"><option value="">배란 후 경과일을 모르겠어요</option>${Array.from({length:29},(_,i)=>`<option value="${i}">배란 후 ${i}일</option>`).join('')}</select>
  <label for="hcWeek">임신 주수 <small>선택</small></label>
  <select id="hcWeek"><option value="">주수를 선택해 주세요</option>${[3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">임신 ${n}주</option>`).join('')}</select>
  <p class="hcError" role="alert" hidden></p>
@@ -7039,12 +7057,12 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  <h2>주수별 혈중 hCG 참고 범위</h2>
  <table><thead><tr><th>임신 주수</th><th>참고 범위 (mIU/mL)</th></tr></thead><tbody>${ranges.map(([week,val])=>`<tr><td>${week}주</td><td>${val}</td></tr>`).join('')}</tbody></table>
  <p>참고 범위는 개인과 검사 기관에 따라 달라요. hCG 수치만으로 임신 위치나 임신이 잘 진행되고 있는지 판단할 수 없어요. 결과는 담당 의료진과 함께 확인해 주세요.</p>
- <small>참고자료　BabyMed hCG Calculator</small></div>`
+ <a href="https://www.babymed.com/tools/hcg-calculator" target="_blank" rel="noopener noreferrer">참고자료　BabyMed hCG Calculator ↗</a></div>`
  const sync=()=>{faq.hidden=!location.hash;panel.hidden=!faq.hidden}
  sync()
  addEventListener('hashchange',sync)
  const find=s=>panel.querySelector(s)
- const form=find('form'),hours=find('#hcHours'),week=find('select'),result=find('.hcResult'),error=find('.hcError')
+ const form=find('form'),hours=find('#hcHours'),week=find('#hcWeek'),dpo=find('#hcDpo'),result=find('.hcResult'),error=find('.hcError')
  const presets=panel.querySelectorAll('[data-interval]')
  function update(){
   result.hidden=true
@@ -7054,9 +7072,43 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  }
  presets.forEach(btn=>btn.onclick=()=>{hours.value=btn.dataset.interval;update()})
  form.oninput=e=>{if(e.target!==week)update()}
- week.onchange=()=>panel.querySelectorAll('tbody tr').forEach((row,i)=>row.classList.toggle('hcSelected',i===(+week.value>=9?5:+week.value>=7?4:+week.value-3)))
+ week.onchange=()=>panel.querySelectorAll('.hcBody>table tbody tr').forEach((row,i)=>row.classList.toggle('hcSelected',i===(+week.value>=9?5:+week.value>=7?4:+week.value-3)))
  form.onreset=()=>requestAnimationFrame(()=>{update();week.onchange();find('#hcFirst').focus()})
  const fmt=n=>n.toLocaleString('ko-KR',{maximumSignificantDigits:8})
+ // BabyMed hCG Levels Chart and Calculator, DPO 14–28. Max is only available through day 24.
+ const series=[
+  ['최대','#416bea',[119,147,223,429,758,1200,2250,4250,6000,8000,10000]],
+  ['평균','#e44938',[48,59,95,132,292,303,522,1061,1600,2034,2637,3500,4500,6000,8000]],
+  ['최소','#ef9909',[17,17,33,60,70,111,125,324,350,506,540,750,1250,1750,2250]]
+ ]
+ function chart(a,b,h,start){
+  const compare=start!==null
+  const end=compare?start+h/24:h
+  const from=compare?Math.min(start,14):0,to=compare?Math.max(end,28):end
+  const low=Math.min(a,b,compare?10:Infinity),high=Math.max(a,b,compare?10000:0)
+  const bottom=Math.floor(Math.log10(low)),top=Math.max(bottom+1,Math.ceil(Math.log10(high)))
+  const left=62,right=343
+  const x=v=>left+(v-from)/(to-from)*(right-left)
+  const y=v=>20+177*(top-Math.log10(v))/(top-bottom)
+  const marks=[]
+  for(let i=bottom;i<=top;i+=Math.ceil((top-bottom)/5))marks.push(i)
+  if(marks.at(-1)!==top)marks.push(top)
+  const tick=v=>Math.abs(v)>=1e6||Math.abs(v)<.01&&v!==0?v.toExponential(1):fmt(+v.toFixed(2))
+  const days=compare?Array.from({length:8},(_,i)=>from+(to-from)*i/7):[0,h/4,h/2,h*.75,h]
+  const green='#078567'
+  const key=(name,color)=>`<span style="--ink:${color}">${name}</span>`
+  const points=[[compare?start:0,a],[end,b]]
+  return `<div class="hcPlot"><b>hCG 변화 그래프</b><small>mIU/mL · 로그 눈금</small>
+   <div class="hcLegend">${compare?series.map(([n,c])=>key(n,c)).join(''):''}${key('내 수치',green)}</div>
+   <svg viewBox="0 0 366 248" role="img" aria-label="1차 ${fmt(a)}, ${fmt(h)}시간 뒤 2차 ${fmt(b)} mIU/mL">
+   ${marks.map(i=>{const pos=20+177*(top-i)/(top-bottom);return `<path d="M${left} ${pos}H${right}" stroke="#e3e7ec"/><text x="54" y="${pos+4}" text-anchor="end">${i>5||i< -2?'10^'+i:fmt(10**i)}</text>`}).join('')}
+   ${days.map(v=>`<text x="${x(v)}" y="217" text-anchor="middle">${tick(v)}</text>`).join('')}
+   <text x="202" y="241" text-anchor="middle">${compare?'배란 후 경과일 (일)':'첫 채혈 후 경과 시간 (시간)'}</text>
+   ${compare?series.map(([n,c,vals])=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${vals.map((v,i)=>x(14+i)+','+y(v)).join(' ')}"><title>${n}</title></polyline>`).join(''):''}
+   <path d="M${x(points[0][0])} ${y(a)} L${x(end)} ${y(b)}" stroke="${green}" stroke-width="3"/>
+   ${points.map(([d,v])=>`<circle cx="${x(d)}" cy="${y(v)}" r="5" stroke="white" stroke-width="1.5" fill="${green}"><title>${fmt(v)} mIU/mL</title></circle>`).join('')}</svg>
+   <p>${compare?'BabyMed의 배란 후 14~28일 참고값이에요. 최대값은 24일까지만 제공돼요. 그래프의 선은 정상 여부를 판정하는 기준이 아니에요.':'첫 채혈일의 배란 후 경과일을 선택하면 BabyMed의 최대·평균·최소 참고선과 비교할 수 있어요.'}</p></div>`
+ }
  const rate=n=>(n>0?'+':'')+n.toFixed(1)+'%'
  form.onsubmit=e=>{
   e.preventDefault()
@@ -7069,12 +7121,22 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   const k=Math.log(b/a)/h
   const day=Math.expm1(24*k)*100,two=Math.expm1(48*k)*100,doubling=Math.LN2/k
   if(![day,two,k].every(Number.isFinite)||(b>a&&!Number.isFinite(doubling)))return fail('수치와 채혈 간격의 단위를 다시 확인해 주세요.',hours)
-  const bar=(v,i)=>`<div class="hcBar"><span>${i}차</span><div><i style="width:${100*v/Math.max(a,b)}%"></i></div><b>${fmt(v)}</b></div>`
-  result.innerHTML=`<small>예상 배가 시간</small><strong>${b>a?doubling.toFixed(1)+'시간':b===a?'변화 없음':'수치 감소'}</strong>
-  <p>${b>a?'같은 속도로 증가할 때 hCG 수치가 2배가 되는 데 걸리는 시간이에요.':'수치가 오르지 않아 배가 시간을 계산할 수 없어요. 담당 의료진에게 결과를 알려 주세요.'}</p>
-  <dl><dt>24시간 환산 변화율</dt><dd>${rate(day)}</dd><dt>48시간 환산 변화율</dt><dd>${rate(two)}</dd><dt>${fmt(h)}시간 동안의 변화량</dt><dd>${b>a?'+':''}${fmt(b-a)} mIU/mL</dd></dl>
-  <b>검사 수치 비교 (mIU/mL)</b>${bar(a,1)+bar(b,2)}
-  <p>환산 변화율은 두 검사 사이의 변화 속도가 일정하다고 가정한 값이에요. 실제 측정값과 다를 수 있어요.</p>`
+  const total=(b-a)/a*100,projected=a*Math.exp(48*k)
+  if(![total,projected].every(Number.isFinite))return fail('입력한 수치와 채혈 간격을 다시 확인해 주세요.',hours)
+  const duration=n=>n>=24?Math.floor(n/24)+'일 '+fmt(+(n%24).toFixed(2))+'시간':''
+  const dt=b>a?doubling.toFixed(2)+'시간':b===a?'변화 없음':'수치 감소'
+  const row=(name,value,hint='')=>`<tr><th scope="row">${name}</th><td>${value}${hint?'<small>'+hint+'</small>':''}</td></tr>`
+  result.innerHTML=`<small>예상 배가 시간</small><strong>${dt}</strong>
+  <p>${b>a?'같은 속도로 증가할 때 수치가 두 배가 되는 데 걸리는 시간이에요.':'수치가 오르지 않아 배가 시간을 계산할 수 없어요. 의료진과 결과를 확인해 주세요.'}</p>
+  <table aria-label="hCG 변화 요약"><tbody>
+  ${row('실제 측정값',fmt(a)+' → '+fmt(b)+' mIU/mL',fmt(h)+'시간 간격')}
+  ${row('총 변화량',(b>a?'+':'')+fmt(b-a)+' mIU/mL',rate(total))}
+  ${row('배가 시간',dt,b>a?duration(+doubling.toFixed(2)):'')}
+  ${row('24시간 변화율',rate(day),h===24?'실측':'환산')}
+  ${row('48시간 수치',fmt(+projected.toFixed(2))+' mIU/mL',(h===48?'실측':'환산')+' · '+rate(two))}
+  </tbody></table>
+  <p>환산값은 두 검사 사이의 변화 속도가 일정하다고 가정한 계산값이에요. 실제 검사 결과와 다를 수 있어요.</p>
+  ${chart(a,b,h,dpo.value===''?null:Number(dpo.value))}`
   result.hidden=false
   result.focus({preventScroll:true})
   result.scrollIntoView({block:'start'})
