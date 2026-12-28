@@ -3393,6 +3393,11 @@ body.hide-banner-hospitals>main>section:nth-of-type(2)>.hero,
 body.hide-banner-records>main>section>#results>.hero{display:none!important}
 div.ieumStudio label.bannerVisibility{margin:16px 0}
  
+body dialog.menuDrawer .navGroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding:18px 0}
+body dialog.menuDrawer .navGroup>h3{grid-column:1/-1;color:#232932;font-weight:600!important}
+body dialog.menuDrawer .navGroup>button{min-height:46px;font-size:15px;gap:8px;overflow-wrap:anywhere}
+body dialog.menuDrawer .menuQuick{gap:12px;margin:10px 0 20px}
+body dialog.menuDrawer .menuQuick button{min-height:48px}
 #faq .labHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
 body main #faq .labHeading h1{color:#333d4b;margin:12px 0!important}
 body main #faq .labArchive .labView{display:inline-flex;align-items:center;gap:6px;color:#606975;font:500 14px P,sans-serif;padding:10px 0}
@@ -5119,26 +5124,18 @@ $('#menuOpen').onclick=()=>{
  close.setAttribute('aria-label','전체 메뉴 닫기')
  close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
 
- const hints={'기록모아':'비용 • 기간 통계','진행 과정':'7단계','병원 목록':'병원 정보','유전자검사':'비용 · 기간 입력','난임부부 시술비':'신청 방법'}
- function entry(label,id,go,hintText=hints[label]){
+ function entry(label,id,go){
   const button=action(label,()=>{d.close();go()})
   button.insertAdjacentHTML('afterbegin',art[id])
   button.firstChild.setAttribute('aria-hidden','true')
-  if(hintText){
-   const hint=document.createElement('small')
-   hint.textContent=hintText
-   button.append(hint)
-  }
   return button
  }
  const quick=document.createElement('div')
  quick.className='menuQuick'
- quick.append(entry('기록모아',0,()=>{
-  if(current>=0)$('#profile .responses')?.scrollIntoView()
-  else openRecords(true)
- },''),entry('자주 묻는 질문',1,()=>show(5)))
- quick.firstElementChild.classList.add('menuRecords')
- quick.lastElementChild.classList.add('menuInsight')
+ art.push('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>')
+ quick.append(entry('자주 묻는 질문',1,()=>show(5)),entry('아티클',art.length-1,()=>location.assign('/articles/')))
+ quick.firstElementChild.classList.add('menuInsight')
+ quick.lastElementChild.classList.add('menuRecords')
  d.append(quick)
  const groupsMenu=[
  ['PGT-M',0,['진행 과정','배아·태아 검사 허용 질환'],['.process','#policy']],
