@@ -3388,9 +3388,9 @@ body main #faq .labStory #labShare:hover{border-color:#cbd0d7}
 #startPage .labRail{margin:var(--home-gap,34px) 0 0}
 #startPage .labRail>div:first-child{margin-bottom:6px}
 
-body:not(.show-banner-pgt-m)>main>section:first-of-type>.hero,
-body:not(.show-banner-hospitals)>main>section:nth-of-type(2)>.hero,
-body:not(.show-banner-records)>main>section>#results>.hero{display:none!important}
+body.hide-banner-pgt-m>main>section:first-of-type>.hero,
+body.hide-banner-hospitals>main>section:nth-of-type(2)>.hero,
+body.hide-banner-records>main>section>#results>.hero{display:none!important}
 div.ieumStudio label.bannerVisibility{margin:16px 0}
  
 #faq .labHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -6391,7 +6391,7 @@ function rollHome(c,selected){
 }
 const optionalBanners=['/pgt-m','/hospitals','/records']
 function setBannerVisibility(path,config){
- if(optionalBanners.includes(path))document.body.classList.toggle('show-banner-'+path.slice(1),config?.bannerVisibility==='show')
+ if(optionalBanners.includes(path))document.body.classList.toggle('hide-banner-'+path.slice(1),config?.bannerVisibility==='hide')
 }
 function styleBanner(i,c,picture){
  const hero=banner(i)
@@ -6552,7 +6552,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  d.innerHTML=`<div class=studioHead><b>이음 관리</b><button type=button>홈으로</button></div>
  <div class=primaryTabs></div><div class=subChips></div><section class=editPane><label>수정할 메뉴<select id=studioPage></select></label>
  <form><fieldset>
- <label class="bannerVisibility" hidden>상단 배너 표시<select name="bannerVisibility"><option value="">숨기기</option><option value="show">표시하기</option></select></label>
+ <label class="bannerVisibility" hidden>상단 배너<select name="bannerVisibility"><option value="show">사용</option><option value="hide">숨김</option></select></label>
  <details open><summary>배너 문구</summary>
  <div class=slidePicker><label>자동 전환 간격<select name=delay>
  <option value=off>자동 전환 끄기</option>
@@ -6668,7 +6668,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   if(g===3)return
   if(!posts.hidden){board(faqMode?2:k);return}
   index=g===1?[5,1,4][k]:0
-  find('.bannerVisibility').hidden=g!==0||k!==0||!optionalBanners.includes(path())
+  find('.bannerVisibility').hidden=group!==0||chip!==0||!optionalBanners.includes(path())
   page.value=index;page.parentElement.hidden=special()
   page.options[6].disabled=k===0
   page.options[6].hidden=k===0
@@ -6704,12 +6704,13 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  }
  keys.forEach((b,j)=>b.onclick=()=>choose(j+1))
  function fill(c){
+  find('.bannerVisibility').hidden=group!==0||chip!==0||!optionalBanners.includes(path())
   find('.slidePicker').hidden=index!==0||special()
   choose(1)
   if(!index&&!c.individual)c={...c,heading2:c.heading,copy2:c.copy}
 
   form.reset();picture='';image=c.image
-  for(const el of form.querySelectorAll('[name]'))el.value=c[el.name]??({size:100,x:50,y:50,delay:'4'}[el.name]??'')
+  for(const el of form.querySelectorAll('[name]'))el.value=c[el.name]??({size:100,x:50,y:50,delay:'4',bannerVisibility:'show'}[el.name]??'')
   for(const el of form.querySelectorAll('.palette [type=color]'))el.value=el.nextElementSibling.value||'#ffffff'
   f.seo.placeholder=original[index][2];f.description.placeholder=original[index][3]
   const h=banner(index)
@@ -6809,7 +6810,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
      h.textContent=label;p.textContent=c['text'+j]||defaults[path()][j];p.style.whiteSpace='pre-line';panel.append(h,p)
     })
    }else if(index===6||chip===1)frame.remove()
-   else if(optionalBanners.includes(path())&&c.bannerVisibility!=='show'){
+   else if(optionalBanners.includes(path())&&c.bannerVisibility==='hide'){
     const note=document.createElement('p')
     note.textContent='상단 배너가 숨겨져 있어요. 저장하면 본문부터 보여요.'
     frame.replaceWith(note)
