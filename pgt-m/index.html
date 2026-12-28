@@ -3323,7 +3323,7 @@ body main #faq .labStory .labRefs button{display:flex;align-items:center;gap:7px
 #faq .labRefs button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 #faq .labStory .labCards .labPic{aspect-ratio:1;background-size:200.5% 301%}
 @media(max-width:820px){#faq .labStory .labCards a{flex-basis:43%}}
-#faq .labTags{border-top:1px solid #e2e5eb;padding-top:22px;display:flex;flex-wrap:wrap;row-gap:6px}
+#faq .labTags{display:flex;flex-wrap:wrap;row-gap:6px}
 :is(#faq,#startPage){--lab-radius:clamp(14px,4vw,24px)}
 :is(#faq,#startPage) :is(.labCards,.labStory) .labPic{border-radius:var(--lab-radius)}
 @media(min-width:821px){
@@ -3331,7 +3331,7 @@ body main #faq .labStory .labRefs button{display:flex;align-items:center;gap:7px
  #faq .labArchive>:not(.labEntry){grid-column:1/-1}
  #faq .labStory .labCards a{flex-basis:calc((100% - 16px)/2)}
 }
-.labStory mark{display:inline-block;border-radius:24px;padding:7px 10px;margin-right:6px;background:#f0f2f5;color:#303641;font-size:13px}
+.labStory mark{display:inline-block;border-radius:24px;padding:7px 10px;margin-right:6px;background:#fff;border:1px solid #000;color:#000;font-size:13px}
 
 body main :is(#faq,#startPage) .labRail>div:first-child b{color:#000;font-size:var(--section-size);font-weight:600}
 body main :is(#faq,#startPage) .labRail>div:first-child .labAllLink{text-decoration:none;width:auto;min-width:0;background:none;border:0;padding:8px 0;font:500 13px P,sans-serif;color:#62656b}
@@ -6818,18 +6818,19 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
 
 ;(()=>{
 const stories=[
-['난자 채취 다음 날, 수정 결과는 어떻게 읽을까요?','난자 채취|미세수정|수정 확인','채취한 난자 수와 수정된 수는 달라질 수 있어요.','2PN은 전핵이 두 개 보였다는 뜻이에요.',
+['난자 채취부터 배양 4일째까지, 배아는 어떻게 자랄까요?','난자 채취|수정 확인|배아 배양','채취한 난자 수와 정상 수정이 확인된 수는 다를 수 있어요.','배양 중에는 매일 등급을 매기거나 결과를 알려주지 않는 날도 있어요.',
 '“어제 들은 숫자보다 줄었는데, 무슨 일이 있었을까요?” 병원에서 전화를 받으면 두 숫자부터 비교하게 돼요. 영국 케임브리지 IVF의 안내를 따라 연구실에서 어떤 사실을 새로 확인했는지 살펴볼게요.',
 '#채취 당일에 알 수 있는 것','연구실은 난포에서 얻은 액체 속에서 난자를 찾아요. 이때 알려주는 첫 숫자가 채취한 난자 수예요.',
 '일반 체외수정에서는 배양 접시 안에서 난자와 정자가 만나도록 해요. 미세수정(ICSI)은 성숙한 난자에 정자 한 개를 직접 넣는 방식이에요. 그래서 아직 성숙하지 않은 난자는 미세수정 대상에서 빠질 수 있어요.',
 '#다음 날, 두 개의 작은 원을 찾아요','이 센터는 수정 시도 약 18시간 후에 난자 안을 살펴봐요. 정자와 난자에서 온 유전정보가 각각 작은 원처럼 보이는데, 이를 전핵이라고 불러요. 전핵 두 개가 보이면 2PN이라고 기록해요. 연구실은 극체라는 작은 구조도 함께 살펴 정상 수정 여부를 판단해요.',
-'통화할 때는 ‘채취한 수 → 수정을 시도한 수 → 정상 수정을 확인한 수’ 순으로 적어 보세요. 어느 단계에서 숫자가 달라졌는지 알 수 있어요. 다음으로는 배아가 얼마나 자랐는지 언제 들을 수 있는지도 물어보세요.'],
-['배양 2~4일째, 연락이 없는 날엔 무슨 일이 일어날까요?','배아 배양|배아 등급|상실배','관찰과 연락 일정은 병원마다 달라요.','4일째에는 세포가 서로 가까이 붙으며 모양이 바뀌어요.',
-'수정 소식을 들은 뒤 하루가 지났는데 전화가 오지 않으면 휴대폰을 자꾸 확인하게 돼요. 영국 케임브리지 IVF의 배양 일정을 따라가 보면 매일 새 등급을 알려주기 어려운 이유를 알 수 있어요.',
+'채취한 수, 수정을 시도한 수, 정상 수정을 확인한 수를 차례로 적어 보세요. 어느 단계에서 숫자가 달라졌는지 알 수 있어요. 수정이 확인된 뒤부터는 배아의 세포가 어떻게 나뉘고 모이는지 살펴봐요.',
+
+
 '#2일째, 배양기 안에서 세포가 나뉘어요','한 개였던 세포가 둘로, 다시 넷으로 나뉘어요. 이 센터에서는 특별한 이유가 없으면 이날 현미경으로 관찰하기 위해 배아를 꺼내지 않아요. 배양기 안에서 계속 자라도록 두는 거예요.',
 '#3일째, 같은 날에도 서로 다른 모습','보통 여덟 개 안팎의 세포가 보이는 시기예요. 연구실은 배아마다 발달 상태를 살펴 등급을 매겨요. 같은 날 수정된 배아도 자라는 속도가 달라 여러 등급을 안내받을 수 있어요.',
 '#4일째, 세포의 경계가 흐려져요','따로 보이던 세포들이 산딸기 한 알처럼 촘촘하게 모여요. 이 단계의 배아를 상실배라고 해요. 이어서 안쪽에 작은 공간이 생기고 액체가 차기 시작해요.',
 '이처럼 모양이 빠르게 바뀌는 동안에는 등급을 매기기 어려워 이 센터는 4일째 평가를 쉬어요. 다음 안내일을 미리 확인하고 예정된 연락이 오지 않으면 병원에 문의해 보세요.'],
+null,
 ['5일째에 동결하지 않은 배아, 왜 하루 더 지켜볼까요?','배반포|유리화 동결|동결배아 이식','배아마다 배반포에 도달하는 시점이 달라요.','일부 배아는 6일째 다시 평가할 수 있어요.',
 '“오늘 두 개를 동결했고, 한 개는 내일 다시 볼게요.” 이런 안내를 받았다면 오늘 확인된 숫자와 내일까지 기다려야 하는 숫자를 따로 적어 두세요. 하루 사이에 배아의 모습이 달라질 수 있거든요.',
 '#배반포가 되면 무엇이 달라질까요?','배아 속에 액체가 찬 공간이 커지면 한쪽에 모여 있는 세포와 바깥을 둘러싼 세포가 구별돼요. 이 단계의 배아가 배반포예요. 안쪽 세포 덩어리는 앞으로 태아가 될 부분이고 바깥 세포층은 태반 형성에 참여해요.',
@@ -6837,13 +6838,13 @@ const stories=[
 '#유리화 동결은 어떤 뜻인가요?','배아를 아주 빠르게 냉각해 보관하는 방법이에요. 보관에 동의한 기간 안에 이 배아를 사용한다면 새로 난자를 채취하고 수정하는 과정을 다시 거치지 않고 이식을 준비할 수 있어요.',
 '마지막 통화에서는 “오늘까지 동결한 배아가 모두 몇 개인가요?”라고 물어보세요. 날짜별로 들은 숫자가 그날 추가한 수인지, 지금까지 합한 수인지 구분하기 쉬워져요.']]
 stories.push(['PGT 결과로 어디까지 알 수 있을까요?','PGT 결과 해석|PGT-A|PGT-M|PGT-SR',
-'결과지에서 ‘이상 없음’이라는 말 앞에 어떤 검사명이 붙어 있는지 살펴보세요.',
-'배아 한 개의 검사 결과와 한 번의 난자 채취로 아이를 만날 가능성은 서로 다른 정보예요.',
-'“PGT-M에서 우리 가족의 유전자 변이가 발견되지 않았대요. 그럼 염색체 수도 괜찮다는 뜻일까요?” 결과지를 읽을 때는 검사 이름부터 확인하면 이 질문에 답하기 쉬워져요.',
+'PGT-M과 PGT-A는 확인하는 항목이 달라요. 같은 배아라도 두 검사 결과가 다르게 나올 수 있어요.',
+'모자이시즘 의심 결과에 적힌 수치는 배아 전체에서 이상이 있는 세포의 비율을 뜻하지 않아요.',
+'한 배아의 결과지에 ‘PGT-M에서 가족의 변이가 검출되지 않음’과 ‘PGT-A에서 염색체 수 이상이 확인됨’이 함께 적혀 있다면, 어느 쪽을 믿어야 할까요? 두 결과는 동시에 성립할 수 있어요.',
 '#어떤 항목을 검사했나요?',
 'PGT는 배아를 자궁에 이식하기 전에 하는 유전검사예요. 뒤에 붙는 알파벳에 따라 확인하는 항목이 달라요.',
 'PGT-M은 가족에게서 이미 확인된 특정 유전자 변이가 배아에 전달됐는지 살펴봐요. PGT-A는 염색체 수가 많거나 적은지, PGT-SR은 부모의 염색체 구조 변화로 인해 배아에서 염색체 일부가 더 있거나 빠졌는지 확인해요.',
-'그래서 처음 질문에 대한 답은 “PGT-M 결과만으로는 알 수 없어요”예요. 두 검사를 함께 받았다면 같은 배아 번호에 적힌 PGT-A 결과를 따로 확인해 보세요.',
+'예를 들어 가족에게 알려진 특정 유전자 변이를 물려받지 않은 배아에서도 21번 염색체가 하나 더 발견될 수 있어요. 두 검사를 함께 받았다면 같은 배아 번호를 찾아 각 검사에서 무엇을 확인했는지 나란히 읽어 보세요.',
 '#‘모자이시즘 의심’은 어떻게 읽을까요?',
 '배아의 바깥쪽에서 채취한 세포 몇 개를 함께 검사하면, 특정 염색체의 양이 정상 범위와 이상 범위 사이로 측정될 때가 있어요. 염색체 수가 다른 세포들이 섞여 있을 가능성이 있어 ‘모자이시즘 의심’이라고 표시해요.',
 '측정 과정의 영향으로도 이런 신호가 나타날 수 있어요. 결과지에 적힌 비율을 배아 전체에서 이상이 있는 세포의 비율로 그대로 읽기는 어려워요. 이식을 고민한다면 어떤 염색체에서 신호가 나왔는지, 임신 후 어떤 검사를 고려할지 유전상담에서 함께 짚어 보세요.',
@@ -6853,16 +6854,19 @@ stories.push(['PGT 결과로 어디까지 알 수 있을까요?','PGT 결과 해
 '한 번의 채취로 얻은 배아들을 차례로 이식해 적어도 한 번 출산했는지 보는 누적 출생률에는 이식까지 가지 못한 경우도 포함할 수 있어요. 따라서 이식당 착상률이 높아 보여도 PGT-A가 모든 사람의 누적 출생률을 높인다고 결론 내릴 수는 없어요.',
 '#상담 때 이렇게 물어보세요',
 '“이 배아에서 확인한 항목과 아직 모르는 부분은 각각 무엇인가요? 지금 설명해 주신 확률은 이식한 배아를 기준으로 한 건가요, 난자 채취 한 번을 기준으로 한 건가요?” 두 답을 나눠 들으면 검사 결과가 내 다음 결정에 어떤 도움을 주는지 더 분명해져요.'])
-const cover=n=>n===3?'background:#d8f6f4 url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2Q5ZmFmMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JjZTNmYyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4NmI5ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNTRmZTMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCAwaDgwMHY0MDBIMHoiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtOSAzOTAgMjAwKSI+PHJlY3QgeD0iMjg0IiB5PSI2MCIgd2lkdGg9IjIwNyIgaGVpZ2h0PSIyODgiIHJ4PSIyNCIgZmlsbD0iIzc1YWNkZiIgb3BhY2l0eT0iLjM1Ii8+PHJlY3QgeD0iMjc0IiB5PSI0NyIgd2lkdGg9IjIwNyIgaGVpZ2h0PSIyODgiIHJ4PSIyNCIgZmlsbD0id2hpdGUiLz48cmVjdCB4PSIzMjciIHk9IjM0IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjMzIiByeD0iMTMiIGZpbGw9InVybCgjYikiLz48cGF0aCBzdHJva2U9IiNjMWQ1ZmMiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTMxMyAxMDhoMTI1TTMxMyAxNDhoNjhNMzEzIDE4OGg0Mk0zMTMgMjI4aDM1TTMxMyAyNjhoNzYiLz48L2c+PGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBzdHJva2U9IiMyNjNlYWEiIHN0cm9rZS13aWR0aD0iMzUiIGQ9Ik00ODUgMjUwbDc5IDc5Ii8+PGNpcmNsZSBjeD0iNDM0IiBjeT0iMTk1IiByPSI5NyIgZmlsbD0iI2VmZmFmZiIgc3Ryb2tlPSJ1cmwoI2IpIiBzdHJva2Utd2lkdGg9IjE4Ii8+PHBhdGggZD0iTTM5OSAxNDZjMCA1MiA3MCA0NiA3MCA5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY5MWFjIiBzdHJva2Utd2lkdGg9IjI3Ii8+PHBhdGggZD0iTTQ2OSAxNDZjMCA1Mi03MCA0Ni03MCA5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2IpIiBzdHJva2Utd2lkdGg9IjI3Ii8+PC9nPjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNNTUyIDYzcTEgMjcgMjcgMjgtMjYgMS0yNyAyOC0xLTI3LTI3LTI4IDI2LTEgMjctMjhNMjI4IDE5NHExIDE4IDE5IDE5LTE4IDEtMTkgMTktMS0xOC0xOS0xOSAxOC0xIDE5LTE5Ii8+PC9zdmc+) center/cover no-repeat':'background-position:center '+50*n+'%'
+const cover=n=>n===3?'background:#c6d6fc url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDI9Ii40NSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4ZWI1ZmYiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzQ0N2FmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0NDhjNiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgyPSIuMyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNGYxZmYiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InJvc2UiIHgyPSIuNDUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZjOWM2Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZmOGVhOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YxNWM4YSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xhc3MiIGN4PSIuMzIiIGN5PSIuMjgiIHI9Ii44Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iI2UyZWJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JjY2JmOCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMjJRMi0yIDE5IDBRMiAyIDAgMjJRLTIgMi0xOSAwUS0yLTIgMC0yMiIgZmlsbD0id2hpdGUiLz4KPC9kZWZzPgo8cGF0aCBmaWxsPSIjYzZkNmZjIiBkPSJNMCAwaDgwMHY0MDBIMHoiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTExIDM1OSAyMDApIj4KPHJlY3QgeD0iMjYyIiB5PSI2OCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIyODEiIHJ4PSIyNiIgZmlsbD0iIzkxYWVmMCIgb3BhY2l0eT0iLjU4Ii8+CjxyZWN0IHg9IjI1MyIgeT0iNTUiIHdpZHRoPSIyMjAiIGhlaWdodD0iMjgxIiByeD0iMjYiIGZpbGw9InVybCgjcGFwZXIpIi8+CjxyZWN0IHg9IjMxMSIgeT0iNDEiIHdpZHRoPSIxMDQiIGhlaWdodD0iMzgiIHJ4PSIxMyIgZmlsbD0idXJsKCNibHVlKSIvPgo8cGF0aCBzdHJva2U9IiNiNmNjZmYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI4OSAxMTRoNTFNMjg5IDE0NGgxMjBNMjg5IDI1OGgxMTNNMjg5IDI4N2g2OCIvPgo8ZyBmaWxsPSJ1cmwoI2JsdWUpIj48cmVjdCB4PSIyODUiIHk9IjIwMyIgd2lkdGg9IjE0IiBoZWlnaHQ9IjI4IiByeD0iNyIvPjxyZWN0IHg9IjMwOSIgeT0iMTgwIiB3aWR0aD0iMTQiIGhlaWdodD0iNTEiIHJ4PSI3Ii8+PHJlY3QgeD0iMzMzIiB5PSIxOTEiIHdpZHRoPSIxNCIgaGVpZ2h0PSI0MCIgcng9IjciLz48L2c+PC9nPgo8ZyBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgo8cGF0aCBkPSJNNTEzIDI2MWw3MCA3MCIgc3Ryb2tlPSIjMjUzZmJjIiBzdHJva2Utd2lkdGg9IjM3Ii8+CjxwYXRoIGQ9Ik01MTYgMjU2bDcwIDcwIiBzdHJva2U9InVybCgjYmx1ZSkiIHN0cm9rZS13aWR0aD0iMjkiLz4KPGNpcmNsZSBjeD0iNDUxIiBjeT0iMTg4IiByPSIxMDgiIGZpbGw9InVybCgjZ2xhc3MpIiBzdHJva2U9InVybCgjYmx1ZSkiIHN0cm9rZS13aWR0aD0iMTkiLz4KPGNpcmNsZSBjeD0iNDUxIiBjeT0iMTg4IiByPSI5NiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoMjIgNDUxIDE4OCkiPgo8cGF0aCBkPSJNNDIyIDE0Mmg1OG0tNDggMjFoMzhtLTM4IDUxaDM4bS00OCAyMWg1OCIgc3Ryb2tlPSIjYTZiZGZhIiBzdHJva2Utd2lkdGg9IjkiLz4KPHBhdGggZD0iTTQxNCAxMjZjMCA2NiA3NCA1OCA3NCAxMjQiIHN0cm9rZT0idXJsKCNyb3NlKSIgc3Ryb2tlLXdpZHRoPSIyMSIvPgo8cGF0aCBkPSJNNDg4IDEyNmMwIDY2LTc0IDU4LTc0IDEyNCIgc3Ryb2tlPSJ1cmwoI2JsdWUpIiBzdHJva2Utd2lkdGg9IjIxIi8+PC9nPgo8cGF0aCBkPSJNMzc1IDE0N3ExMy0yNCAzNS0zMiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PC9nPgo8dXNlIGhyZWY9IiNzcGFyayIgeD0iNTY5IiB5PSI3OSIvPjx1c2UgaHJlZj0iI3NwYXJrIiB4PSIyMTQiIHk9IjI0NiIvPjxjaXJjbGUgY3g9IjU4OSIgY3k9IjEwOSIgcj0iNiIgZmlsbD0id2hpdGUiLz48L3N2Zz4K) center/cover no-repeat':'background-position:center '+50*n+'%'
 const pgtRefs='<a target="_blank" rel="noopener" href="https://www.hfea.gov.uk/treatments/embryo-testing-and-treatments-for-disease/pre-implantation-genetic-testing-for-monogenic-disorders-pgt-m-and-pre-implantation-genetic-testing-for-chromosomal-structural-rearrangements-pgt-sr/">영국 인간수정배아관리청(HFEA) · PGT-M과 PGT-SR의 목적과 한계 ↗</a><br><a target="_blank" rel="noopener" href="https://www.asrm.org/practice-guidance/practice-committee-documents/the-use-of-preimplantation-genetic-testing-for-aneuploidy-a-committee-opinion-2024/">미국생식의학회(ASRM) · PGT-A의 임상 활용과 근거, 모자이시즘과 연령별 결과 해석(2024) ↗</a>'
-const rail=detail=>`<div class="labRail"><div><b>${detail?'전체 아티클':'아티클'}</b><a class="labAllLink" href="/articles/">전체보기</a></div><div class="labCards">${stories.map(([title],i)=>`<a href="/articles/?article=${i+1}"><div class="labPic" style="${cover(i)}"></div>${title}<time>2026. 12. 28</time></a>`).join('')}</div></div>`
+const dates=['2026-12-28',null,'2026-12-28','2026-12-28']
+const newest=stories.map((story,i)=>({story,i,date:dates[i]})).filter(row=>row.story)
+ .sort((a,b)=>b.date.localeCompare(a.date)||b.i-a.i)
+const rail=detail=>`<div class="labRail"><div><b>${detail?'전체 아티클':'아티클'}</b><a class="labAllLink" href="/articles/">전체보기</a></div><div class="labCards">${newest.map(({story:[title],i,date})=>`<a href="/articles/?article=${i+1}"><div class="labPic" style="${cover(i)}"></div>${title}<time>${date.replaceAll('-','. ')}</time></a>`).join('')}</div></div>`
 let box=document.querySelector('#faq .fqBox')
 
 document.querySelector('#startPage').insertAdjacentHTML('beforeend',rail(false))
 const article=new URLSearchParams(location.search).get('article')
 const standalone=/^\/articles\/?$/.test(location.pathname)
 const archive=article==='all'||(standalone&&!article)
-const i=Number(article)-1
+const i=article==='2'?0:Number(article)-1
 if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))){
  const [title,tags,a,b,...copy]=archive?['전체 아티클']:stories[i]
  window.ieumArticleTitle=title+' | 이음'
@@ -6880,7 +6884,7 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
  if(archive){
   const compact=new URLSearchParams(location.search).get('view')==='list'
   const limit=6
-  const pages=Math.max(1,Math.ceil(stories.length/limit))
+  const pages=Math.max(1,Math.ceil(newest.length/limit))
   const requested=Number(new URLSearchParams(location.search).get('page'))
   const current=Number.isInteger(requested)?Math.min(pages,Math.max(1,requested)):1
   const offset=(current-1)*limit
@@ -6895,13 +6899,13 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
   box.className='labArchive'+(compact?' labCompact':'')
   box.innerHTML=`<div class="labHeading"><h1>전체 아티클</h1>
    <a class="labView" aria-label="${compact?'카드 보기':'리스트 보기'}" title="${compact?'카드 보기':'리스트 보기'}" href="/articles/?page=${current}${compact?'':'&view=list'}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${compact?'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z':'M3 5h1M8 5h13M3 12h1M8 12h13M3 19h1M8 19h13'}"/></svg></a></div>
-   ${stories.slice(offset,offset+limit).map(([name,tags,a,b,excerpt],index)=>`<a class="labEntry" href="/articles/?article=${offset+index+1}">
-    <div class="labCover"><div class="labPic" style="${cover(offset+index)}"></div></div>
-    <div class="labText"><div class="labLabels"><span>${offset+index===3?'PGT-M':tags.startsWith('난자 채취|')?'시험관':'배아/이식'}</span><span>${tags.startsWith('난자 채취|')?'수정 확인':tags.split('|')[0]}</span></div>
-    <h2>${name}</h2><p class="labExcerpt">${excerpt}</p><time datetime="2026-12-28">2026. 12. 28</time></div></a>`).join('')}${pager}`
+   ${newest.slice(offset,offset+limit).map(({story:[name,tags,a,b,excerpt],i,date})=>`<a class="labEntry" href="/articles/?article=${i+1}">
+    <div class="labCover"><div class="labPic" style="${cover(i)}"></div></div>
+    <div class="labText"><div class="labLabels"><span>${i===3?'PGT-M':tags.startsWith('난자 채취|')?'시험관':'배아/이식'}</span><span>${tags.startsWith('난자 채취|')?'수정 확인':tags.split('|')[0]}</span></div>
+    <h2>${name}</h2><p class="labExcerpt">${excerpt}</p><time datetime="${date}">${date.replaceAll('-','. ')}</time></div></a>`).join('')}${pager}`
   return
  }
- box.innerHTML=`<div class="labStory"><strong>${i===3?'자주 묻는 질문 시리즈':'배아연구실의 일주일'}</strong><h1>${title}</h1><div class="labMeta">2026.12.28　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${cover(i)}"></div><ul><li>${a}</li><li>${b}</li></ul>${copy.map(x=>x.startsWith('#')?'<h2>'+x.slice(1)+'</h2>':'<p>'+x+'</p>').join('')}<div class="labRefs"><b>참고자료</b><div>${i===3?pgtRefs:`Cambridge IVF, Cambridge University Hospitals NHS Foundation Trust.<br><a target="_blank" rel="noopener" href="https://www.cambridge-ivf.nhs.uk/your-journey/what-happens-in-the-lab/">What happens in the lab? ↗</a><br>참고한 부분　${['난자 채취와 수정 방법, 수정 여부 확인','초기 세포 분열, 배아 등급 평가와 상실배 형성','배반포 평가와 유리화 동결, 동결배아 이식'][i]}`}</div><button aria-expanded="false">더보기</button></div><div class="labTags" aria-label="태그">${tags.split('|').map(t=>'<mark>'+t+'</mark>').join('')}</div>${rail(true)}</div>`
+ box.innerHTML=`<div class="labStory"><strong>${i===3?'자주 묻는 질문 시리즈':'배아연구실의 일주일'}</strong><h1>${title}</h1><div class="labMeta">${dates[i].replaceAll('-','.')}　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${cover(i)}"></div><ul><li>${a}</li><li>${b}</li></ul>${copy.map(x=>x.startsWith('#')?'<h2>'+x.slice(1)+'</h2>':'<p>'+x+'</p>').join('')}<div class="labRefs"><b>참고자료</b><div>${i===3?pgtRefs:`Cambridge IVF, Cambridge University Hospitals NHS Foundation Trust.<br><a target="_blank" rel="noopener" href="https://www.cambridge-ivf.nhs.uk/your-journey/what-happens-in-the-lab/">What happens in the lab? ↗</a><br>참고한 부분　${['난자 채취와 수정 확인부터 배양 4일째 상실배까지','초기 세포 분열, 배아 등급 평가와 상실배 형성','배반포 평가와 유리화 동결, 동결배아 이식'][i]}`}</div><button aria-expanded="false">더보기</button></div><div class="labTags" aria-label="태그">${tags.split('|').map(t=>'<mark>'+t+'</mark>').join('')}</div>${rail(true)}</div>`
  box.querySelector('#labShare').onclick=async e=>{const btn=e.currentTarget;try{if(navigator.share)await navigator.share({title,url:location.href});else{await navigator.clipboard.writeText(location.href);btn.textContent='복사했어요'}}catch(err){if(err.name!=='AbortError')prompt('링크 복사',location.href)}}
  const ref=box.querySelector('.labRefs'),toggle=ref.querySelector('button')
  toggle.onclick=()=>{const on=ref.classList.toggle('expanded');toggle.textContent=on?'접기':'더보기';toggle.setAttribute('aria-expanded',on)}
