@@ -3593,6 +3593,9 @@ body dialog.menuDrawer button[aria-label="전체 메뉴 닫기"]{border:0;outlin
 body dialog.menuDrawer button[aria-label="전체 메뉴 닫기"]:focus-visible svg{color:#397cdb}
 body dialog.menuDrawer .hospitalLinks{row-gap:5px}
 body dialog.menuDrawer .menuArticles>button{grid-column:1/-1}
+#guideNav{display:none}
+body.reading:has(#faq>.fqBox:not([hidden]))>header{display:none!important}
+body.reading:has(#faq>.fqBox:not([hidden]))>#guideNav{display:block;position:sticky;top:0;z-index:90;background:white;border-bottom:1px solid #f2f4f6}
 #faq #guideSearch .guideField{border-radius:999px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
@@ -7023,6 +7026,24 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
 }
 })()
 
+;(()=>{
+ const bar=document.createElement('div')
+ bar.id='guideNav'
+ document.querySelector('body>header').after(bar)
+ const top=bar.attachShadow({mode:'open'})
+ top.innerHTML="<style>*{box-sizing:border-box}header{max-width:620px;margin:auto;padding:0 20px;font:14px P,sans-serif;color:#191f28;letter-spacing:normal}\na{text-decoration:none;color:inherit}button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;display:grid;place-items:center;width:44px;height:44px;margin-right:-6px}\nheader div,nav{display:flex;justify-content:space-between;align-items:center;height:56px}\nheader div a{display:flex;align-items:center;height:44px}\nnav{height:44px;gap:16px;color:#737e8b;overflow:auto;white-space:nowrap;scrollbar-width:none}\nnav a{line-height:44px}nav::-webkit-scrollbar{display:none}\noutput{position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);background:#191f28;color:white;border-radius:22px;padding:12px 20px;font:14px P,sans-serif;white-space:nowrap}</style><header><div><a href=\"/\" aria-label=\"이음 홈\"><svg width=\"54\" height=\"17\" viewBox=\"30.6 61.35 79.49 25.1\" fill=\"black\" aria-hidden=\"true\">    <path d=\"M34.61,61.35v24.86h-4.01v-24.86H34.61Z\"/>    <path d=\"M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z\"/>    <path d=\"M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z\"/>    <path d=\"M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z\"/>  </svg></a><button id=\"copyLinkBtn\" aria-label=\"링크 복사\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg></button></div>\n<nav><a href=\"/\">홈</a><a href=\"/pgt-m\">PGT-M</a><a href=\"/hospitals\">진행병원</a><a href=\"/records\">함께기록</a><a href=\"/notes\">메모</a><a href=\"/support\">지원사업</a></nav></header><output hidden role=\"status\"></output>"
+ const toast=top.querySelector('output')
+ let timer
+ top.querySelector('#copyLinkBtn').onclick=async()=>{
+  const url=siteOrigin+(isHcgPage&&!location.hash?'/hcg/':'/insight/')
+  try{await navigator.clipboard.writeText(url)}
+  catch{prompt('링크를 복사해 주세요',url);return}
+  toast.textContent='링크가 복사되었어요'
+  toast.hidden=false
+  clearTimeout(timer)
+  timer=setTimeout(()=>toast.hidden=true,2000)
+ }
+})()
 ;(()=>{
  if(!isHcgPage)return
  const faq=document.querySelector('#faq .fqBox')
