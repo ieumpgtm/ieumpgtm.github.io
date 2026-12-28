@@ -3344,9 +3344,9 @@ body main #faq .labArchive h2{display:block;color:black;font:600 clamp(16px,2vw,
 #faq .labEntry time{display:block;margin-left:5px;color:#626975;font-size:14px}
 #faq .labEntry:is(:hover,:focus-visible) h2{text-decoration:underline}
 #faq .labPager{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1vw,8px)}
-#faq .labPager>*{display:grid;place-items:center;width:min(11vw,42px);height:min(11vw,42px);border-radius:10px;font:600 16px P,sans-serif;color:#646878}
-#faq .labPager [aria-current]{background:#eff6ff;color:#0b1038}
-#faq .labPager>:is(:first-child,:last-child){font:24px Arial;color:#252a31}
+#faq .labPager>*{display:grid;place-items:center;width:min(10vw,34px);height:min(10vw,34px);border-radius:8px;font:600 14px P,sans-serif;color:#646878}
+#faq .labPager [aria-current]{background:#eef0f2;color:#34383e}
+#faq .labPager>:is(:first-child,:last-child){font:20px Arial;color:#252a31}
 #faq .labPager [aria-disabled]{opacity:.3}
 
 @media(min-width:821px){
@@ -6783,7 +6783,7 @@ const stories=[
 '#하루 더 관찰하는 이유','영국 케임브리지 IVF에서는 5일째 이식이나 동결에 적합한지 살펴봐요. 이날 기준에 이르지 못한 배아 중에는 6일째 배반포로 자라는 경우가 있어요. 다음 날 다시 평가해 동결할 배아가 더 있는지 확인해요.',
 '#유리화 동결은 어떤 뜻인가요?','배아를 아주 빠르게 냉각해 보관하는 방법이에요. 보관에 동의한 기간 안에 이 배아를 사용한다면 새로 난자를 채취하고 수정하는 과정을 다시 거치지 않고 이식을 준비할 수 있어요.',
 '마지막 통화에서는 “오늘까지 동결한 배아가 모두 몇 개인가요?”라고 물어보세요. 날짜별로 들은 숫자가 그날 추가한 수인지, 지금까지 합한 수인지 구분하기 쉬워져요.']]
-const rail=detail=>`<div class="labRail"><div><b>${detail?'전체 아티클':'아티클'}</b><a class="labAllLink" href="/insight/?article=all">전체보기</a></div><div class="labCards">${stories.map(([title],i)=>`<a href="/insight/?article=${i+1}">${detail?'':'<em>0'+(i+1)+'</em>'}<div class="labPic" style="background-position:center ${50*(i%3)}%"></div>${title}<time>2026. 12. 28</time></a>`).join('')}</div></div>`
+const rail=detail=>`<div class="labRail"><div><b>${detail?'전체 아티클':'아티클'}</b><a class="labAllLink" href="/insight/?article=all">전체보기</a></div><div class="labCards">${stories.map(([title],i)=>`<a href="/insight/?article=${i+1}"><div class="labPic" style="background-position:center ${50*(i%3)}%"></div>${title}<time>2026. 12. 28</time></a>`).join('')}</div></div>`
 let box=document.querySelector('#faq .fqBox')
 box.insertAdjacentHTML('beforeend',rail(false))
 const article=new URLSearchParams(location.search).get('article')
