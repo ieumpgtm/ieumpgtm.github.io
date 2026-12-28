@@ -3566,6 +3566,48 @@ body main #startPage #startQuestions details .homeAnswer.isLong{margin-bottom:4p
 #startQuestions .previewMore,.faqSources .sourceMore{display:block;width:fit-content;margin:0 0 10px auto;border:0;background:none;color:#4e5968;font:600 13px/20px P,sans-serif;padding:10px 4px;cursor:pointer}
 #startQuestions .previewMore[hidden],.faqSources [hidden]{display:none!important}
 .faqSources .sourceCard{margin-top:12px}
+#faq #guideSearch .guideField{border-radius:999px;overflow:hidden;padding-inline:5px 14px}
+#startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
+#startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
+body dialog.menuDrawer .menuTools svg{color:#535d6b;padding:4px}
+#hcgCalc .faqHero{padding-bottom:24px}
+#hcgCalc .hcBody{max-width:620px;margin:auto;padding:28px 0;color:#333d4b;font:400 14px/1.6 P,sans-serif}
+#hcgCalc form{display:block;margin:0 0 36px}
+#hcgCalc label,#hcgCalc .hcResult>b{display:block;font-weight:600;font-size:15px}
+#hcgCalc .hcPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#hcgCalc .hcField,#hcgCalc select{width:100%;height:52px;margin:8px 0 24px;border:1px solid #dfe3e8;border-radius:13px;background:white;display:flex;align-items:center;gap:4px;padding:0 13px;color:#333d4b;font:400 15px P,sans-serif;box-sizing:border-box}
+#hcgCalc .hcField:focus-within{border-color:#ff7637;box-shadow:0 0 0 2px #fff0e7}
+#hcgCalc input{min-width:0;width:100%;height:100%;padding:0;border:none;background:transparent;outline:none;font:500 16px P,sans-serif;color:#202632;appearance:textfield}
+#hcgCalc input::-webkit-inner-spin-button{appearance:none}
+#hcgCalc small,#hcgCalc .hcField span{font:400 13px P,sans-serif;color:#707b89;white-space:nowrap}
+#hcgCalc .hcInterval,#hcgCalc .hcInterval div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#hcgCalc button{border:none;cursor:pointer;font:600 15px P,sans-serif;background:#f2f4f6;color:#4e5968;border-radius:13px;min-height:50px}
+#hcgCalc .hcInterval button{min-height:34px;padding:0 12px;font-size:13px;border-radius:22px}
+#hcgCalc button[aria-pressed=true]{color:white;background:#202632}
+#hcgCalc .hcActions{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+#hcgCalc button[type=submit]{background:#ff641f;color:white}
+#hcgCalc p{font:400 14px/1.75 P,sans-serif;color:#596574;margin:12px 0;word-break:keep-all;overflow-wrap:anywhere}
+#hcgCalc p.hcError{color:#be3616}
+#hcgCalc .hcResult{background:#f7f8fa;padding:24px;border-radius:18px;scroll-margin-top:72px;overflow-wrap:anywhere}
+#hcgCalc .hcResult strong{display:block;font:700 28px/1.5 P,sans-serif;color:#222b39}
+#hcgCalc dl{display:grid;grid-template-columns:auto 1fr;gap:12px 8px;padding:20px 0;margin:20px 0;border-block:1px solid #dfe3e8}
+#hcgCalc dd{margin:0;text-align:right;font-weight:600}
+#hcgCalc .hcBar{display:flex;align-items:center;gap:12px;margin:12px 0}
+#hcgCalc .hcBar div{flex:1;background:#e8ebef;border-radius:8px}
+#hcgCalc .hcBar i{display:block;height:9px;background:#99b7ed;border-radius:8px}
+#hcgCalc .hcBar+.hcBar i{background:#ff8b52}
+body main #faq #hcgCalc h2{font:600 18px/1.45 P,sans-serif!important;margin:40px 0 16px}
+#hcgCalc table{width:100%;border-collapse:collapse;border-top:2px solid #333d4b;font-variant-numeric:tabular-nums}
+#hcgCalc :is(th,td){padding:12px 10px;border-bottom:1px solid #e5e8eb;text-align:left}
+#hcgCalc :is(th,td):last-child{text-align:right}
+#hcgCalc .hcSelected{background:#fff2e8;color:#ad410c;font-weight:600}
+@media(max-width:420px){#hcgCalc .hcPair{gap:10px}#hcgCalc .hcField{padding-inline:9px}#hcgCalc .hcField span{font-size:11px}#hcgCalc .hcInterval button{padding:0 9px}}
+#hcgCalc label{padding:0;margin:0;border:0;min-height:0}
+#hcgCalc label small{display:inline;margin-left:4px}
+body main #faq #hcgCalc .hcResult b{color:#333d4b}
+#hcgCalc .hcResult:focus{outline:none}
+#hcgCalc .hcBar b{max-width:50%;text-align:right}
+
 
 
 
@@ -3604,7 +3646,8 @@ const publicPages=[
 
 // Shared by the HTML parser and subsequent hash navigation.
 const tabRoutes=[0,1,2,4,3]
-const pathHash=location.pathname.startsWith('/articles/')?'#insight':publicPages.find(p=>p[0]===(location.pathname.replace(/\/$/, '')||'/'))?.[1]||'#home'
+const isHcgPage=location.pathname.replace(/\/$/,'')==='/hcg'
+const pathHash=isHcgPage||location.pathname.startsWith('/articles/')?'#insight':publicPages.find(p=>p[0]===(location.pathname.replace(/\/$/, '')||'/'))?.[1]||'#home'
 function resolvePage(hash){
  hash=hash||pathHash
  const hospital=hash.match(/^#hospital-([0-6])$/)
@@ -3615,7 +3658,7 @@ function resolvePage(hash){
 function markMenu(page){
  if(document.body.classList.contains('adminPage')){document.title='이음 관리 | IEUM';return}
  const hash=['#pgt','#hospitals','#survey','#hospitals','#support','#memo','#insight','#home'][page]
- const [path,,title,description]=publicPages.find(p=>p[1]===hash)
+ const [path,,title,description]=isHcgPage&&!location.hash?["/hcg/","","hCG 계산기 | 이음","두 번의 혈중 hCG 수치로 배가 시간과 변화율을 계산해 보세요."]:publicPages.find(p=>p[1]===hash)
  document.title=(!location.hash&&window.ieumArticleTitle)||title
  document.querySelector('link[rel=canonical]').href=(!location.hash&&window.ieumArticleTitle)?siteOrigin+'/articles/'+location.search:siteOrigin+path
  for(const [key,value] of [['og:title',title],['og:description',description],['og:url',siteOrigin+path],['description',description]]){
@@ -3803,7 +3846,7 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <a href="#pgt"><i><svg viewBox="0 0 32 32" stroke="#6f9fe5" stroke-width="3" fill="none"><path d="M8 2C8 19 24 13 24 30M24 2C24 19 8 13 8 30"/><path stroke-width="2" d="M9 6H23M11 11H21M11 21H21M9 26H23"/></svg></i>PGT-M</a>
 <a href="/hospitals" data-tab="hospitals"><i><svg viewBox="0 0 32 32"><rect x="1" y="12" width="30" height="18" rx="3" fill="#86baf6"/><rect x="7" y="2" width="18" height="28" rx="3" fill="#badfff"/><path stroke="#488fdb" stroke-width="5" d="M16 30V21"/><path stroke="#fff" stroke-width="3" d="M16 6V16M11 11H21"/></svg></i>진행병원</a>
 <a href="/records" data-tab="survey"><i><svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="27" rx="4" fill="#63c9b4"/><rect x="7" y="7" width="18" height="21" rx="2" fill="white"/><rect x="10" y="1" width="12" height="8" rx="3" fill="#38af98"/><path fill="none" stroke="#49bfa8" stroke-width="2" d="M10 14l2 2 3-4M17 14h5M10 21l2 2 3-4M17 21h5"/></svg></i>함께기록</a>
-<a href="/notes" aria-label="메모장" data-tab="memo"><i><svg viewBox="0 0 32 32"><rect x="5" y="4" width="23" height="26" rx="4" fill="#ffd26b"/><path stroke="#e79e32" stroke-width="3" d="M10 1V8M16 1V8M22 1V8"/><path stroke="#fff" stroke-width="2" d="M10 14h13M10 19h13M10 24h8"/></svg></i>메모</a>
+<a href="/hcg/"><i><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="28" rx="5" fill="#ffb435"/><rect x="8" y="5" width="16" height="7" rx="2" fill="#fff6d7"/><path d="M10 17h1m4 0h1m5 0h1m-12 5h1m4 0h1m5 0v3" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></i>계산기</a>
 <a href="/articles/"><i><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="21" height="24" rx="4" fill="#ffc57d" transform="rotate(-9 15 18)"/><rect x="8" y="3" width="20" height="25" rx="4" fill="#ff9847"/><path d="M13 10h10m-10 5h10m-10 5h6" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg></i>아티클</a>
 <a href="#insight"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14C3 6 9 2 16 2s14 4 14 12-6 13-14 13h-3l-7 4 1-7Q3 20 3 14" fill="#a486ee"/><path d="M12 11a4 4 0 1 1 6 3.5q-2 1-2 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="22" r="1.65" fill="#fff"/></svg></i>질문</a>
 </div>
@@ -3831,6 +3874,7 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <g stroke="#ffad74" stroke-width="1.6" stroke-linecap="round"><path d="M89 13l3-5m1 10 6-3"/></g>
 <circle cx="78" cy="63" r="11" fill="#ff793b" stroke="white" stroke-width="1.6" filter="url(#softLift)"/>
 <path d="M74 63h8m-4-4v8" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+<a class="promo hcgPromo" href="/hcg/"><span>hCG 계산기<small>두 번의 피검사로 배가 시간 알아보기 ›</small></span><svg viewBox="0 0 116 90" aria-hidden="true"><defs><linearGradient id="hcGold" x2=".5" y2="1"><stop stop-color="#ffbf4d"/><stop offset="1" stop-color="#ff8437"/></linearGradient></defs><g transform="rotate(11 69 46)"><rect x="42" y="13" width="55" height="70" rx="11" fill="#ea752e"/><rect x="40" y="9" width="55" height="70" rx="11" fill="url(#hcGold)"/><rect x="47" y="17" width="41" height="19" rx="5" fill="#fff8e9"/><path d="M54 30l7-5 7 3 12-7" stroke="#e87826" stroke-width="2" fill="none"/><path d="M52 46h2m11 0h2m11 0h3M52 57h2m11 0h2m11 0v11M52 68h15" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><circle cx="35" cy="57" r="17" fill="#fff"/><path d="M35 67s-14-10-9-16q4-5 9 1 5-6 9-1c5 6-9 16-9 16" fill="#ff7875"/><path d="M24 12q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8" fill="white"/></svg></a>
 <button class="promo recordPromo" onclick="openRecords()"><span>기록모아<small>단계별 비용과 기간을 확인해요</small></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 80" class="phoneArt" aria-hidden="true">
 <defs>
 <linearGradient id="board" x2=".4" y2="1"><stop stop-color="#b2afff"/><stop offset="1" stop-color="#6662d4"/></linearGradient>
@@ -3856,7 +3900,7 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <path d="M84 62l3 3 5-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </g></svg></button>
 </div>
-<div class="promoDots"><button aria-label="홈 화면 추가 안내 배너" aria-pressed="true"></button><button aria-label="기록모아 배너" aria-pressed="false"></button></div>
+<div class="promoDots"><button aria-label="홈 화면 추가 안내 배너" aria-pressed="true"></button><button aria-label="hCG 계산기 배너" aria-pressed="false"></button><button aria-label="기록모아 배너" aria-pressed="false"></button></div>
 </div>
 
 </section>
@@ -5257,11 +5301,16 @@ $('#menuOpen').onclick=()=>{
   return button
  }
  const quick=document.createElement('div')
- quick.className='menuQuick'
- art.push('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>')
- quick.append(entry('자주 묻는 질문',1,()=>show(5)),entry('아티클',art.length-1,()=>location.assign('/articles/')))
- quick.firstElementChild.classList.add('menuInsight')
- quick.lastElementChild.classList.add('menuRecords')
+ quick.className='navGroup menuTools'
+ quick.innerHTML='<h3>정보와 도구</h3>'
+ const utility=(label,path,go)=>{
+  art.push('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>')
+  return entry(label,art.length-1,go)
+ }
+ quick.append(
+  utility('자주 묻는 질문','M21 11a9 9 0 1 0-16 5l-1 5 5-2a9 9 0 0 0 12-8M10 8a2.2 2.2 0 1 1 3 2l-1 1v1m0 3h.01',()=>show(5)),
+  utility('아티클','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',()=>location.assign('/articles/')),
+  utility('hCG 계산기','M4 2h16v20H4zM8 6h8v3H8zM8 13h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1',()=>location.assign('/hcg/')))
  d.append(quick)
  const groupsMenu=[
  ['PGT-M',0,['진행 과정','검사 허용 질환'],['.process','#policy']],
@@ -5728,7 +5777,7 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
 
 ;(()=>{
  const rail=$('.promoTrack'),dots=[...document.querySelectorAll('.promoDots button')]
- const update=()=>dots.forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(rail.scrollLeft>rail.clientWidth/2)))
+ const update=()=>dots.forEach((b,i)=>b.setAttribute('aria-pressed',i===Math.round(rail.scrollLeft/(rail.clientWidth||1))))
  dots.forEach((b,i)=>b.onclick=()=>rail.scrollTo({left:i*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))
  rail.addEventListener('scroll',update,{passive:true})
  $('.installPromo').onclick=()=>location.assign('/install/')
@@ -6960,6 +7009,72 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  selectArea(0,0,true)
 
 }
+})()
+
+;(()=>{
+ if(!isHcgPage)return
+ const faq=document.querySelector('#faq .fqBox')
+ const panel=document.createElement('div')
+ panel.id='hcgCalc'
+ panel.className='fqBox'
+ faq.after(panel)
+ const ranges=[['3','5 – 50'],['4','5 – 426'],['5','18 – 7,340'],['6','1,080 – 56,500'],['7 – 8','7,650 – 229,000'],['9 – 12','25,700 – 288,000']]
+ const field=(id,label,example,value='')=>`${label?`<label for="${id}">${label}</label>`:""}<div class="hcField"><input id="${id}" inputmode="decimal" type="number" placeholder="예: ${example}" value="${value}" step="any" required><span>${id==='hcHours'?'시간':'mIU/mL'}</span></div>`
+ panel.innerHTML=`<div class="faqHero"><div class="questionArt"><div class="fqHeading"><h1>hCG 계산기</h1></div><p class="guideIntro">두 번의 혈액검사로 hCG가 얼마나 변했는지 확인해 보세요.</p></div></div>
+ <div class="hcBody">
+ <form autocomplete="off" novalidate>
+ <div class="hcPair"><div>${field('hcFirst','1차 hCG 수치','120')}</div><div>${field('hcSecond','2차 hCG 수치','265')}</div></div>
+ <div class="hcInterval"><label for="hcHours">채혈 간격</label><div>${[24,48,72].map(h=>`<button type="button" data-interval="${h}" aria-pressed="${h===48}">${h}시간</button>`).join('')}</div></div>
+ ${field('hcHours','','48',48)}
+ <label for="hcWeek">임신 주수 <small>선택</small></label>
+ <select id="hcWeek"><option value="">주수를 선택해 주세요</option>${[3,4,5,6,7,8,9,10,11,12].map(n=>`<option value="${n}">임신 ${n}주</option>`).join('')}</select>
+ <p class="hcError" role="alert" hidden></p>
+ <div class="hcActions"><button type="reset">초기화</button><button type="submit">계산하기</button></div>
+ </form>
+ <div class="hcResult" hidden aria-live="polite" tabindex="-1"></div>
+ <h2>주수별 혈중 hCG 참고 범위</h2>
+ <table><thead><tr><th>임신 주수</th><th>참고 범위 (mIU/mL)</th></tr></thead><tbody>${ranges.map(([week,val])=>`<tr><td>${week}주</td><td>${val}</td></tr>`).join('')}</tbody></table>
+ <p>참고 범위는 개인과 검사 기관에 따라 달라요. hCG 수치만으로 임신 위치나 임신이 잘 진행되고 있는지 판단할 수 없어요. 결과는 담당 의료진과 함께 확인해 주세요.</p>
+ <small>참고자료　BabyMed hCG Calculator</small></div>`
+ const sync=()=>{faq.hidden=!location.hash;panel.hidden=!faq.hidden}
+ sync()
+ addEventListener('hashchange',sync)
+ const find=s=>panel.querySelector(s)
+ const form=find('form'),hours=find('#hcHours'),week=find('select'),result=find('.hcResult'),error=find('.hcError')
+ const presets=panel.querySelectorAll('[data-interval]')
+ function update(){
+  result.hidden=true
+  result.replaceChildren()
+  error.hidden=true
+  presets.forEach(btn=>btn.setAttribute('aria-pressed',Number(btn.dataset.interval)===hours.valueAsNumber))
+ }
+ presets.forEach(btn=>btn.onclick=()=>{hours.value=btn.dataset.interval;update()})
+ form.oninput=e=>{if(e.target!==week)update()}
+ week.onchange=()=>panel.querySelectorAll('tbody tr').forEach((row,i)=>row.classList.toggle('hcSelected',i===(+week.value>=9?5:+week.value>=7?4:+week.value-3)))
+ form.onreset=()=>requestAnimationFrame(()=>{update();week.onchange();find('#hcFirst').focus()})
+ const fmt=n=>n.toLocaleString('ko-KR',{maximumSignificantDigits:8})
+ const rate=n=>(n>0?'+':'')+n.toFixed(1)+'%'
+ form.onsubmit=e=>{
+  e.preventDefault()
+  update()
+  const inputs=[find('#hcFirst'),find('#hcSecond'),hours]
+  const invalid=inputs.find(el=>!(el.valueAsNumber>0))
+  const fail=(msg,el)=>{error.textContent=msg;error.hidden=false;el.focus()}
+  if(invalid)return fail(invalid===hours?'채혈 간격을 0시간보다 길게 입력해 주세요.':'두 검사 수치를 모두 0보다 크게 입력해 주세요.',invalid)
+  const [a,b,h]=inputs.map(el=>el.valueAsNumber)
+  const k=Math.log(b/a)/h
+  const day=Math.expm1(24*k)*100,two=Math.expm1(48*k)*100,doubling=Math.LN2/k
+  if(![day,two,k].every(Number.isFinite)||(b>a&&!Number.isFinite(doubling)))return fail('수치와 채혈 간격의 단위를 다시 확인해 주세요.',hours)
+  const bar=(v,i)=>`<div class="hcBar"><span>${i}차</span><div><i style="width:${100*v/Math.max(a,b)}%"></i></div><b>${fmt(v)}</b></div>`
+  result.innerHTML=`<small>예상 배가 시간</small><strong>${b>a?doubling.toFixed(1)+'시간':b===a?'변화 없음':'수치 감소'}</strong>
+  <p>${b>a?'같은 속도로 증가할 때 hCG 수치가 2배가 되는 데 걸리는 시간이에요.':'수치가 오르지 않아 배가 시간을 계산할 수 없어요. 담당 의료진에게 결과를 알려 주세요.'}</p>
+  <dl><dt>24시간 환산 변화율</dt><dd>${rate(day)}</dd><dt>48시간 환산 변화율</dt><dd>${rate(two)}</dd><dt>${fmt(h)}시간 동안의 변화량</dt><dd>${b>a?'+':''}${fmt(b-a)} mIU/mL</dd></dl>
+  <b>검사 수치 비교 (mIU/mL)</b>${bar(a,1)+bar(b,2)}
+  <p>환산 변화율은 두 검사 사이의 변화 속도가 일정하다고 가정한 값이에요. 실제 측정값과 다를 수 있어요.</p>`
+  result.hidden=false
+  result.focus({preventScroll:true})
+  result.scrollIntoView({block:'start'})
+ }
 })()
 
 ;(()=>{
