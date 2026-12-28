@@ -3473,8 +3473,6 @@ body main #faq .fqTools{margin-bottom:18px}
 body main #startPage #startQuestions details summary{grid-template-columns:14px minmax(0,1fr) 16px;gap:8px}
 body main #startPage #startQuestions .fqBadge{background:none!important;color:#ff601c!important;width:14px;font:700 14px P,sans-serif}
 body main #startPage #startQuestions details summary .faq-title{font-weight:600;font-size:14px}
-body main #startPage #startQuestions details .homeAnswer{font:400 14px/23px P,sans-serif;max-height:92px;margin:2px 22px;padding:0;overflow:hidden;mask-image:linear-gradient(#000 64%,#0002)}
-body main #startPage #startQuestions details>a{width:fit-content;margin:12px auto 18px;border-radius:30px;background:#f2f4f6;color:#333d4b;text-decoration:none;padding:8px 16px;font-size:13px}
 body main #startPage #homeFilters button{background:white;color:#535b67;border:1px solid #e5e7eb;border-radius:25px}
 body main #startPage #homeFilters button[aria-pressed=true]{background:#111;color:white;border-color:#111}
 body main #faq .fqAnswer .sourceCard{border:1px solid #e1e5ea;border-radius:12px;padding:14px;margin:20px 0 4px;background:white}
@@ -3495,7 +3493,7 @@ body main #faq .labStory :is(.guideSources,.guideNote,.guideLimits) b{color:#333
 .guideSources>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font:400 14px/1.6 P,sans-serif}
 #faq .guideSources a{background:white;flex:none;color:#424b57;border:1px solid #dfe3e8;border-radius:25px;padding:6px 10px;text-decoration:none;font:600 12px P,sans-serif}
 #faq .guideSources>div[hidden]{display:none}
-#faq .guideSources .sourceToggle{display:flex;align-items:center;gap:8px;margin:12px 0 -6px auto;background:none;border:0;color:#424b57;font:500 14px P,sans-serif;padding:10px 4px;cursor:pointer}
+#faq .guideSources .sourceToggle{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;background:none;border:0;color:#424b57;font:500 14px P,sans-serif;padding:6px 4px;cursor:pointer}
 .sourceToggle:after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
 .sourceToggle[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
 body main #faq .labStory>h2{font:600 clamp(18px,2vw,21px)/1.45 P,sans-serif!important;margin:38px 0 12px}
@@ -3511,7 +3509,7 @@ body main #faq .labStory>p{color:#4e5968;margin:12px 0 22px}
 .guideLimits li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;color:#f65e22;font-weight:700}
 .guideLimits b,.guideNote b{display:block;margin-bottom:6px;color:#333d4b;font-size:16px}
 .guideNote{padding:20px;background:#f4f6f8;border-radius:14px;margin:12px 0 32px}
-#faq .labStory .labRail{margin:44px 0 0;padding:30px 0;background:#f8f9fb;box-shadow:0 0 0 100vmax #f8f9fb;clip-path:inset(0 -100vmax)}
+#faq .labStory .labRail{margin:clamp(72px,8vw,96px) 0 0;padding:30px 0;background:#f8f9fb;box-shadow:0 0 0 100vmax #f8f9fb;clip-path:inset(0 -100vmax)}
 #faq .labStory .labCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;overflow:visible}
 #faq .labStory .labCards .labPic{aspect-ratio:1.48;background-size:136% 301%;border-radius:12px;margin:6px 0 10px}
 #faq .labStory .labCards a{min-width:0;color:#333d4b;font:600 14px/1.5 P,sans-serif}
@@ -3521,6 +3519,35 @@ body main #faq .labStory>p{color:#4e5968;margin:12px 0 22px}
  #faq .labStory .labCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
  #faq .labStory .labCards a{font-size:17px}
 }
+#faq .guideSources>.sourceHead{margin:0;font-size:16px;display:flex;align-items:center;justify-content:space-between;position:static;background:transparent;border:0;padding:0;height:auto}
+body main #startPage #startQuestions details .homeAnswer{background:none;border-radius:0;margin:0 10px 20px 24px;padding:0;color:#4e5968;font:400 14px/1.75 P,sans-serif;max-height:none;overflow:visible;mask-image:none;word-break:normal}
+body main #startPage #startQuestions,body main #startPage #startQuestions details{border:0}
+body main #startPage #startQuestions details+details{border-top:1px solid #e4e7eb}
+body main :is(#faq #fqAnswers .faqGroup,#startPage #startQuestions) details summary{display:grid;grid-template-columns:14px minmax(0,1fr) 18px;align-items:center;gap:8px;padding:16px 0}
+body main #faq #fqAnswers .faqGroup summary .faq-title{padding:0;font-weight:600;color:#111827}
+#faq #fqAnswers .faqGroup summary .faq-title:before{display:none}
+body main #faq #fqAnswers summary .fqBadge{display:block;background:none;color:#ff601c;width:auto;height:auto;font:700 14px P,sans-serif}
+body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus{transform:rotate(45deg)}
+body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus:before,body main :is(#startPage #startQuestions,#faq #fqAnswers) details[open] .icon-plus:after{opacity:1;background:#ff601c}
+body main #faq #fqAnswers .faqGroup h2{justify-content:space-between;border-bottom:1.5px solid #111827;font-size:16px!important}
+body main #faq #fqAnswers .faqGroup h2 small{font:500 13px P,sans-serif;color:#98a2b3}
+body main #faq #fqAnswers .faqGroup h2+details{border-top:0}
+body main #faq #fqAnswers .faqGroup details{border-color:#e4e7eb}
+body main #faq #fqAnswers .faqGroup .fqAnswer{background:none;padding:0;margin:0 0 0 24px;border-radius:0;color:#4e5968;overflow-wrap:anywhere}
+body main #faq #fqAnswers .fqAnswer .sourceCard{background:white;border:1px solid #dfe4eb;padding:14px;gap:8px;border-radius:12px}
+body main #faq #fqAnswers .fqAnswer .pgtCompare{border-radius:0;border-top:1.5px solid #111827;width:100%;min-width:0}
+body main #faq #fqAnswers .fqAnswer .pgtCompare :is(th,td){background:white;color:#4e5968;border-bottom:1px solid #e4e7eb;padding:10px 4px;overflow-wrap:anywhere}
+body main #faq .fqBox .questionArt{min-height:0;display:flex;align-items:flex-start;text-align:left;padding:26px 0 0;background:none;border-radius:0;margin:0}
+#faq .questionArt:before,#faq .questionArt:after{display:none}
+body main #faq .fqBox .questionArt .guideIntro{font-size:13px;color:#4e5968}
+body main #faq .fqBox #guideSearch{margin:18px 0 0;padding-bottom:24px}
+body main #faq .fqBox #guideSearch .guideField{background:white;height:48px}
+#faq .fqBox :is(.questionArt,#guideSearch){box-shadow:0 0 0 100vmax #f8f9fb;clip-path:inset(0 -100vmax)}
+body main #faq .fqBox .questionArt,body main #faq .fqBox #guideSearch{background:#f8f9fb}
+body main #faq .fqBox #guideSearch{margin-top:0;padding-top:18px}
+body main #faq .fqTools #fqChips button[aria-pressed=true]:after{background:#ff601c}
+body main #faq .fqTools{margin-bottom:8px}
+
 
 footer .contactLinks{display:flex;position:relative;align-items:center;justify-content:center;gap:11px;color:#626771;font:500 14px/1.5 P,sans-serif}
 footer .contactLinks button,body footer .contactLinks a{margin:0;padding:0;border:none;background:none;font:inherit;color:inherit;text-decoration:none;cursor:pointer;line-height:36px}
@@ -3734,7 +3761,7 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <section id=faq hidden><script>initSection()</script>
 <div class=fqBox>
 <div class="questionArt"><div class=fqHeading><h1>자주 묻는 질문</h1></div>
-<p class="guideIntro">필요한 정보를 한눈에</p></div>
+<p class="guideIntro">유전상담부터 배아 이식까지, 필요한 정보를 한눈에.</p></div>
 <form id="guideSearch" role="search" aria-label="자주 묻는 질문">
 <div class="guideField">
 <input id="fqSearch" type="search" placeholder="궁금한 내용을 검색해 보세요." aria-label="질문 검색" maxlength="100" enterkeyhint="search">
@@ -5977,7 +6004,7 @@ function faqRow(row,home=false){
  const [bg,ink]=topicColors[c]
  const date=row.date||refs[ids[0]]?.[2]||'2026-12-21'
  const meta=`${cats[c]} · <time datetime="${date}" aria-label="최종 업데이트 ${date}">${date.replaceAll('-','.')}</time>`
- const badge=home||category?`<span class="fqBadge" aria-hidden="true" style="background:${bg};color:${ink}">${topicIcon(c,18)}</span>`:''
+ const badge='<span class="fqBadge" aria-hidden="true">Q</span>'
  const indicator='<i class="icon-plus" aria-hidden="true"></i>'
  return `<details name="faqItem" data-id="${row.id}"><summary>${badge}<span class="faq-title">${escapeFaq(t)}<small>${meta}</small></span>${indicator}</summary><div class="fqAnswer">${richAnswer(row)}${answerSources(row,ids)}${referenceLink(row)}</div></details>`
 }
@@ -5992,9 +6019,9 @@ function paint(){
   groups.get(row[0]).push(faqRow(row))
  }
  answers.innerHTML=Array.from(groups,([c,rows])=>{
-  if(category)return rows.join('')
+ 
   const label=c===1?'PGT 검사':cats[c]
-  return `<section class="faqGroup" style="--topic-ink:${topicColors[c][1]}"><h2><span class="fqBadge" aria-hidden="true" style="background:${topicColors[c][0]};color:var(--topic-ink)">${topicIcon(c,13)}</span>${label}</h2>${rows.join('')}</section>`
+  return `<section class="faqGroup" style="--topic-ink:${topicColors[c][1]}"><h2>${label}<small>${rows.length}</small></h2>${rows.join('')}</section>`
  }).join('')||'<p>검색 결과가 없어요. 다른 단어를 입력하거나 전체 질문을 확인해 보세요.</p><button type="button">전체 질문 보기</button>'
  if(list.length>12&&!q){
   const rows=[...answers.querySelectorAll('details')]
@@ -6220,32 +6247,18 @@ function homeFaq(){
  visible.slice(0,3).forEach(row=>{
  const {id}=row
  const item=document.createElement('details')
- item.dataset.id=id;item.open=opened===id
+ item.dataset.id=id;item.open=opened===id||(!opened&&home.childElementCount===0)
  item.setAttribute('name','homeQuestion')
  const title=template(faqRow(row,true)).el.querySelector('summary')
  const points=document.createElement('div')
- points.className='homeAnswer fqAnswer'
+ points.className='homeAnswer'
  title.querySelector('.fqBadge').textContent='Q'
  const preview=document.createElement('div')
  preview.innerHTML=richAnswer(row)
  preview.querySelectorAll('table,.sourceCard,svg,button,figure').forEach(el=>el.remove())
  preview.querySelectorAll('li,p,strong,b,br,h3,h4').forEach(el=>el.after(' '))
  points.textContent=preview.textContent.replace(/\s+/g,' ').trim()||'본문에서 자세한 내용을 확인해 보세요.'
- const link=document.createElement('a')
- link.href='#insight'
- link.textContent='본문 이동 ›'
- link.onclick=e=>{
-  e.preventDefault()
-  window.addEventListener("hashchange",()=>{
-   select(0,true)
-   const row=answers.querySelectorAll('details')[questions.findIndex(q=>q.id===id)]
-   if(row.hidden)answers.querySelector('.labAll')?.click()
-   row.open=true
-   requestAnimationFrame(()=>row.scrollIntoView({block:"start"}))
-  },{once:true})
-  show(5)
- }
- item.append(title,points,link)
+ item.append(title,points)
  $('#startQuestions').append(item)
 })
 }
@@ -6959,7 +6972,8 @@ const limits=`<ol class="guideLimits">
 </ol><aside class="guideNote"><b>임신 후에도 검사가 필요한가요?</b>PGT로 모든 이상을 발견할 수는 없어요. 임신하면 받은 검사의 종류와 결과를 산부인과에 알리고, 산전 선별검사와 융모막검사·양수검사 같은 진단검사의 필요성을 상담하세요.</aside>`
 const guideLinks=(n)=>{
  const links=n===3?pgtSources:[['케임브리지 IVF · 배아 발달 과정','https://www.cambridge-ivf.nhs.uk/your-journey/what-happens-in-the-lab/']]
- return '<section class="guideSources"><b>참고자료</b>'+links.map(([name,url],index)=>`<div${index?" hidden":""}><span>${name}</span><a href="${url}" target="_blank" rel="noopener" aria-label="${name} 바로가기">바로가기 ↗</a></div>`).join('')+(links.length>1?'<button type="button" class="sourceToggle" aria-expanded="false">펼쳐보기</button>':'')+'</section>'
+ const control=links.length>1?'<button type="button" class="sourceToggle" aria-expanded="false">더보기</button>':''
+ return '<section class="guideSources"><div class="sourceHead"><b>참고자료</b>'+control+'</div>'+links.map(([name,url],index)=>`<div${index?" hidden":""}><span>${name}</span><a href="${url}" target="_blank" rel="noopener" aria-label="${name} 바로가기">바로가기 ↗</a></div>`).join('')+'</section>'
 }
 const block=x=>x==='@table'?tablePGT:x==='@limits'?limits:x.startsWith('#')?'<h2>'+x.slice(1)+'</h2>':'<p>'+x+'</p>'
 const dates=['2026-12-28',null,'2026-12-28','2026-12-28']
@@ -7019,9 +7033,9 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
  const toggle=box.querySelector('.sourceToggle')
  if(toggle)toggle.onclick=()=>{
   const expanded=toggle.getAttribute('aria-expanded')==='true'
-  toggle.parentElement.querySelectorAll('div ~ div').forEach(row=>row.hidden=expanded)
+  toggle.closest('.guideSources').querySelectorAll('.sourceHead + div ~ div').forEach(row=>row.hidden=expanded)
   toggle.setAttribute('aria-expanded',String(!expanded))
-  toggle.textContent=expanded?'펼쳐보기':'닫기'
+  toggle.textContent=expanded?'더보기':'닫기'
  }
  box.querySelector('#labShare').onclick=async e=>{const btn=e.currentTarget;try{if(navigator.share)await navigator.share({title,url:location.href});else{await navigator.clipboard.writeText(location.href);btn.textContent='복사했어요'}}catch(err){if(err.name!=='AbortError')prompt('링크 복사',location.href)}}
 
