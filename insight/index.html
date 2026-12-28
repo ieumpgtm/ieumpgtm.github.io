@@ -3579,6 +3579,7 @@ body main #faq #fqAnswers .fqAnswer .faqSources .sourceCard{background:none;marg
 #faq #fqAnswers .faqSources [data-extra-source]:not([hidden]){display:block;margin-top:12px;border-top:1px solid #e1e4e9}
 
 body.reading>header:before{border-top:1px solid #dedee0}
+body.reading:has(#faq>.fqBox:not([hidden]))>header:before{border-top:0}
 @media(min-width:821px){body.reading>header:before{border-top-color:#bbb}}
 body main #faq .fqBox .fqHeading h1,body main #faq .labArchive .labHeading h1{font:600 var(--section-size,20px)/1.35 P,sans-serif!important}
 body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body main #faq .labStory>ul.storyPoints{font-size:16px;line-height:1.7;letter-spacing:-.015em}
