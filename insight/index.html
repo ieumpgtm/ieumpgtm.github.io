@@ -3502,11 +3502,17 @@ body main #faq .labStory>p{color:#4e5968;margin:12px 0 22px}
 .guideMatrix :is(th,td){text-align:left;padding:12px 7px;border-bottom:1px solid #e5e8eb;vertical-align:top;word-break:normal}
 .guideMatrix th{white-space:nowrap;color:#333d4b}
 .guideMatrix td:nth-child(2){width:37%}
-.guideLimits{counter-reset:step;padding:0;margin:0;list-style:none}
+.guideLimits{counter-reset:step;padding:0;margin:22px 0 32px;list-style:none}
 .guideLimits li,.guideNote{font:400 15px/1.75 P,sans-serif;color:#4e5968;word-break:normal}
-.guideLimits li{position:relative;padding:18px 0 18px 32px}
-.guideLimits li+li{border-top:1px solid #e5e8eb}
-.guideLimits li:before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;color:#f65e22;font-weight:700}
+@media(min-width:821px){
+ body main #faq .labStory>ul{margin:34px 0 30px;padding-bottom:34px}
+ body main #faq .labStory>ul>li{font-weight:700}
+ body main #faq .labStory>ul>li+li{margin-top:8px}
+}
+.guideLimits li{counter-increment:step;padding:0}
+.guideLimits li+li{margin-top:30px}
+.guideLimits li>b:before{content:counter(step);display:inline-grid;place-items:center;vertical-align:2px;width:17px;height:17px;margin-right:6px;border-radius:50%;background:#17191c;color:white;font:500 12px/1 P,sans-serif}
+.guideLimits li>span:before{content:"→ ";color:#17191c}
 .guideLimits b,.guideNote b{display:block;margin-bottom:6px;color:#333d4b;font-size:16px}
 .guideNote{padding:20px;background:#f4f6f8;border-radius:14px;margin:12px 0 32px}
 #faq .labStory .labRail{margin:clamp(72px,8vw,96px) 0 0;padding:30px 0;background:#f8f9fb;box-shadow:0 0 0 100vmax #f8f9fb;clip-path:inset(0 -100vmax)}
@@ -6936,7 +6942,7 @@ const stories=[
 '이처럼 모양이 빠르게 바뀌는 동안에는 등급을 매기기 어려워 이 센터는 4일째 평가를 쉬어요. 다음 안내일을 미리 확인하고 예정된 연락이 오지 않으면 병원에 문의해 보세요.'],
 null,
 ['5일째에 동결하지 않은 배아, 왜 하루 더 지켜볼까요?','배반포|유리화 동결|배아 배양','배아마다 배반포에 도달하는 시점이 달라요.','일부 배아는 6일째 다시 평가할 수 있어요.',
-'“오늘 두 개를 동결했고, 한 개는 내일 다시 볼게요.” 이런 안내를 받았다면 오늘 확인된 숫자와 내일까지 기다려야 하는 숫자를 따로 적어 두세요. 하루 사이에 배아의 모습이 달라질 수 있거든요.',
+'배양 5일째, 배아 세 개 중 두 개를 동결하고 한 개는 하루 더 지켜보는 경우가 있어요. 남은 배아는 아직 동결 기준에 이르지 않았지만, 하루 더 자라면서 기준을 충족할 수 있어요. 그래서 6일째에 상태를 다시 보고 동결할지 결정해요.',
 '#배반포가 되면 무엇이 달라질까요?','배아 속에 액체가 찬 공간이 커지면 한쪽에 모여 있는 세포와 바깥을 둘러싼 세포가 구별돼요. 이 단계의 배아가 배반포예요. 안쪽 세포 덩어리는 앞으로 태아가 될 부분이고 바깥 세포층은 태반 형성에 참여해요.',
 '#하루 더 관찰하는 이유','영국 케임브리지 IVF에서는 5일째 이식이나 동결에 적합한지 살펴봐요. 이날 기준에 이르지 못한 배아 중에는 6일째 배반포로 자라는 경우가 있어요. 다음 날 다시 평가해 동결할 배아가 더 있는지 확인해요.',
 '#유리화 동결은 어떤 뜻인가요?','배아를 아주 빠르게 냉각해 보관하는 방법이에요. 보관에 동의한 기간 안에 이 배아를 사용한다면 새로 난자를 채취하고 수정하는 과정을 다시 거치지 않고 이식을 준비할 수 있어요.',
@@ -6953,7 +6959,7 @@ stories.push(['PGT, 착상 전 유전검사에 대해 궁금해요!','착상 전
 '#검사를 하면 임신이 더 잘되나요?',
 'PGT-A는 여러 배아 중 어떤 배아를 먼저 이식할지 정하는 데 도움이 될 수 있어요. 다만 검사를 한다고 배아 자체가 달라지거나 임신이 보장되는 건 아니에요.',
 '나이 때문에 고민이 되거나 착상 실패나 유산을 반복해서 겪었다면, 지금까지의 시술 경험과 배아 수를 바탕으로 어떤 도움을 기대할 수 있을지 의료진과 상의해 보세요.',
-'#검사 전에 알아둘 세 가지 한계','@limits',
+'#검사 전에 알아둘 세 가지','@limits',
 '#비용은 어떻게 확인하나요?',
 '병원마다 검사비를 계산하는 방식이 달라요. “배아를 한 개 검사할 때와 세 개 검사할 때 총비용이 각각 얼마인가요? 냉동비와 보관료도 포함되나요?”라고 물어보면 실제 부담할 금액을 가늠하기 쉬워요.'])
 const cover=n=>n===3?'background:#c6d6fc url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYmx1ZSIgeDI9Ii40NSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4ZWI1ZmYiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iIzQ0N2FmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0NDhjNiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgyPSIuMyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNGYxZmYiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InJvc2UiIHgyPSIuNDUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZjOWM2Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZmOGVhOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YxNWM4YSIvPjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0iZ2xhc3MiIGN4PSIuMzIiIGN5PSIuMjgiIHI9Ii44Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iI2UyZWJmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JjY2JmOCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMjJRMi0yIDE5IDBRMiAyIDAgMjJRLTIgMi0xOSAwUS0yLTIgMC0yMiIgZmlsbD0id2hpdGUiLz4KPC9kZWZzPgo8cGF0aCBmaWxsPSIjYzZkNmZjIiBkPSJNMCAwaDgwMHY0MDBIMHoiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjAgMzApIHNjYWxlKC44NSkiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xMSAzNTkgMjAwKSI+CjxyZWN0IHg9IjI2MiIgeT0iNjgiIHdpZHRoPSIyMjAiIGhlaWdodD0iMjgxIiByeD0iMjYiIGZpbGw9IiM5MWFlZjAiIG9wYWNpdHk9Ii41OCIvPgo8cmVjdCB4PSIyNTMiIHk9IjU1IiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjI4MSIgcng9IjI2IiBmaWxsPSJ1cmwoI3BhcGVyKSIvPgo8cmVjdCB4PSIzMTEiIHk9IjQxIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjM4IiByeD0iMTMiIGZpbGw9InVybCgjYmx1ZSkiLz4KPHBhdGggc3Ryb2tlPSIjYjZjY2ZmIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0yODkgMTE0aDUxTTI4OSAxNDRoMTIwTTI4OSAyNThoMTEzTTI4OSAyODdoNjgiLz4KPGcgZmlsbD0idXJsKCNibHVlKSI+PHJlY3QgeD0iMjg1IiB5PSIyMDMiIHdpZHRoPSIxNCIgaGVpZ2h0PSIyOCIgcng9IjciLz48cmVjdCB4PSIzMDkiIHk9IjE4MCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjUxIiByeD0iNyIvPjxyZWN0IHg9IjMzMyIgeT0iMTkxIiB3aWR0aD0iMTQiIGhlaWdodD0iNDAiIHJ4PSI3Ii8+PC9nPjwvZz4KPGcgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTUxMyAyNjFsNzAgNzAiIHN0cm9rZT0iIzI1M2ZiYyIgc3Ryb2tlLXdpZHRoPSIzNyIvPgo8cGF0aCBkPSJNNTE2IDI1Nmw3MCA3MCIgc3Ryb2tlPSJ1cmwoI2JsdWUpIiBzdHJva2Utd2lkdGg9IjI5Ii8+CjxjaXJjbGUgY3g9IjQ1MSIgY3k9IjE4OCIgcj0iMTA4IiBmaWxsPSJ1cmwoI2dsYXNzKSIgc3Ryb2tlPSJ1cmwoI2JsdWUpIiBzdHJva2Utd2lkdGg9IjE5Ii8+CjxjaXJjbGUgY3g9IjQ1MSIgY3k9IjE4OCIgcj0iOTYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDIyIDQ1MSAxODgpIj4KPHBhdGggZD0iTTQyMiAxNDJoNThtLTQ4IDIxaDM4bS0zOCA1MWgzOG0tNDggMjFoNTgiIHN0cm9rZT0iI2E2YmRmYSIgc3Ryb2tlLXdpZHRoPSI5Ii8+CjxwYXRoIGQ9Ik00MTQgMTI2YzAgNjYgNzQgNTggNzQgMTI0IiBzdHJva2U9InVybCgjcm9zZSkiIHN0cm9rZS13aWR0aD0iMjEiLz4KPHBhdGggZD0iTTQ4OCAxMjZjMCA2Ni03NCA1OC03NCAxMjQiIHN0cm9rZT0idXJsKCNibHVlKSIgc3Ryb2tlLXdpZHRoPSIyMSIvPjwvZz4KPHBhdGggZD0iTTM3NSAxNDdxMTMtMjQgMzUtMzIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iOSIvPjwvZz4KPHVzZSBocmVmPSIjc3BhcmsiIHg9IjU2OSIgeT0iNzkiLz48dXNlIGhyZWY9IiNzcGFyayIgeD0iMjE0IiB5PSIyNDYiLz48Y2lyY2xlIGN4PSI1ODkiIGN5PSIxMDkiIHI9IjYiIGZpbGw9IndoaXRlIi8+PC9nPjwvc3ZnPgo=) center/cover no-repeat':'background-position:center '+50*n+'%'
@@ -6966,9 +6972,9 @@ const tablePGT=`<table class="guideMatrix" aria-label="착상 전 유전검사 �
 <tr><th scope="row">PGT-SR</th><td>부모의 염색체 구조 변화로 배아에 염색체 일부가 더 있거나 빠졌는지</td><td>부모의 염색체 검사 결과를 함께 검토해요.</td></tr>
 </tbody></table>`
 const limits=`<ol class="guideLimits">
-<li><b>검사마다 확인할 수 있는 범위가 달라요</b>PGT-A에서 염색체 수가 정상이어도 혈우병처럼 특정 유전자 변화로 생기는 질환까지 확인한 건 아니에요. 가족 안에 알려진 질환이 있다면 PGT-M이 가능한지 상담해 보세요.</li>
-<li><b>검사 결과만으로 착상을 예측할 수 없어요</b>착상에는 배아의 발달 상태와 자궁내막 등 여러 요인이 영향을 줘요. 검사 범위에서 이상이 발견되지 않아도 착상이 되지 않거나 유산할 수 있어요.</li>
-<li><b>일부 세포의 결과가 배아 전체와 다를 수 있어요</b>검사한 세포에서 염색체 수가 서로 다른 세포가 섞여 있을 가능성이 보이면 ‘모자이시즘 의심’으로 나올 수 있어요. 측정 과정도 결과에 영향을 줄 수 있어 이식 여부는 유전상담에서 함께 검토해요.</li>
+<li><b>검사마다 확인할 수 있는 범위가 달라요</b><span>PGT-A에서 염색체 수가 정상이어도 혈우병처럼 특정 유전자 변화로 생기는 질환까지 확인한 건 아니에요. 가족 안에 알려진 질환이 있다면 PGT-M이 가능한지 상담해 보세요.</span></li>
+<li><b>검사 결과만으로 착상을 예측할 수 없어요</b><span>착상에는 배아의 발달 상태와 자궁내막 등 여러 요인이 영향을 줘요. 검사 범위에서 이상이 발견되지 않아도 착상이 되지 않거나 유산할 수 있어요.</span></li>
+<li><b>일부 세포의 결과가 배아 전체와 다를 수 있어요</b><span>검사한 세포에서 염색체 수가 서로 다른 세포가 섞여 있을 가능성이 보이면 ‘모자이시즘 의심’으로 나올 수 있어요. 측정 과정도 결과에 영향을 줄 수 있어 이식 여부는 유전상담에서 함께 검토해요.</span></li>
 </ol><aside class="guideNote"><b>임신 후에도 검사가 필요한가요?</b>PGT로 모든 이상을 발견할 수는 없어요. 임신하면 받은 검사의 종류와 결과를 산부인과에 알리고, 산전 선별검사와 융모막검사·양수검사 같은 진단검사의 필요성을 상담하세요.</aside>`
 const guideLinks=(n)=>{
  const links=n===3?pgtSources:[['케임브리지 IVF · 배아 발달 과정','https://www.cambridge-ivf.nhs.uk/your-journey/what-happens-in-the-lab/']]
