@@ -2685,7 +2685,8 @@ body>footer .mission{margin-top:12px}
 @media(max-width:360px){#memo .memoPanel #editor{padding:10px 8px}}
 @media(min-width:821px){#memo .memoPanel #editor{padding:24px}}
 @media(min-width:821px){#memo #mList .memoBar{align-items:flex-start}}
-#startPage{--home-gap:calc(var(--section-gap) * .7)}
+#startPage{--home-gap:calc(var(--section-gap) * .7 + 2px)}
+body main #startPage #startQuestions details summary{padding-block:15px!important}
 #startPage .recordLink{margin-block:var(--home-gap)}
 #startPage .shortcuts{margin-bottom:calc(var(--home-gap) + 10px)}
 body #startPage #startClinics{margin-bottom:calc(var(--home-gap) - 2px)}
@@ -2884,7 +2885,7 @@ body main #write #survey :is(#prescription,#opinion){background-color:#f5f6f8;bo
  }
 }
 
-#startPage .promos{margin:var(--home-gap) 0 max(10px,calc(var(--home-gap) - 22px));min-width:0;grid-column:1/-1;container-type:inline-size}
+#startPage .promos{margin:var(--home-gap) 0 max(10px,calc(var(--home-gap) - 24px));min-width:0;grid-column:1/-1;container-type:inline-size}
 #startPage .promoTrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;overscroll-behavior-x:contain}
 #startPage .promoTrack::-webkit-scrollbar{display:none}
 #startPage .promo{flex:none;width:100%;scroll-snap-align:start;display:flex;position:relative;overflow:hidden;align-items:center;text-align:left;border:0;background:linear-gradient(110deg,#faf7eb,#f8f3e6 80%,#fcf9ef);height:clamp(76px,23.1cqw,132px);padding:0 5.5%;border-radius:10px}
