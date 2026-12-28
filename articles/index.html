@@ -3569,7 +3569,14 @@ body main #startPage #startQuestions details .homeAnswer.isLong:not(.expanded){m
 body main #startPage #startQuestions details .homeAnswer.isLong{margin-bottom:4px}
 #startQuestions .previewMore,.faqSources .sourceMore{display:block;width:fit-content;margin:0 0 10px auto;border:0;background:none;color:#4e5968;font:600 13px/20px P,sans-serif;padding:10px 4px;cursor:pointer}
 #startQuestions .previewMore[hidden],.faqSources [hidden]{display:none!important}
-.faqSources .sourceCard{margin-top:12px}
+body main #faq #fqAnswers .fqAnswer :is(.faqSources,.sourceCard){background:#f4f5f7;border:0;border-radius:14px;margin:20px 0 4px;padding:16px}
+body main #faq #fqAnswers .fqAnswer .faqSources .sourceCard{background:none;margin:0;padding:12px 0 0;border-radius:0}
+.faqSources .sourceCard strong{display:none}
+.faqSources .refsHeading{display:flex;justify-content:space-between;align-items:center;font:600 14px/20px P,sans-serif;color:#333d4b}
+#faq .faqSources .sourceMore{display:flex;gap:8px;align-items:center;margin:-6px 0;padding:6px 2px;font-size:13px}
+.faqSources .sourceMore:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.faqSources .sourceMore[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+#faq #fqAnswers .faqSources [data-extra-source]:not([hidden]){display:block;margin-top:12px;border-top:1px solid #e1e4e9}
 
 body.reading>header:before{border-top:1px solid #dedee0}
 @media(min-width:821px){body.reading>header:before{border-top-color:#bbb}}
@@ -5993,7 +6000,7 @@ document.addEventListener('click',event=>{
  if(!button)return
  const expanded=button.getAttribute('aria-expanded')!=='true'
  button.setAttribute('aria-expanded',String(expanded))
- button.textContent=expanded?'접기':'더보기 ›'
+ button.textContent=expanded?'접기':'더보기'
  button.setAttribute('aria-label',expanded?'참고자료 접기':'참고자료 더보기')
  button.closest('.faqSources').querySelectorAll('[data-extra-source]').forEach(item=>item.hidden=!expanded)
 })
@@ -6023,7 +6030,7 @@ function answerSources(row,ids){
   const card=sourceCard([name,url,row.date],true)
   return i?`<div data-extra-source hidden>${card}</div>`:card
  })
- return `<div class="faqSources">${cards.join('')}<button type="button" class="sourceMore" aria-label="참고자료 더보기" aria-expanded="false">더보기 ›</button></div>`
+ return `<div class="faqSources"><div class="refsHeading"><strong>참고자료</strong><button type="button" class="sourceMore" aria-label="참고자료 더보기" aria-expanded="false">더보기</button></div>${cards.join('')}</div>`
 }
 function sourceCard([name,url,date="2026-12-21"],showTitle=false){
  return `<div class="fqRefs sourceCard">
@@ -6337,7 +6344,7 @@ function homeFaq(){
  more.onclick=()=>{
   const expanded=points.classList.toggle('expanded')
   more.setAttribute('aria-expanded',String(expanded))
-  more.textContent=expanded?'접기':'더보기 ›'
+  more.textContent=expanded?'접기':'더보기'
  }
  item.append(title,points,more)
  previewObserver.observe(inner)
