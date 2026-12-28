@@ -3499,7 +3499,8 @@ body main #faq .labStory :is(.guideSources,.guideNote,.guideLimits) b{color:#333
 .sourceToggle[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
 body main #faq .labStory>h2{font:600 clamp(22px,2vw + 4px,25px)/1.45 P,sans-serif!important;margin:64px 0 12px}
 body main #faq .labStory>p{color:#4e5968;margin:10px 0}
-body main #faq .labStory>:is(p,.storyPoints),body main #faq .labStory .guideLimits li{line-height:1.95}
+body main #faq .labStory>h1.pgtTitle{font-size:calc(var(--section-size,20px) + 2px)!important}
+body main #faq .labStory :is(li,li>span){letter-spacing:-.015em;line-height:1.7}
 body main #faq .labStory>ul.storyPoints{margin:20px 0;padding:0 0 0 1.4em;border:0;font-weight:400;color:#4e5968}
 body main #faq .labStory>ul.storyPoints>li{font-weight:400;line-height:inherit}
 @media(min-width:821px){body main #faq .labStory>ul.storyPoints{font-size:17px}}
@@ -3573,7 +3574,7 @@ body main #startPage #startQuestions details .homeAnswer.isLong{margin-bottom:4p
 body.reading>header:before{border-top:1px solid #dedee0}
 @media(min-width:821px){body.reading>header:before{border-top-color:#bbb}}
 body main #faq .fqBox .fqHeading h1,body main #faq .labArchive .labHeading h1{font:600 var(--section-size,20px)/1.35 P,sans-serif!important}
-body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body main #faq .labStory>ul.storyPoints{font-size:16px;line-height:1.95}
+body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body main #faq .labStory>ul.storyPoints{font-size:16px;line-height:1.7;letter-spacing:-.015em}
 @media(min-width:821px){body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body main #faq .labStory>ul.storyPoints{font-size:18px}}
 body main #faq .labStory .guideSources{margin-top:44px}
 body main #faq .guideSources .sourceToggle{margin-top:12px}
@@ -7521,7 +7522,7 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
     <h2>${name}</h2><p class="labExcerpt">${briefs[i]}</p><time datetime="${date}">${date.replaceAll('-','. ')}</time></div></a>`).join('')}${pager}`
   return
  }
- box.innerHTML=`<div class="labStory"><strong>${i===3?'자주 묻는 질문 시리즈':'배아연구실의 일주일'}</strong><h1>${title}</h1><div class="labMeta">${dates[i].replaceAll('-','.')}　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${cover(i)}"></div><ul><li>${a}</li><li>${b}</li></ul>${copy.map(block).join('')}${guideLinks(i)}${rail(true)}</div>`
+ box.innerHTML=`<div class="labStory"><strong>${i===3?'자주 묻는 질문 시리즈':'배아연구실의 일주일'}</strong><h1${i===3?' class="pgtTitle"':''}>${title}</h1><div class="labMeta">${dates[i].replaceAll('-','.')}　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${cover(i)}"></div><ul><li>${a}</li><li>${b}</li></ul>${copy.map(block).join('')}${guideLinks(i)}${rail(true)}</div>`
  const toggle=box.querySelector('.sourceToggle')
  if(toggle)toggle.onclick=()=>{
   const expanded=toggle.getAttribute('aria-expanded')==='true'
