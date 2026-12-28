@@ -3570,7 +3570,11 @@ body main #startPage #startQuestions details .homeAnswer.isLong{margin-bottom:4p
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
 body dialog.menuDrawer .menuTools svg{color:#535d6b;padding:4px}
-#hcgCalc .faqHero{padding-bottom:24px}
+#hcgCalc .faqHero{position:relative;padding-bottom:24px}
+body main #faq #hcgCalc .questionArt .guideIntro{line-height:21px}
+body main #faq #hcgCalc .questionArt h1{line-height:1.35!important;line-height:round(nearest,1.35em,1px)!important}
+#hcgCalc .faqHero::after{content:"";position:absolute;inset:auto 0 0;height:1px;color:#dedee0;background:currentColor;box-shadow:0 0 0 100vmax currentColor;clip-path:inset(0 -100vmax)}
+@media(min-width:821px){#hcgCalc .faqHero::after{color:#bbb}}
 #hcgCalc .hcBody{max-width:620px;margin:auto;padding:28px 0;color:#333d4b;font:400 14px/1.6 P,sans-serif}
 #hcgCalc form{display:block;margin:0 0 36px}
 #hcgCalc label,#hcgCalc .hcResult>b{display:block;font-weight:600;font-size:15px}
