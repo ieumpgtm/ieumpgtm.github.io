@@ -3717,8 +3717,7 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 </div>
 <div class="promoDots"><button aria-label="홈 화면 추가 안내 배너" aria-pressed="true"></button><button aria-label="기록모아 배너" aria-pressed="false"></button></div>
 </div>
-<h2>메모장<a href="/notes" data-tab="memo">더보기 〉</a></h2>
-<div id="startNotes"></div>
+
 </section>
 </main><footer><div class=footBrand><svg viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg></div><p class=mission>가족에게 물려주고 싶은 것은 건강한 삶의 가능성입니다.<br>이음은 PGT-M을 준비하는 사람들의 정보와 경험을 연결하고,<br>더 건강한 세대를 위한 선택을 함께합니다.</p><div class="contactLinks">
 <button type="button" aria-expanded="false" aria-controls="emailBox" id="emailToggle">E-Mail</button><span aria-hidden="true">|</span><a href="/privacy/">Privacy</a>
@@ -3814,7 +3813,7 @@ function navigate(i){
   $('#nicknameField .nickname-random-btn')?.click()
  }
  markMenu(i)
- if(i===7&&(startPage.hidden||previewVersion===0))previewNotes()
+
  document.querySelectorAll('main>section').forEach((s,j)=>s.hidden=i!==j)
  scrollTo({top:i===7?homeY:0,behavior:'instant'})
 }
@@ -4724,29 +4723,6 @@ startPage.addEventListener('click',()=>{homeY=scrollY},true)
 window.addEventListener('hashchange',e=>{
  if(!history.state && e.oldURL)history.replaceState({internal:true},'')
 })
-let previewVersion=0
-async function previewNotes(){
- const version=++previewVersion,box=$('#startNotes')
- try{
- const res=await ieumRequest('/api/memos?sort=new&cat=-1&offset=0&size=6&q=',{headers:{'X-Voter':voter()}})
- if(!res.ok)throw Error()
- const list=await res.json()
- if(version!==previewVersion)return
- box.replaceChildren()
- for(const n of list.slice(0,6)){
- const btn=action('',()=>{
- filterNote=-1;searchBox.value='';$('#sortMemo').value='new'
- selectedPreview=n.id;show(4)
- })
- const tag=document.createElement('small'),title=document.createElement('span')
- tag.dataset.category=categories[n.category]
- tag.textContent=categories[n.category];title.textContent=n.title||n.tip
- btn.append(tag,title)
- box.append(btn)
- }
- if(!list.length)box.textContent='아직 등록된 메모가 없어요.'
- }catch{box.replaceChildren(action('메모를 다시 불러오기',previewNotes))}
-}
 let selectedPreview
 
 history.scrollRestoration="manual"
@@ -6859,7 +6835,7 @@ const stories=[
 const rail=detail=>`<div class="labRail"><div><b>${detail?'전체 아티클':'아티클'}</b><a class="labAllLink" href="/articles/">전체보기</a></div><div class="labCards">${stories.map(([title],i)=>`<a href="/articles/?article=${i+1}"><div class="labPic" style="background-position:center ${50*(i%3)}%"></div>${title}<time>2026. 12. 28</time></a>`).join('')}</div></div>`
 let box=document.querySelector('#faq .fqBox')
 
-document.querySelector('#startNotes').insertAdjacentHTML('afterend',rail(false))
+document.querySelector('#startPage').insertAdjacentHTML('beforeend',rail(false))
 const article=new URLSearchParams(location.search).get('article')
 const standalone=/^\/articles\/?$/.test(location.pathname)
 const archive=article==='all'||(standalone&&!article)
