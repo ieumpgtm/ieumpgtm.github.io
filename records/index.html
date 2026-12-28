@@ -3578,8 +3578,11 @@ body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body
 body main #faq .labStory .guideSources{margin-top:44px}
 body main #faq .guideSources .sourceToggle{margin-top:12px}
 body main #faq :is(.sourceCard,.guideSources) :is(span,small,time,a,b,strong,button),body main #faq .faqSources .sourceMore{color:#424b57!important}
-body dialog.menuDrawer .menuTools>button{display:flex;align-items:center;justify-content:center;background:#f5f6f8;border:1px solid #e2e5ea;border-radius:12px;min-height:48px;font-size:13px;gap:5px;padding:6px 2px;color:#333d4b}
+body dialog.menuDrawer .menuTools>button{display:flex;align-items:center;justify-content:center;background:#f5f6f8;border:0;border-radius:12px;min-height:48px;font-size:13px;gap:5px;padding:6px 2px;color:#333d4b}
 body dialog.menuDrawer .menuTools>button svg{background:none;padding:2px}
+body dialog.menuDrawer .menuTools+.navGroup{border-top:0}
+body dialog.menuDrawer button[aria-label="전체 메뉴 닫기"]{border:0;outline:none;box-shadow:none;background:transparent;-webkit-tap-highlight-color:transparent}
+body dialog.menuDrawer button[aria-label="전체 메뉴 닫기"]:focus-visible svg{color:#397cdb}
 body dialog.menuDrawer .hospitalLinks{row-gap:5px}
 body dialog.menuDrawer .menuArticles>button{grid-column:1/-1}
 #faq #guideSearch .guideField{border-radius:999px;overflow:hidden;padding-inline:5px 14px}
@@ -5283,14 +5286,14 @@ $('#menuOpen').onclick=()=>{
  const quick=document.createElement('div')
  quick.className='navGroup menuTools'
  quick.setAttribute('aria-label','정보와 도구')
- const utility=(label,path,go)=>{
-  art.push('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>')
+ const utility=(label,icon,go)=>{
+  art.push('<svg viewBox="0 0 24 24" fill="currentColor">'+icon+'</svg>')
   return entry(label,art.length-1,go)
  }
  quick.append(
-  utility('자주 묻는 질문','M21 11a9 9 0 1 0-16 5l-1 5 5-2a9 9 0 0 0 12-8M10 8a2.2 2.2 0 1 1 3 2l-1 1v1m0 3h.01',()=>show(5)),
-  utility('아티클','M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',()=>location.assign('/articles/')),
-  utility('hCG 계산기','M4 2h16v20H4zM8 6h8v3H8zM8 13h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1m4 0h.1',()=>location.assign('/hcg/')))
+  utility('자주 묻는 질문','<path d="M12 2a10 9.5 0 1 1-4.4 18L2 22l1.7-5.2A9.5 9.5 0 0 1 12 2Z"/><path stroke="white" fill="none" stroke-width="2" stroke-linecap="round" d="M9.4 9a2.6 2.6 0 1 1 4 2.2Q12 12 12 13.5"/><circle fill="white" cx="12" cy="16.5" r="1.1"/>',()=>show(5)),
+  utility('아티클','<rect x="3" y="1" width="18" height="22" rx="3" fill="#ff914d"/><path stroke="white" stroke-width="2" stroke-linecap="round" d="M7 7h10M7 12h10M7 17h6"/>',()=>location.assign('/articles/')),
+  utility('계산기','<rect x="3" y="1" width="18" height="22" rx="3"/><rect x="6" y="4" width="12" height="5" rx="1" fill="white"/><path stroke="white" stroke-width="2.4" stroke-linecap="round" d="M7.5 13h.01m4.49 0h.01m4.49 0h.01M7.5 18h.01m4.49 0h.01m4.49 0h.01"/>',()=>location.assign('/hcg/')))
  const articleLink=quick.children[1]
  articleLink.remove()
  d.append(quick)
