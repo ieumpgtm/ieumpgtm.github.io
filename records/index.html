@@ -3633,6 +3633,31 @@ body main #faq .labArchive .labHeading h1,body main #faq .labStory .labRail>div:
 body main section :is(.process,.clinicIntro,#write,.compareTop,#policy,#fqPreview,.responses,.contact) :is(h1,h2),
 body main #profile :is(.contact h1,.responses h2),body main #survey h2.basic,body main #cmpTitle,body main #memo h2.noteTitle{font-size:var(--menu-title-size)!important}
 body main #startPage>h2:has(>a[href="#insight"]){font-size:calc(var(--menu-title-size) - 1px)!important}
+/* Article reading layout */
+body main #faq .labStory{--copy-size:17px;--copy-line:32px;--figure-gap:52px}
+@media(min-width:821px){body main #faq .labStory{--copy-size:18px;--copy-line:34px;--figure-gap:56px}}
+body main #faq .labStory>:is(h1,h2){color:#333!important;letter-spacing:-.035em}
+body main #faq .labStory>h1{font:700 clamp(26px,3.5vw,34px)/1.4 P,sans-serif!important}
+body main #faq .labStory>h2{font:700 clamp(20px,2.5vw,24px)/1.55 P,sans-serif!important;margin:64px 0 32px}
+body main #faq .labStory>:is(p,ul),body main #faq .labStory>ul.storyPoints,body main #faq .labStory .guideLimits li{font:400 var(--copy-size)/var(--copy-line) P,sans-serif;letter-spacing:-.02em;color:#333;overflow-wrap:anywhere}
+body main #faq .labStory>p{margin:0}
+body main #faq .labStory>p+p{margin-top:var(--copy-line)}
+body main #faq .labStory>figure:is(.ivfCompare,.blastFigure,.pgtFlow){margin:var(--figure-gap) 0}
+body main #faq .labStory>figure figcaption{font:400 13px/1.6 P,sans-serif;color:#555;background:white;padding:10px 0 0}
+body main #faq .labStory>figure.ivfCompare figcaption{width:100%;padding-inline:6%}
+body main #faq .labStory>figure img{display:block}
+body main #faq .labStory .guideLimits{margin:32px 0}
+body main #faq .labStory .guideLimits li{padding-inline-start:1.45em}
+body main #faq .labStory .guideLimits li>b{font:700 var(--copy-size)/var(--copy-line) P,sans-serif!important;color:#333!important;margin:0}
+body main #faq .labStory .guideLimits li>b:before{top:calc((var(--copy-line) - 1.35em)/2);left:0;width:1.35em;height:1.35em;box-sizing:border-box;background:none;color:inherit;border:1.5px solid;border-radius:50%;font:600 .78em/1 P,sans-serif}
+body main #faq .labStory .guideLimits li+li{margin-top:var(--copy-line)}
+body main #faq .labStory>ul>li{display:list-item;list-style:disc;padding-left:.25em;font:inherit;color:#333}
+body main #faq .labStory>ul>li::marker{font-size:.8em}
+body main #faq .labStory>ul>li+li{margin-top:16px}
+body main #faq .labStory>ul:not(.storyPoints){padding-inline-start:1.2em;margin-block:32px}
+body main #faq .labStory>ul.storyPoints>li+li{margin-top:16px}
+body main #faq .labStory>ul.storyPoints li{text-wrap:pretty;word-break:normal}
+/* End article reading */
 #faq #guideSearch .guideField{border-radius:999px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
