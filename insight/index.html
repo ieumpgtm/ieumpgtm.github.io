@@ -3708,6 +3708,21 @@ div.ieumStudio .articleWriter select{min-width:0;flex:1;width:auto;text-overflow
 div.ieumStudio .articleWriter .awTools{border-block:1px solid #e9ebee;padding-block:5px;overflow-x:auto;scrollbar-width:thin;gap:1px}
 div.ieumStudio .awTools button{background:white;font-size:14px;min-width:32px;padding-inline:8px}
 div.ieumStudio .awTools button:disabled{opacity:.35}
+div.ieumStudio .awFormat{display:flex;align-items:center;flex:none;gap:1px}
+div.ieumStudio .awFormat :is(button,select){flex:none;min-width:0;width:auto;height:34px;min-height:0;background:white;border:none;color:#414650;padding:0 6px;font:500 14px P,sans-serif;border-radius:5px;cursor:pointer;margin:0}
+div.ieumStudio .awFormat button{width:31px;font-size:17px}
+div.ieumStudio .awFormat button[aria-pressed=true],div.ieumStudio .awFormat button[aria-pressed=true] *{color:#00ac55!important;background:#edfaf3}
+div.ieumStudio .awFormat [data-op=ink]{text-decoration:underline 3px var(--ink,#333);text-underline-offset:3px}
+div.ieumStudio :is(.awFloat,.awPalette){position:fixed;inset:auto;margin:0;padding:5px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 3px 14px #14213826;max-width:calc(100vw - 10px);overflow:auto}
+div.ieumStudio .awPalette:popover-open{display:grid;grid-template-columns:repeat(8,26px);gap:3px;padding:12px}
+div.ieumStudio .awPalette button{width:26px;height:26px;padding:0;min-height:0;border:1px solid #0001;border-radius:3px}
+div.ieumStudio .awPalette button:hover{outline:2px solid #333}
+div.ieumStudio .awPalette label{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:13px;margin:6px 0 0}
+div.ieumStudio .awPalette input{width:42px;height:26px;padding:0}
+body main #faq .labStory blockquote{margin:24px 0;padding:6px 16px;border-left:3px solid #cdd2da;color:#555}
+body main #faq .labStory :is(p,blockquote,figcaption,.editorNote) :is(b,strong){color:inherit;font-weight:700}
+body main #faq .labStory :is(span,b,i,u,strong,em)[style*="font-size"]{line-height:1.55}
+
 div.ieumStudio .awTools i{height:18px;border-left:1px solid #ddd;margin-inline:5px}
 div.ieumStudio .awPaper{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px clamp(18px,5vw,60px) 0;overflow:auto}
 div.ieumStudio .awPaper input{display:block;width:100%;height:36px;background:#f7f8fa;border:0;padding:8px;font:400 15px P,sans-serif;color:#252d37;margin:4px 0}
@@ -7799,6 +7814,12 @@ function cleanArticle(html,compact=false){
   if(allowedTags.has(tag)){
    out=document.createElement(tag==='div'&&!node.closest('.pgtFlow')&&!node.querySelector('div,ol,ul,p,h2,figure,table')?'p':tag)
    for(const c of node.classList)if(allowedClasses.has(c))out.classList.add(c)
+   if(['span','b','strong','i','em','u','a','p','div','h2','blockquote','li'].includes(tag)){
+    const {fontSize,fontFamily,color}=node.style
+    if(/^(11|13|14|15|16|17|18|19|20|24|28|30|34|38)px$/.test(fontSize))out.style.fontSize=fontSize
+    if(['P','sans-serif','serif','monospace'].includes(fontFamily))out.style.fontFamily=fontFamily
+    if(/^rgb\(\d+, \d+, \d+\)$/.test(color))out.style.setProperty('color',color,'important')
+   }
    if(tag==='a'){
     const href=node.getAttribute('href')||''
     if(/^https?:\/\//i.test(href)){out.href=href;out.target='_blank';out.rel='noopener noreferrer'}
@@ -7847,10 +7868,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  <select aria-label="아티클 불러오기"><option value="">새 아티클</option></select>
  <button data-op="draft">임시저장</button><button data-op="preview">미리보기</button><button data-op="publish">발행</button></div>
  <div class="awTools" role="toolbar" aria-label="본문 편집">
- <button data-op="photo">＋ 사진</button><button data-op="caption">사진 설명</button><button data-op="note">회색 박스</button><button data-op="cover">표지</button><i></i>
- <button data-op="h2">소제목</button><button data-op="p">본문</button>
- <button data-op="bold" aria-label="굵게"><b>B</b></button><button data-op="underline" aria-label="밑줄"><u>U</u></button>
- <button data-op="bullets">• 목록</button><button data-op="steps">❶ 단계 목록</button><button data-op="qa">문답</button><button data-op="link">링크</button>
+<button data-op="photo">＋ 사진</button><button data-op="caption">사진 설명</button><button data-op="cover">표지</button> <i></i><button data-op="note">회색 박스</button><button data-op="steps">❶ 단계 목록</button><button data-op="qa">문답</button> <i></i><button data-op="bullets">• 목록</button><button data-op="link">링크</button><i></i>
  <button data-op="undo" aria-label="실행 취소">↶</button><button data-op="redo" aria-label="다시 실행">↷</button>
  <button data-op="code">HTML</button></div>
  <div class="awPaper"><input class="awTitle" aria-label="아티클 제목" placeholder="제목을 입력하세요" maxlength="140">
@@ -7889,13 +7907,14 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  function switchCode(){
   if(code.hidden)code.value=cleanArticle(body.innerHTML,true)
   else editHTML(code.value)
+  dismiss();for(const field of format.querySelectorAll('select'))field.disabled=code.hidden
   code.hidden=!code.hidden;frame.hidden=!code.hidden
   btn('code').textContent=code.hidden?'HTML':'편집 화면'
   for(const b of panel.querySelectorAll('.awTools button'))if(b!==btn('code'))b.disabled=!code.hidden
  }
  function togglePreview(){
   if(!code.hidden)switchCode()
-  preview=!preview
+  dismiss();preview=!preview
   panel.classList.toggle('isPreview',preview)
   btn('preview').textContent=preview?'편집 계속':'미리보기'
   body.contentEditable=String(!preview)
@@ -7952,9 +7971,14 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
    doc.head.append(style)
    body=doc.querySelector('.awBody')
    body.oninput=change
+   doc.addEventListener('pointerdown',dismiss)
+   doc.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
+   doc.addEventListener('scroll',dismiss)
+   frame.contentWindow.addEventListener('resize',dismiss)
    doc.addEventListener('selectionchange',()=>{
     const s=doc.getSelection()
     if(s.rangeCount&&body.contains(s.getRangeAt(0).commonAncestorContainer))range=s.getRangeAt(0).cloneRange()
+    syncFormat()
    })
    doc.onclick=e=>{
     if(e.target.closest('a'))e.preventDefault()
@@ -7982,6 +8006,8 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
   const s=doc.getSelection()
   if(range&&body.contains(range.commonAncestorContainer)){s.removeAllRanges();s.addRange(range)}
   doc.execCommand(op,false,arg)
+  if(s.rangeCount)range=s.getRangeAt(0).cloneRange()
+  syncFormat()
   change()
  }
  let coverMode=false
@@ -7998,10 +8024,83 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
    }
   }catch(e){say(e.message)}finally{setBusy(false);file.value=''}
  }
- get('.awTools').onmousedown=e=>e.preventDefault()
+  const tools=get('.awTools'),floating=document.createElement('div')
+ floating.className='awFloat'
+ floating.setAttribute('role','toolbar')
+ floating.setAttribute('aria-label','선택 글자 서식')
+ floating.popover='manual'
+ panel.append(floating)
+ const groups={block:{p:'본문',h2:'소제목',blockquote:'인용구'},family:{P:'기본체','sans-serif':'고딕',serif:'명조',monospace:'고정폭'},size:Object.fromEntries([11,13,14,15,16,17,18,19,20,24,28,30,34,38].map(v=>[v,v]))}
+ const labels={block:'문단 스타일',family:'글꼴',size:'글자 크기'}
+ const format=document.createElement('div')
+ format.className='awFormat'
+ format.innerHTML=Object.entries(groups).map(([k,g])=>'<select data-format="'+k+'" aria-label="'+labels[k]+'">'+Object.entries(g).map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select>').join('')+'<button data-op="bold" aria-label="굵게"><b>B</b></button><button data-op="italic" aria-label="기울임"><em>I</em></button><button data-op="underline" aria-label="밑줄"><u>U</u></button><button data-op="ink" aria-label="글자색">T</button>'
+ tools.prepend(format)
+ floating.append(format.cloneNode(true))
+ const palette=document.createElement('div')
+ palette.className='awPalette'
+ palette.popover='manual'
+ panel.append(palette)
+ const colors=['333333','555555','808080','aaaaaa','d9d9d9','ffffff','ff6723','000000','ef4444','f97316','eab308','22a06b','00a8b5','3182f6','7956d8','111827','991b1b','b45309','876300','166534','155e75','1e40af','6b21a8','475569','ffc9cc','ffd6b5','fef08a','b2efc8','a5f3fc','bfdbfe','e9d5ff']
+ palette.innerHTML=colors.map(c=>'<button data-ink="#'+c+'" aria-label="#'+c+'" style="background:#'+c+'"></button>').join('')+'<label>직접 선택 <input type="color" aria-label="사용자 글자색"></label>'
+ function place(el,r,above){
+  if(!el.matches(':popover-open'))el.showPopover()
+  const w=el.offsetWidth,h=el.offsetHeight
+  el.style.left=Math.max(5,Math.min(innerWidth-w-5,(r.left+r.right-w)/2))+'px'
+  el.style.top=Math.max(4,Math.min(innerHeight-h-4,(above?r.top>h+10:r.bottom+h+10>innerHeight)?r.top-h-8:r.bottom+8))+'px'
+ }
+ function dismiss(){palette.hidePopover();floating.hidePopover()}
+ function syncFormat(){
+  if(!body||preview||!code.hidden||!range||!body.contains(range.startContainer))return dismiss()
+  const el=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement
+  const css=doc.defaultView.getComputedStyle(el)
+  const values={block:el.closest('h2,blockquote')?.localName||'p',family:css.fontFamily.split(',')[0],size:Math.round(parseFloat(css.fontSize))}
+  for(const bar of [format,floating]){
+   for(const field of bar.querySelectorAll('select')){
+    const k=field.dataset.format
+    field.value=values[k] in groups[k]?values[k]:Object.keys(groups[k])[0]
+   }
+   for(const button of bar.querySelectorAll('button')){
+    if(button.dataset.op==='ink')button.style.setProperty('--ink',css.color)
+    else button.setAttribute('aria-pressed',doc.queryCommandState(button.dataset.op))
+   }
+  }
+  if(range.collapsed||!range.toString().trim())return dismiss()
+  const rect=range.getBoundingClientRect(),f=frame.getBoundingClientRect()
+  if(rect.bottom<0||rect.top>f.height||!f.width)return dismiss()
+  place(floating,{left:f.left+rect.left,right:f.left+rect.right,top:f.top+rect.top,bottom:f.top+rect.bottom},true)
+ }
+ function applyFormat(k,v){
+  if(!range||!body.contains(range.startContainer))return
+  palette.hidePopover()
+  if(k==='block')command('formatBlock',v)
+  else{
+   if(range.collapsed)return say('먼저 글자를 드래그해 주세요.')
+   doc.execCommand('styleWithCSS',false,true)
+   try{
+    command({size:'fontSize',family:'fontName',ink:'foreColor'}[k],k==='size'?'7':v)
+    if(k==='size')for(const span of body.querySelectorAll('[style]')){
+     if(['xxx-large','-webkit-xxx-large','48px'].includes(span.style.fontSize))span.style.fontSize=v+'px'
+    }
+   }finally{doc.execCommand('styleWithCSS',false,false)}
+  }
+  syncFormat()
+ }
+ for(const bar of [tools,floating,palette]){
+  bar.onmousedown=e=>{if(e.target.closest('button'))e.preventDefault()}
+  bar.addEventListener('change',e=>{
+   if(e.target.dataset.format)applyFormat(e.target.dataset.format,e.target.value)
+   if(e.target.type==='color')applyFormat('ink',e.target.value)
+  })
+ }
+ palette.onclick=e=>{if(e.target.dataset.ink)applyFormat('ink',e.target.dataset.ink)}
+ panel.addEventListener('pointerdown',e=>{if(!e.target.closest('.awFormat,.awPalette'))dismiss()})
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
+
  panel.onclick=async e=>{
   const op=e.target.closest('button')?.dataset.op
   if(!ready||!op||loading)return
+  if(op==='ink')return palette.matches(':popover-open')?palette.hidePopover():place(palette,e.target.closest('button').getBoundingClientRect(),false)
   if(op==='draft')return draft()
   if(op==='reset'){
    if(confirm('이 브라우저의 초안을 지우고 처음 상태로 돌아갈까요?')){
