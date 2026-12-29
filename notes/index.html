@@ -7932,7 +7932,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
    for(const row of list)rows.set(row.path.slice(8),row)
    choices()
    doc=frame.contentDocument
-   doc.open();doc.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body class="reading"><main><section id="faq"><div class="labStory awPreview" hidden></div><div class="labStory awBody" role="textbox" aria-label="본문" aria-multiline="true" contenteditable="true"></div></section></main></body></html>');doc.close()
+   doc.open();doc.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"></head><body class="reading"><main><section id="faq"><div class="labStory awPreview" hidden></div><div class="labStory awBody" role="textbox" aria-label="본문" aria-multiline="true" contenteditable="true"></div></section></main><\/body><\/html>');doc.close()
    for(const sheet of document.querySelectorAll('head style'))doc.head.append(sheet.cloneNode(true))
    const style=doc.createElement('style')
    style.textContent='html,body{margin:0!important;padding:0!important;background:white!important;overflow:auto!important}body.reading main,body.reading main #faq,body.reading main #faq .labStory{display:block!important;width:100%!important;margin:0 auto!important;padding:0!important;max-width:640px!important;outline:none}body.reading main #faq .labStory[hidden]{display:none!important}.awBody{min-height:90vh;overflow-wrap:anywhere}.awBody>h2:first-child{margin-top:0!important}.awBody:has(>p:only-child>br:only-child):before{content:"본문을 입력하세요";position:absolute;color:#959da9;pointer-events:none;font-size:17px;line-height:30px}'
