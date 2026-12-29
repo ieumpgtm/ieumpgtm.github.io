@@ -3826,6 +3826,24 @@ dialog.layoutPreview button{display:block;margin:0 0 6px auto}
 dialog.layoutPreview iframe{display:block;border:0;width:100%;height:80dvh}
 dialog.layoutPreview::backdrop{background:#11182777}
 div.ieumStudio .screenGroup>select{width:100%;padding:12px;background:#f1f3f5;height:auto}
+body.adminPage div.ieumStudio .awArchive{padding:20px;overflow:auto;min-height:0;flex:1}
+div.ieumStudio .awArchive>div:first-child{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+div.ieumStudio .awArchive b{font-size:20px;font-weight:700!important}
+div.ieumStudio .awArchive>div:first-child button{background:#f1f3f5;border-radius:24px;padding:9px 13px;font-size:13px}
+div.ieumStudio .awArchive>div:first-child button:last-child{margin-left:auto;background:#20252e;color:white}
+div.ieumStudio .awArchive input{background:#f1f3f5;border-radius:10px;padding:0 16px;height:46px;width:100%;font-size:15px}
+div.ieumStudio .awRows{margin-top:14px;border-top:1px solid #e3e7ec;line-height:3}
+div.ieumStudio .awRows button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;height:auto;text-align:left;padding:20px 4px 20px 0;border-bottom:1px solid #e3e7ec;border-radius:0;line-height:1.55;font-size:15px;font-weight:550!important;overflow-wrap:anywhere}
+div.ieumStudio .awRows button:after{content:"";flex:none;width:7px;height:7px;border:solid #606978;border-width:2px 2px 0 0;transform:rotate(45deg)}
+div.ieumStudio .awRows button:hover{background:#f8f9fb}
+div.ieumStudio .articleWriter .awActions>select{display:none}
+div.ieumStudio .articleWriter .awActions [data-op=back]{margin-right:auto;background:none;padding:0}
+
+body main #faq .labStory .guideSources .sourceHead b{font-size:16px}
+body main #faq .labStory .guideSources>div:not(.sourceHead){font-size:14px}
+body main #faq .labStory .guideSources a{font-size:11px}
+#faq .labStory .labCards>a:not([class]){text-decoration:none}
+#faq .labStory .labCards>a:active .railTitle{text-decoration:underline;text-underline-offset:3px}
 #faq #guideSearch .guideField{border-radius:999px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
@@ -7076,6 +7094,8 @@ function layout(k,data,editing){
  return groups.filter(g=>g.fields.length)
 }
 function showLayouts(settings){
+ const heading=document.querySelector('.labArchive .labHeading h1')
+ if(heading&&settings['/articles/']?.text0)heading.textContent=settings['/articles/'].text0
  screens.forEach((_,i)=>{
   const config=settings['layout:'+i]
   if(!config)return
@@ -7270,8 +7290,53 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  }
  const writer=window.makeArticleEditor(query,compress,on=>dirty=on,on=>busy=on)
  d.append(posts,prompts,writer)
- let previousArea=[4,0]
- writer.goBack=()=>selectArea(...previousArea)
+ const archive=document.createElement('section')
+ archive.className='awArchive'
+ archive.hidden=true
+ archive.innerHTML=`<div><b>아티클</b><button type="button">큰 제목 수정</button><button type="button">새 아티클 쓰기</button></div>
+ <input type="search" placeholder="제목으로 검색" aria-label="제목으로 검색"><div class="awRows"></div>`
+ d.append(archive)
+ const [rename,create]=archive.querySelectorAll('button')
+ const search=archive.querySelector('input'),results=archive.querySelector('.awRows')
+ const picker=writer.querySelector('select')
+ function editArticle(key){
+  archive.hidden=true;writer.hidden=false
+  picker.value=key;picker.onchange()
+  writer.querySelector('.awTitle').focus()
+ }
+ function renderList(){
+  const term=search.value.trim().toLowerCase()
+  const matches=[...picker.options].slice(1).filter(o=>o.text.toLowerCase().includes(term))
+  results.replaceChildren(...matches.map(o=>action(o.text,()=>editArticle(o.value))))
+  if(!matches.length)results.textContent=term?'검색 결과가 없어요.':'등록된 아티클이 없어요.'
+ }
+ async function showList(){
+  writer.hidden=true;archive.hidden=false
+  results.textContent='아티클을 불러오는 중이에요.'
+  search.disabled=create.disabled=rename.disabled=true
+  await writer.open()
+  if(!writer.listReady){
+   results.replaceChildren(action('목록을 다시 불러오기',showList));return
+  }
+  search.disabled=create.disabled=rename.disabled=false
+  renderList()
+ }
+ writer.goBack=()=>{if(writer.flush())showList()}
+ search.oninput=renderList
+ create.onclick=()=>editArticle('')
+ rename.onclick=async()=>{
+  if(busy)return
+  busy=true;archive.inert=true
+  try{
+   const path='/articles/',[last]=await query('pageList',{path})
+   const title=prompt('전체 아티클 페이지의 큰 제목을 입력하세요.',last?.config.text0||'전체 아티클')
+   if(!title?.trim())return
+   if(title.length>60)return alert('제목은 60자 이내로 입력해 주세요.')
+   if(!confirm('아티클 페이지 제목을 변경할까요?'))return
+   await query('pageSave',{path,previous:last?.id||0,config:{...last?.config,text0:title.trim()},picture:null})
+   alert('제목을 변경했어요.')
+  }catch(e){alert(e.message)}finally{busy=false;archive.inert=false}
+ }
  const discard=()=>!dirty||confirm('저장하지 않은 내용을 버리고 이동할까요?')
  const menus=[
   [['배너',0,0],['검색제목',0,1],['푸터',4,7]],
@@ -7424,7 +7489,7 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  }
  function selectArea(g,k,first=false){
   if(!first&&(busy||(!writer.hidden&&!writer.flush())||!discard()))return
-  if(g===1&&k===4&&writer.hidden)previousArea=[group,chip]
+  archive.hidden=true
   group=g;chip=k;dirty=false
   const tab=menus.findIndex(m=>m.some(([,a,b])=>a===g&&b===k))
   Array.from(top.children).forEach((b,j)=>b.setAttribute('aria-pressed',tab===j))
@@ -7437,8 +7502,8 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
   prompts.hidden=g!==3
   sub.hidden=false
   pane.hidden=find('.studioFoot').hidden=g>=2||faqMode
-  writer.hidden=!(g===1&&k===4)
-  if(!writer.hidden){pane.hidden=find('.studioFoot').hidden=true;writer.open();return}
+  writer.hidden=true
+  if(g===1&&k===4){pane.hidden=find('.studioFoot').hidden=true;showList();return}
   if(g===4){openScreen(k).catch(()=>{panel.textContent='화면을 불러오지 못했어요. 다시 열어 주세요.'});return}
   if(g===3)return
   if(!posts.hidden){board(faqMode?2:k);return}
@@ -8300,7 +8365,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  const panel=document.createElement('div')
  panel.className='articleWriter'
  panel.hidden=true
- panel.innerHTML=`<div class="awActions"><button type="button" data-op="back">← 이전으로</button>
+ panel.innerHTML=`<div class="awActions"><button type="button" data-op="back">← 아티클 목록</button>
  <select aria-label="아티클 불러오기"><option value="">새 아티클</option></select>
  <button data-op="draft">임시저장</button><button data-op="preview">미리보기</button><button data-op="publish">발행</button></div>
  <div class="awTools" role="toolbar" aria-label="본문 편집">
@@ -8479,7 +8544,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
    }
    body.onpaste=e=>{e.preventDefault();doc.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
    body.ondrop=e=>e.preventDefault()
-   load('');ready=true
+   panel.listReady=ready=true
    doc.addEventListener('keydown',e=>{
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();draft()}
    })
@@ -8770,7 +8835,7 @@ function showArticles(settings){
  const labelFor=n=>escText(savedArticles[n]?.category||categoryFor(n)||'아티클')
 const newest=stories.map((story,i)=>({story,i,date:dates[i]})).filter(row=>row.story)
  .sort((a,b)=>b.date.localeCompare(a.date)||b.i-a.i)
-const rail=detail=>`<div class="labRail"><div>${detail?'<b>전체 아티클</b>':'<h2 style="margin:0">아티클</h2>'}<a class="labAllLink" href="/articles/">전체보기</a></div><div class="labCards">${newest.map(({story:[title],i,date})=>`<a href="/articles/?article=${i+1}"><div class="labPic" style="${storyCover(i)}"></div>${detail?'<small>'+labelFor(i)+'</small>':''}${title}<time>${date.replaceAll('-','. ')}</time></a>`).join('')}</div></div>`
+const rail=detail=>`<div class="labRail"><div>${detail?'<b>전체 아티클</b>':'<h2 style="margin:0">아티클</h2>'}<a class="labAllLink" href="/articles/">전체보기</a></div><div class="labCards">${newest.map(({story:[title],i,date})=>`<a href="/articles/?article=${i+1}"><div class="labPic" style="${storyCover(i)}"></div>${detail?'<small>'+labelFor(i)+'</small>':''}<span class="railTitle">${title}</span><time>${date.replaceAll('-','. ')}</time></a>`).join('')}</div></div>`
 let box=document.querySelector('#faq .fqBox')
 
 document.querySelector('#startPage').insertAdjacentHTML('beforeend',rail(false))
