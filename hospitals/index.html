@@ -3403,9 +3403,9 @@ body>footer:not(.guideFooter) .contactLinks #manage{display:inline-flex;align-it
 body>footer .contactLinks #manage::before{content:none}
 @media(max-width:820px){body.atHome>footer:not(.guideFooter){border-top:0!important;box-shadow:none}}
 body.reading>header{display:flex;align-items:center;justify-content:space-between;transform:none!important;height:56px;padding:0;margin:0 auto 12px;border:0;box-shadow:none}
-body.reading>header>:not(#backKey):not(#homeKey):not(#shareKey),body.reading>header::after,body.reading #faqDock{display:none!important}
-body.reading>header :is(#backKey,#homeKey),body.reading:has(#faq .fqBox:not([hidden]))>header #shareKey{display:grid!important;place-items:center;position:static;width:44px;height:44px;color:#272f3b;background:transparent;border:0;padding:0}
-body.reading #backKey{margin-left:-10px}
+body.reading>header>:not(.logo):not(#homeKey):not(#shareKey),body.reading>header::after,body.reading #faqDock{display:none!important}
+body.reading>header :is(#homeKey,#shareKey){display:grid!important;place-items:center;position:static;width:44px;height:44px;color:#272f3b;background:transparent;border:0;padding:0}
+body.reading>header>.logo{display:flex!important;align-items:center}
 body.reading #homeKey{margin-right:-10px}
 body.reading main #faq .fqBox{padding:0 0 32px}
 #faq .questionArt{min-height:clamp(156px,47vw,262px);border-radius:clamp(20px,5vw,30px);background:radial-gradient(ellipse 38% 30% at 47% 63%,#fff 5%,transparent 77%),#f4f6fa;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;position:relative;overflow:hidden;isolation:isolate;padding:12px;box-sizing:border-box;text-align:center}
@@ -3853,8 +3853,8 @@ body>header #shareKey{display:none!important;margin-left:auto}
  body main #faq .fqTools #fqChips{gap:2px}
  body main #faq .fqTools #fqChips button[aria-pressed]{height:34px;min-width:51px;font-size:12px}
 }
-body.reading:has(#faq .fqBox:not([hidden]))>header #backKey{display:none!important}
-body.reading:has(#faq .fqBox:not([hidden]))>header>.logo:not(#backKey):not(#homeKey){display:flex!important;align-items:center}
+body.reading>header{gap:8px;padding-bottom:4px}
+@media(min-width:821px){body.reading>header{height:66px;padding-bottom:0}}
 #faq #guideSearch .guideField{border-radius:999px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
@@ -7687,7 +7687,8 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
 ;(()=>{
  const share=headIcon('공유하기','M8.6 10.5L15.4 6.5M8.6 13.5L15.4 17.5M9 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0',async()=>{
   const calc=isHcgPage&&!location.hash
-  const url=siteOrigin+(calc?'/calculator/':'/insight')
+  const article=!location.hash&&document.querySelector('#faq :is(.labStory,.labArchive)')&&location.pathname.startsWith('/articles/')
+  const url=siteOrigin+(article?'/articles/'+location.search:calc?'/calculator/':'/insight')
   if(navigator.share){
    try{await navigator.share({title:document.title,url});return}
    catch(e){if(e.name==='AbortError')return}
