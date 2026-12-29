@@ -2856,6 +2856,10 @@ body main #write #survey #choices button{height:68px;min-height:0;aspect-ratio:a
 body main #write #survey #choices button[aria-pressed=true]{background:#f1f2f4;color:#16181c}
 body main #write #survey #choices button strong{color:#191b1e!important}
 body main #write #survey #choices{margin-bottom:24px}
+@media(min-width:821px){
+ body main #write #survey #choices button{padding:6px 3px;gap:4px}
+ body main #write #survey #choices button>svg{flex:none;width:30px;height:30px;padding:0}
+}
 body main #write #survey #retrievalChips button[aria-pressed=true]{background:#202328;border-color:#202328;box-shadow:none}
 body main #write #survey :is(.control,.bday,#nicknameField,#where,textarea):focus-within,
 body main #memo #editor :is(.memoText,.noteIdentity,#notePw):focus-within,body #faq #fqFind:focus-within,body dialog.sheet.unlock form input:focus,body dialog.picker .ends button:is(:focus-visible,[aria-pressed=true]){border-color:#23262b;box-shadow:none;outline:0}
