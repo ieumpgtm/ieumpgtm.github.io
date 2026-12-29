@@ -3574,16 +3574,27 @@ body main #faq #fqAnswers .faqGroup .fqAnswer{font:400 14px/1.75 P,sans-serif;ba
 body main #faq #fqAnswers .fqAnswer .sourceCard{background:white;border:1px solid #dfe4eb;padding:14px;gap:8px;border-radius:12px}
 body main #faq #fqAnswers .fqAnswer .pgtCompare{border-radius:0;border-top:1.5px solid #111827;width:100%;min-width:0}
 body main #faq #fqAnswers .fqAnswer .pgtCompare :is(th,td){background:white;color:#4e5968;border-bottom:1px solid #e4e7eb;padding:10px 4px;overflow-wrap:anywhere}
-body main #faq .fqBox .questionArt{min-height:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:26px 0 0;background:none;border-radius:0;margin:0}
+body main #faq .fqBox .questionArt{min-height:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:var(--intro-top) 0 0;background:none;border-radius:0;margin:0}
 #faq .questionArt:before,#faq .questionArt:after{display:none}
-#faq{--intro-title:var(--menu-title-size,18px);--intro-copy:14px}
-body main #faq .fqBox .questionArt .fqHeading h1{font-size:var(--intro-title)!important}
-body main #faq .fqBox .questionArt .guideIntro{margin:8px 0 0;font-size:var(--intro-copy);color:#4e5968}
-body main #faq .fqBox #guideSearch{margin:18px 0 0;padding-bottom:24px}
+/* Shared by the FAQ and the calculator shadow root. */
+#faq{
+ --intro-title:600 var(--menu-title-size,18px)/1.35 P,sans-serif;
+ --intro-copy:400 14px/1.6 P,sans-serif;
+ --intro-spacing:-.025em;
+ --intro-gap:8px;
+ --intro-top:26px;
+ --intro-bottom:24px;
+ --intro-bg:#f8f9fb;
+ --intro-ink:#333d4b;
+ --intro-muted:#4e5968
+}
+body main #faq .fqBox .questionArt .fqHeading h1{font:var(--intro-title)!important;letter-spacing:var(--intro-spacing);color:var(--intro-ink)}
+body main #faq .fqBox .questionArt .guideIntro{margin:var(--intro-gap) 0 0;font:var(--intro-copy);color:var(--intro-muted);letter-spacing:var(--intro-spacing);text-wrap:pretty}
+body main #faq .fqBox #guideSearch{margin:18px 0 0;padding-bottom:var(--intro-bottom)}
 body main #faq .fqBox #guideSearch .guideField{background:white;height:48px}
 body.reading:has(#faq .fqBox:not([hidden]))>header{margin-bottom:0}
 #faq .faqHero{background:#f8f9fb;box-shadow:0 0 0 100vmax #f8f9fb;clip-path:inset(0 -100vmax)}
-body main #faq .fqBox .questionArt,body main #faq .fqBox #guideSearch{background:#f8f9fb}
+body main #faq .fqBox .questionArt,body main #faq .fqBox #guideSearch{background:var(--intro-bg)}
 body main #faq .fqBox #guideSearch{margin-top:0;padding-top:18px}
 @media(max-width:820px){
  body main #faq .fqTools #fqChips button[aria-pressed]{font-size:15px}
@@ -3610,7 +3621,7 @@ body.reading>header:before{border-top:0}
 body main #faq .fqBox .fqHeading h1,body main #faq .labArchive .labHeading h1{font:600 var(--section-size,20px)/1.35 P,sans-serif!important}
 body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body main #faq .labStory>ul.storyPoints{font-size:17px;line-height:28.2px;letter-spacing:-.015em}
 @media(min-width:821px){body main #faq .labStory>:is(p,ul),body main #faq .labStory .guideLimits li,body main #faq .labStory>ul.storyPoints{font-size:19px;line-height:31.6px}}
-body main #faq .labStory .guideSources{margin-top:44px}
+body main #faq .labStory .guideSources{margin-top:64px}
 body main #faq .guideSources .sourceToggle{margin-block:0}
 body main #faq :is(.sourceCard,.guideSources) :is(span,small,time,a,b,strong,button),body main #faq .faqSources .sourceMore{color:#424b57!important}
 body dialog.menuDrawer .menuTools>button{display:flex;align-items:center;justify-content:center;background:#f5f6f8;border:0;border-radius:12px;min-height:48px;font-size:13px;gap:5px;padding:6px 2px;color:#333d4b}
@@ -3656,8 +3667,8 @@ body main #faq .labStory .guideLimits li+li{margin-top:var(--copy-line)}
 body main #faq .labStory>ul>li{display:list-item;list-style:disc;padding-left:.25em;font:inherit;color:#333}
 body main #faq .labStory>ul>li::marker{font-size:.8em}
 body main #faq .labStory>ul>li+li{margin-top:16px}
-body main #faq .labStory>.labPic+ul{padding:0 0 0 24px;margin:32px 0 40px;border:0;font:700 16px/26px P,sans-serif;letter-spacing:-.04em;color:#333}
-body main #faq .labStory>.labPic+ul>li{padding:0;font:inherit;word-break:normal}
+body main #faq .labStory>.labPic+ul{padding:0 0 0 24px;margin:32px 0 40px;border:0;font:550 16px/26px P,sans-serif;letter-spacing:-.04em;color:#333}
+body main #faq .labStory>.labPic+ul>li{padding:0;font:inherit;font-variation-settings:"wght" 550;word-break:normal}
 body main #faq .labStory>.labPic+ul>li+li{margin-top:6px}
 body main #faq .labStory>ul.storyPoints>li+li{margin-top:16px}
 body main #faq .labStory>ul.storyPoints li{text-wrap:pretty;word-break:normal}
@@ -3668,7 +3679,7 @@ body main #faq .labStory>ol.pgtSteps li+li{margin-top:14px}
 body main #faq .labStory>ol.pgtSteps li>b{margin-bottom:2px;font-size:16px!important}
 body main #faq .labStory>h2{font-family:Neo,P,sans-serif!important;font-weight:800!important;letter-spacing:-.04em}
 body main #faq .labStory ol.guideLimits li>b{margin-block:0!important;line-height:1.4!important}
-body main #faq .labStory ol.guideLimits li>b::before{display:grid;place-items:center;top:.375em;width:1.25em;height:1.25em;background:#141414;border:0;border-radius:50%;color:#fff;font:500 .7em/1 Arial,sans-serif;letter-spacing:0;text-align:center;font-variant-numeric:tabular-nums}
+body main #faq .labStory ol.guideLimits li>b::before{display:grid;place-items:center;top:calc(.375em - 1.5px);width:1.25em;height:1.25em;background:#141414;border:0;border-radius:50%;color:#fff;font:500 .7em/1 Arial,sans-serif;letter-spacing:0;text-align:center;font-variant-numeric:tabular-nums}
 body main #faq .labStory ol.guideLimits:not(.pgtSteps) li{font-size:16px;line-height:28px;padding-inline-start:25px}
 body main #faq .labStory>.pgtQuestions{margin:0;letter-spacing:-.02em;color:#333}
 #faq .labStory .pgtQuestions dt{font:700 17px/1.55 P,sans-serif;word-break:keep-all;text-wrap:pretty}
@@ -3684,7 +3695,7 @@ body dialog.menuDrawer .menuTools svg{color:#535d6b;padding:4px}
 body.reading main #faq>.fqBox{max-width:none;width:100%}
 #faq #hcgCalc{margin:auto;padding:0 0 44px}
 @media(max-width:820px){
- body #faq #hcgCalc,body #startPage .shortcuts{width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px)}
+ body #faq #hcgCalc,body.reading main #faq>.fqBox:has(.questionArt),body #startPage .shortcuts{width:calc(100vw - 48px);margin-inline:calc(50% - 50vw + 24px)}
 }
 body dialog.picker.calcPicker{width:min(302px,calc(100vw - 28px));padding:16px;border:1px solid #cfd5dc;border-radius:16px;box-shadow:0 10px 34px #1118271a}
 #startPage .hcgPromo small{font-size:clamp(10px,3.2cqw,16px);word-break:keep-all}
@@ -7132,9 +7143,9 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
     const headingStyle = document.createElement('style')
     headingStyle.textContent = `
       header.pt-1{padding:0 0 20px}
-      .calcIntro{padding:26px 0 24px;background:#f8f9fb;box-shadow:0 0 0 100vmax #f8f9fb;clip-path:inset(0 -100vmax)}
-      .calcIntro h1{margin:0;color:#333d4b;font:600 var(--intro-title)/1.35 P,sans-serif!important;letter-spacing:-.025em}
-      .calcIntro #pageSubtitle{margin:8px 0 0;font:400 var(--intro-copy)/1.6 P,sans-serif;letter-spacing:-.025em;word-break:keep-all;text-wrap:pretty}
+      .calcIntro{padding:var(--intro-top) 0 var(--intro-bottom);background:var(--intro-bg);box-shadow:0 0 0 100vmax var(--intro-bg);clip-path:inset(0 -100vmax)}
+      .calcIntro h1{margin:0;color:var(--intro-ink);font:var(--intro-title)!important;letter-spacing:var(--intro-spacing)}
+      .calcIntro #pageSubtitle{margin:var(--intro-gap) 0 0;font:var(--intro-copy);color:var(--intro-muted);letter-spacing:var(--intro-spacing);word-break:keep-all;text-wrap:pretty}
       header nav[role=tablist]{margin-top:0;gap:18px;background:white;border-color:#eee}
       header nav button[role=tab]{height:44px;padding:0 3px;font:500 15px/1.3 P,sans-serif;letter-spacing:-.025em;color:#737d8d}
       header nav button[aria-selected=true]{font-weight:600;color:#181e27;border-color:#000}
