@@ -3750,6 +3750,17 @@ div.ieumStudio .awPaper{display:flex;flex-direction:column;flex:1;min-height:0;p
 div.ieumStudio .awPaper input{display:block;width:100%;height:36px;background:#f7f8fa;border:0;padding:8px;font:400 15px P,sans-serif;color:#252d37;margin:4px 0}
 div.ieumStudio .awPaper input.awTitle{font:700 24px/1.4 P,sans-serif;border:0;background:white;padding:0;border-radius:0;min-height:44px}
 div.ieumStudio .awPaper details{padding:0 0 12px;margin:0 0 16px;border:0;border-bottom:1px solid #eee;flex:none}
+div.ieumStudio .awPaper .awLabel{font:600 14px P,sans-serif;margin:16px 0 8px;color:#333d4b}
+div.ieumStudio .awLabel small{font:400 12px P,sans-serif;color:#687387;margin-left:6px}
+div.ieumStudio .awCategories{display:flex;flex-wrap:wrap;gap:6px}
+div.ieumStudio .awCategories button{border-radius:99px;background:white;border:1px solid #e8e9ec;color:#394151;font:500 13px P,sans-serif;padding:7px 12px}
+div.ieumStudio .awCategories button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+div.ieumStudio .awPaper input[hidden]{display:none!important}
+div.ieumStudio .awSummaries>div{display:flex;align-items:center;gap:8px;margin:5px 0}
+div.ieumStudio .awSummaries input{min-width:0;flex:1;margin:0}
+div.ieumStudio .awSummaries button,div.ieumStudio .awPaper .awAddSummary{font:500 13px P,sans-serif;white-space:nowrap;background:white;border:1px solid #e8e9ec;border-radius:9px;padding:8px 12px;color:#454f5c}
+div.ieumStudio .awPaper .awAddSummary{margin:4px 0 10px}
+div.ieumStudio .awSummaries button:hover{color:#bb3322}
 div.ieumStudio .awPaper summary{font:500 13px P,sans-serif;color:#677282;cursor:pointer;padding:5px 0}
 div.ieumStudio .awCover{width:116px;aspect-ratio:2;border-radius:6px;margin-top:8px;background-size:136% 301%}
 div.ieumStudio .awPaper :is(iframe,textarea){pointer-events:auto;display:block;flex:1;min-height:210px;width:100%;border:none;background:white;margin:0;padding:0;font:14px/1.65 monospace;resize:none}
@@ -7899,21 +7910,68 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  <button data-op="undo" aria-label="실행 취소">↶</button><button data-op="redo" aria-label="다시 실행">↷</button>
  <button data-op="code">HTML</button></div>
  <div class="awPaper"><input class="awTitle" aria-label="아티클 제목" placeholder="제목을 입력하세요" maxlength="140">
- <details><summary>분류 · 요약 · 표지</summary><input aria-label="분류" placeholder="분류 (예: 배아/이식)" maxlength="30">
- <input aria-label="첫 번째 요약" placeholder="첫 번째 요약" maxlength="240"><input aria-label="두 번째 요약" placeholder="두 번째 요약" maxlength="240">
+ <details><summary>분류 · 요약 · 표지</summary><div class="awLabel">분류</div><div class="awCategories" role="group" aria-label="분류 선택"></div><input hidden aria-label="분류" placeholder="분류 직접 입력" maxlength="30">
+ <div class="awLabel">요약 <small>선택 · 한 줄에 한 항목씩 입력해 주세요.</small></div>
+ <div class="awSummaries"></div><button type="button" class="awAddSummary">＋ 요약 추가</button>
  <div class="awCover"></div></details>
  <iframe title="아티클 본문" sandbox="allow-same-origin"></iframe><textarea hidden aria-label="본문 HTML" spellcheck="false"></textarea></div>
  <div class="awStatus"><output role="status"></output><button data-op="reset">초안 지우기</button></div>
  <input type="file" hidden accept="image/png,image/jpeg,image/webp">`
  const get=s=>panel.querySelector(s),btn=k=>get('[data-op="'+k+'"]')
  const select=get('select'),status=get('output'),frame=get('iframe'),code=get('textarea'),file=get('[type=file]')
- const [title,category,first,second]=panel.querySelectorAll('input:not([type=file])')
+ const [title,category]=panel.querySelectorAll('input:not([type=file])')
  const paper=get('.awPaper')
  const rows=new Map()
  let id='',version=0,coverData='',preview=false,dirty=false,timer,ready=false,body,doc,range,loading=false
  const draftKey=()=> 'ieum.article.draft.'+(id||'new')
  const say=text=>status.textContent=text
- const data=()=>({title:title.value.trim(),category:category.value.trim(),a:first.value.trim(),b:second.value.trim(),cover:coverData,html:cleanArticle(code.hidden?body.innerHTML:code.value,true)})
+ const categories=get('.awCategories')
+ function setCategory(value,custom=false){
+  const options=new Set(['시험관','배아/이식','PGT-M','PGT','유전상담','과배란/채취','지원사업'])
+  for(const row of rows.values())if(row.config.category)options.add(row.config.category)
+  category.value=value
+  category.hidden=!custom&&(!value||options.has(value))
+  categories.replaceChildren()
+  for(const name of [...options,null]){
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent=name??'직접 입력'
+   button.setAttribute('aria-pressed',name===null?!category.hidden:category.hidden&&name===value)
+   button.onclick=()=>{
+    setCategory(name===null?(category.hidden?'':category.value):name===category.value?'':name,name===null)
+    if(!category.hidden)category.focus()
+    change()
+   }
+   categories.append(button)
+  }
+ }
+ const summaryBox=get('.awSummaries'),addSummary=get('.awAddSummary')
+ const values=()=>Array.from(summaryBox.querySelectorAll('input'),el=>el.value.trim()).filter(Boolean)
+ function renumber(){
+  Array.from(summaryBox.children).forEach((row,i)=>{
+   const label='요약 '+(i+1)
+   row.firstChild.placeholder=label
+   row.firstChild.setAttribute('aria-label',label)
+   row.lastChild.setAttribute('aria-label',label+' 삭제')
+  })
+ }
+ function appendSummary(value=''){
+  const row=document.createElement('div'),input=document.createElement('input'),remove=document.createElement('button')
+  input.maxLength=240;input.value=value
+  remove.type='button';remove.textContent='삭제'
+  remove.onclick=()=>{
+   const next=row.nextElementSibling?.firstChild||row.previousElementSibling?.firstChild||addSummary
+   row.remove();renumber();change();next.focus()
+  }
+  row.append(input,remove);summaryBox.append(row)
+  return input
+ }
+ addSummary.onclick=()=>{const input=appendSummary();renumber();input.focus()}
+ function summaryFields(){
+  const [a='',b='',...extraSummaries]=values()
+  return extraSummaries.length?{a,b,extraSummaries}:{a,b}
+ }
+ const data=()=>({title:title.value.trim(),category:category.value.trim(),...summaryFields(),cover:coverData,html:cleanArticle(code.hidden?body.innerHTML:code.value,true)})
  function draft(){
   clearTimeout(timer)
   try{localStorage.setItem(draftKey(),JSON.stringify({version,content:data()}));dirty=false;mark(false);say('이 브라우저에 임시저장했어요.');return true}
@@ -7949,7 +8007,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
   head.hidden=!preview
   if(preview){
    editHTML(body.innerHTML)
-   head.innerHTML='<h1>'+escText(title.value||'제목')+'</h1><div class="labPic"></div><ul>'+[first.value,second.value].filter(Boolean).map(x=>'<li>'+escText(x)+'</li>').join('')+'</ul>'
+   head.innerHTML='<h1>'+escText(title.value||'제목')+'</h1><div class="labPic"></div>'+summaryList(values().map(escText))
    head.querySelector('.labPic').style.cssText=get('.awCover').style.cssText
   }
   frame.contentWindow.scrollTo(0,0)
@@ -7970,7 +8028,10 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
    }
   }catch{}
   body.classList.toggle('pgtTitleBody',id==='4')
-  title.value=c.title||'';category.value=c.category||'';first.value=c.a||'';second.value=c.b||''
+  title.value=c.title||'';setCategory(c.category||'');summaryBox.replaceChildren()
+  const lines=[c.a,c.b,...(c.extraSummaries||[])].filter(Boolean)
+  if(!id&&!('a' in c)&&!lines.length)lines.push('','')
+  lines.forEach(appendSummary);renumber()
   coverData=c.cover||'';showCover();editHTML(c.html||'')
   dirty=false;mark(false);say(note);frame.contentWindow.scrollTo(0,0)
  }
@@ -8290,6 +8351,10 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  return panel
 }
 
+function summaryList(items){
+ const lines=items.filter(Boolean)
+ return lines.length?'<ul>'+lines.map(x=>'<li>'+x+'</li>').join('')+'</ul>':''
+}
 function showArticles(settings){
  for(const [path,c] of Object.entries(settings||{})){
   if(!/^article:[1-9][0-9]{0,4}$/.test(path))continue
@@ -8352,7 +8417,7 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
     <h2>${name}</h2><p class="labExcerpt">${briefs[i]}</p><time datetime="${date}">${date.replaceAll('-','. ')}</time></div></a>`).join('')}${pager}`
   return
  }
- box.innerHTML=`<div class="labStory"><strong>${i>=4?labelFor(i):i===3?'자주 묻는 질문 시리즈':'배아연구실의 일주일'}</strong><h1${i===3?' class="pgtTitle"':''}>${title}</h1><div class="labMeta">${dates[i].replaceAll('-','.')}　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${storyCover(i)}"></div>${a||b?'<ul>'+[a,b].filter(Boolean).map(x=>'<li>'+x+'</li>').join('')+'</ul>':''}${savedArticles[i]?cleanArticle(savedArticles[i].html):copy.map(block).join('')}${originals[i]?guideLinks(i):''}${rail(true)}</div>`
+ box.innerHTML=`<div class="labStory"><strong>${i>=4?labelFor(i):i===3?'자주 묻는 질문 시리즈':'배아연구실의 일주일'}</strong><h1${i===3?' class="pgtTitle"':''}>${title}</h1><div class="labMeta">${dates[i].replaceAll('-','.')}　이음 에디터<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${storyCover(i)}"></div>${summaryList([a,b,...(savedArticles[i]?.extraSummaries||[]).map(escText)])}${savedArticles[i]?cleanArticle(savedArticles[i].html):copy.map(block).join('')}${originals[i]?guideLinks(i):''}${rail(true)}</div>`
  const toggle=box.querySelector('.sourceToggle')
  if(toggle)toggle.onclick=()=>{
   const expanded=toggle.getAttribute('aria-expanded')==='true'
