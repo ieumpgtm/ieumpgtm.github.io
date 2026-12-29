@@ -7906,7 +7906,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  <select aria-label="아티클 불러오기"><option value="">새 아티클</option></select>
  <button data-op="draft">임시저장</button><button data-op="preview">미리보기</button><button data-op="publish">발행</button></div>
  <div class="awTools" role="toolbar" aria-label="본문 편집">
-<button data-op="photo">＋ 사진</button><button data-op="caption">사진 설명</button><button data-op="cover">표지</button> <i></i><button data-op="note">회색 박스</button><button data-op="steps">❶ 단계 목록</button><button data-op="qa">문답</button><button data-op="table">표</button> <i></i><button data-op="bullets">• 목록</button><button data-op="link">링크</button><i></i>
+<button data-op="photo">＋ 사진</button><button data-op="caption">사진 설명</button><button data-op="cover">표지</button> <i></i><button data-op="note">회색 박스</button><i></i><span role="group" aria-label="목록" style="display:inline-flex;align-items:center;white-space:nowrap"><button data-op="bullets">• 목록</button><button data-op="steps">❶ 단계 목록</button></span><i></i><button data-op="qa">문답</button><button data-op="table">표</button> <i></i><button data-op="link">링크</button><i></i>
  <button data-op="undo" aria-label="실행 취소">↶</button><button data-op="redo" aria-label="다시 실행">↷</button>
  <button data-op="code">HTML</button></div>
  <div class="awPaper"><input class="awTitle" aria-label="아티클 제목" placeholder="제목을 입력하세요" maxlength="140">
@@ -8143,7 +8143,6 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
   format.append(field)
   if(key==="spacing")floating.append(format.cloneNode(true))
  }
- format.append(btn('bullets'))
  const palette=document.createElement('div')
  palette.className='awPalette'
  palette.popover='manual'
