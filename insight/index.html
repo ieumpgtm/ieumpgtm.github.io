@@ -3694,6 +3694,9 @@ body main #faq .labStory>.pgtQuestions+.pgtQuestions{margin-top:30px}
 body main #faq .labStory .guideSources{background:#fff;border:1px solid #e8e9ec}
 body main #faq .labStory img:not([width]){max-width:100%;height:auto}
 #faq .labStory .editorPhoto figcaption{text-align:center}
+body main #faq .labStory figure.editorPhoto figcaption{display:block;text-align:center;font:400 13px/1.6 P,sans-serif;color:#555;background:#fff;padding:10px 0 0;overflow-wrap:anywhere}
+body main #faq .labStory .editorNote{margin:24px 0;padding:20px;border-radius:14px;background:#f4f5f7;color:#505b6b;font:400 14px/1.8 P,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+body main #faq .labStory .editorNote p{font:inherit;color:inherit;margin:0}
 #faq .labStory a:not([class]){text-decoration:underline;text-underline-offset:3px}
 div.ieumStudio .articleWriter:not([hidden]){display:flex;flex-direction:column;min-height:0;flex:1;background:#fff;font:14px/1.5 P,sans-serif}
 div.ieumStudio .articleWriter [hidden]{display:none!important}
@@ -7784,7 +7787,7 @@ function artwork(key){
  return artCache.get(key)
 }
 const allowedTags=new Set('p div br h2 h3 strong b i em u s blockquote hr ul ol li a img figure figcaption span table thead tbody tr th td dl dt dd'.split(' '))
-const allowedClasses=new Set('storyPoints guideLimits pgtSteps guideMatrix blastFigure ivfCompare pgtFlow pgtQuestions editorPhoto'.split(' '))
+const allowedClasses=new Set('storyPoints guideLimits pgtSteps guideMatrix blastFigure ivfCompare pgtFlow pgtQuestions editorPhoto editorNote'.split(' '))
 function cleanArticle(html,compact=false){
  const t=document.createElement('template')
  t.innerHTML=html
@@ -7844,7 +7847,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  <select aria-label="아티클 불러오기"><option value="">새 아티클</option></select>
  <button data-op="draft">임시저장</button><button data-op="preview">미리보기</button><button data-op="publish">발행</button></div>
  <div class="awTools" role="toolbar" aria-label="본문 편집">
- <button data-op="photo">＋ 사진</button><button data-op="cover">표지</button><i></i>
+ <button data-op="photo">＋ 사진</button><button data-op="caption">사진 설명</button><button data-op="note">회색 박스</button><button data-op="cover">표지</button><i></i>
  <button data-op="h2">소제목</button><button data-op="p">본문</button>
  <button data-op="bold" aria-label="굵게"><b>B</b></button><button data-op="underline" aria-label="밑줄"><u>U</u></button>
  <button data-op="bullets">• 목록</button><button data-op="steps">❶ 단계 목록</button><button data-op="qa">문답</button><button data-op="link">링크</button>
@@ -7953,7 +7956,17 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
     const s=doc.getSelection()
     if(s.rangeCount&&body.contains(s.getRangeAt(0).commonAncestorContainer))range=s.getRangeAt(0).cloneRange()
    })
-   doc.onclick=e=>{if(e.target.closest('a'))e.preventDefault()}
+   doc.onclick=e=>{
+    if(e.target.closest('a'))e.preventDefault()
+    if(body.contains(e.target)&&e.target.matches('img')){
+     const r=doc.createRange()
+     r.selectNode(e.target)
+     const selection=doc.getSelection()
+     selection.removeAllRanges()
+     selection.addRange(r)
+     range=r.cloneRange()
+    }
+   }
    body.onpaste=e=>{e.preventDefault();doc.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
    body.ondrop=e=>e.preventDefault()
    load('');ready=true
@@ -7979,7 +7992,10 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
    const [src]=await compress(f)
    panel.inert=false
    if(coverMode){coverData=src;showCover();get('details').open=true;change()}
-   else command('insertHTML','<figure class="editorPhoto"><img src="'+src+'" alt=""><figcaption>사진 설명</figcaption></figure><p><br></p>')
+   else {
+    const caption=prompt('사진 아래에 표시할 설명이나 출처를 적어 주세요. (선택)')?.trim()
+    command('insertHTML','<figure class="editorPhoto"><img src="'+src+'" alt="">'+(caption?'<figcaption>'+escText(caption)+'</figcaption>':'')+'</figure><p><br></p>')
+   }
   }catch(e){say(e.message)}finally{setBusy(false);file.value=''}
  }
  get('.awTools').onmousedown=e=>e.preventDefault()
@@ -8018,6 +8034,28 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
    if(!href)return
    if(!/^https?:\/\/[^\s]+$/i.test(href))return say('http 또는 https 주소를 입력하세요.')
    return range&&!range.collapsed?command('createLink',href):command('insertHTML','<a href="'+escText(href)+'">'+escText(href)+'</a>')
+  }
+  if(op==='caption'){
+   const figures=Array.from(body.querySelectorAll('figure'))
+   const node=range?.startContainer
+   const fig=(node?.parentElement?.closest('figure')||node?.closest?.('figure')||figures.find(f=>range?.intersectsNode(f))||(figures.length===1?figures[0]:null))
+   if(!fig||!body.contains(fig))return say('설명을 넣을 사진을 먼저 클릭해 주세요.')
+   const old=fig.querySelector('figcaption')
+   if(old?.children.length>1)return say('여러 칸의 설명은 본문에서 직접 수정해 주세요.')
+   const text=prompt('사진 설명이나 출처를 적어 주세요. 비우면 삭제돼요.',old?.textContent||'')
+   if(text===null)return
+   if(text.trim()){
+    const cap=old||doc.createElement('figcaption')
+    cap.textContent=text.trim()
+    if(!old)fig.append(cap)
+   }else old?.remove()
+   change()
+   return
+  }
+  if(op==='note'){
+   const text=range?.toString().trim()||prompt('회색 박스 안에 넣을 내용을 적어 주세요.')
+   if(text?.trim())command('insertHTML','<div class="editorNote">'+escText(text.trim()).replaceAll('\n','<br>')+'</div><p><br></p>')
+   return
   }
   if(op==='qa')return command('insertHTML','<dl class="pgtQuestions"><dt>질문을 입력하세요.</dt><dd>답변을 입력하세요.</dd></dl><p><br></p>')
   if(op==='steps'){
