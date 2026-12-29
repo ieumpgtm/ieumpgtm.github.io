@@ -3668,8 +3668,14 @@ body main #faq .labStory>ol.pgtSteps li+li{margin-top:14px}
 body main #faq .labStory>ol.pgtSteps li>b{margin-bottom:2px;font-size:16px!important}
 body main #faq .labStory>h2{font-family:Neo,P,sans-serif!important;font-weight:800!important;letter-spacing:-.04em}
 body main #faq .labStory ol.guideLimits li>b{margin-block:0!important;line-height:1.4!important}
-body main #faq .labStory ol.guideLimits li>b::before{display:grid;place-items:center;top:calc(.7 * var(--copy-size) - 8.5px);width:18px;height:18px;background:#141414;border:0;border-radius:50%;color:#fff;font:500 13px/18px Arial,sans-serif;letter-spacing:0;text-align:center;font-variant-numeric:tabular-nums}
+body main #faq .labStory ol.guideLimits li>b::before{display:grid;place-items:center;top:.375em;width:1.25em;height:1.25em;background:#141414;border:0;border-radius:50%;color:#fff;font:500 .7em/1 Arial,sans-serif;letter-spacing:0;text-align:center;font-variant-numeric:tabular-nums}
 body main #faq .labStory ol.guideLimits:not(.pgtSteps) li{font-size:16px;line-height:28px;padding-inline-start:25px}
+body main #faq .labStory>.pgtQuestions{margin:0;letter-spacing:-.02em;color:#333}
+#faq .labStory .pgtQuestions dt{font:700 17px/1.55 P,sans-serif;word-break:keep-all;text-wrap:pretty}
+#faq .labStory .pgtQuestions dd{margin:8px 0 0;font:400 16px/28px P,sans-serif;color:#4e5968;text-wrap:pretty}
+#faq .labStory .pgtQuestions dd+dt{margin-top:30px}
+#faq .pgtQuestions dt::before{content:"Q. ";color:#333}
+#faq .pgtQuestions dd::before{content:"A. ";font-weight:600}
 /* End article reading */
 #faq #guideSearch .guideField{border-radius:999px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
@@ -7683,7 +7689,15 @@ const limits=`<ol class="guideLimits">
 <li><b>검사마다 확인할 수 있는 범위가 달라요</b><span>PGT-A에서 염색체 수가 정상이어도 혈우병처럼 특정 유전자 변화로 생기는 질환까지 확인한 건 아니에요. 가족 안에 알려진 질환이 있다면 PGT-M이 가능한지 상담해 보세요.</span></li>
 <li><b>검사 결과만으로 착상을 예측할 수 없어요</b><span>착상에는 배아의 발달 상태와 자궁내막 등 여러 요인이 영향을 줘요. 검사 범위에서 이상이 발견되지 않아도 착상이 되지 않거나 유산할 수 있어요.</span></li>
 <li><b>일부 세포의 결과가 배아 전체와 다를 수 있어요</b><span>검사한 세포에서 염색체 수가 서로 다른 세포가 섞여 있을 가능성이 보이면 ‘모자이시즘 의심’으로 나올 수 있어요. 측정 과정도 결과에 영향을 줄 수 있어 이식 여부는 유전상담에서 함께 검토해요.</span></li>
-</ol><p>임신이 확인되면 첫 산부인과 진료에 PGT 결과지를 가져가세요. 어떤 검사를 받았고 무엇을 확인했는지 의료진과 함께 살펴보면, 임신 중에 추가로 확인할 내용을 정하는 데 도움이 돼요.</p><p>예를 들어 가족에게 알려진 유전자 변이를 PGT-M으로 확인했다면, 그 결과만으로 태아의 염색체 수까지 알 수는 없어요. 진료 때 “이번 검사로 확인하지 못한 부분은 무엇인가요?”라고 물어보세요.</p><p>산전 선별검사는 특정 질환이 있을 가능성을 알아보는 검사예요. 융모막검사나 양수검사 같은 진단검사로 어떤 부분을 더 확인할 수 있는지, 검사 시기와 위험은 어떻게 다른지도 의료진과 상의해 보세요.</p>`
+</ol><h2>자주 묻는 질문</h2>
+<dl class="pgtQuestions">
+<dt>PGT 결과가 정상인데, 왜 산전검사를 권하나요?</dt>
+<dd>PGT에서 ‘정상’은 검사한 세포에서 검사 대상인 이상이 발견되지 않았다는 뜻이에요. 배아의 일부 세포만 살펴보기 때문에 태아의 유전적 상태를 모두 알 수는 없어요. 첫 산부인과 진료 때 PGT 결과지를 가져가면, 어떤 항목을 이미 확인했고 무엇을 더 알아볼 수 있는지 의료진과 함께 짚어볼 수 있어요.</dd>
+<dt>가족 중에 유전질환이 있으면 모두 PGT-M을 받을 수 있나요?</dt>
+<dd>먼저 가족의 유전질환을 일으키는 유전자 변이가 확인됐는지 살펴봐요. PGT-M은 특정 변이가 배아에 전달됐는지 확인하는 검사예요. 국내에서 검사가 허용된 질환인지, 해당 변이를 검사할 수 있는지에 따라 가능 여부가 달라져요. 가족의 유전자 검사 결과지가 있다면 유전상담 때 지참하세요.</dd>
+<dt>융모막검사와 양수검사는 어떻게 다른가요?</dt>
+<dd>두 검사는 검사 시기와 채취하는 검체가 달라요. <strong>융모막검사(CVS)</strong>는 보통 임신 10~13주에 태반 조직을 채취해요. <strong>양수검사</strong>는 주로 임신 16~20주에 양수 속 태아 세포를 검사해요. 확인하려는 질환과 임신 주수에 따라 어떤 검사가 적합한지, 검사에 따르는 위험은 무엇인지 의료진과 상의하세요.</dd>
+</dl>`
 const guideLinks=(n)=>{
  const links=n===3?pgtSources:[['케임브리지 IVF · 배아 발달 과정','https://www.cambridge-ivf.nhs.uk/your-journey/what-happens-in-the-lab/']]
  if(n===2)links.push(['좋은문화병원 · 난자 유리화동결법의 원리','https://www.moonhwa.or.kr/centers/infertility-center-infertility-medical-research-center/blog/%EB%82%9C%EC%9E%90-%EC%9C%A0%EB%A6%AC%ED%99%94%EB%8F%99%EA%B2%B0%EB%B2%95-vitrification'],['영국 HFEA · 배아 동결과 보관','https://www.hfea.gov.uk/treatments/fertility-preservation/embryo-freezing/'])
