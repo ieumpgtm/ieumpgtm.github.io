@@ -7817,7 +7817,7 @@ function cleanArticle(html,compact=false){
    if(['span','b','strong','i','em','u','a','p','div','h2','blockquote','li'].includes(tag)){
     const {fontSize,fontFamily,color}=node.style
     if(/^(11|13|14|15|16|17|18|19|20|24|28|30|34|38)px$/.test(fontSize))out.style.fontSize=fontSize
-    if(['P','sans-serif','serif','monospace'].includes(fontFamily))out.style.fontFamily=fontFamily
+    if(['P','Neo','sans-serif','serif','monospace'].includes(fontFamily))out.style.fontFamily=fontFamily
     if(/^rgb\(\d+, \d+, \d+\)$/.test(color))out.style.setProperty('color',color,'important')
    }
    if(tag==='a'){
@@ -8030,7 +8030,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  floating.setAttribute('aria-label','선택 글자 서식')
  floating.popover='manual'
  panel.append(floating)
- const groups={block:{p:'본문',h2:'소제목',blockquote:'인용구'},family:{P:'기본체','sans-serif':'고딕',serif:'명조',monospace:'고정폭'},size:Object.fromEntries([11,13,14,15,16,17,18,19,20,24,28,30,34,38].map(v=>[v,v]))}
+ const groups={block:{p:'본문',h2:'소제목',blockquote:'인용구'},family:{P:'프리텐다드',Neo:'나눔스퀘어 네오','sans-serif':'고딕',serif:'명조',monospace:'고정폭'},size:Object.fromEntries([11,13,14,15,16,17,18,19,20,24,28,30,34,38].map(v=>[v,v]))}
  const labels={block:'문단 스타일',family:'글꼴',size:'글자 크기'}
  const format=document.createElement('div')
  format.className='awFormat'
@@ -8054,7 +8054,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
   if(!body||preview||!code.hidden||!range||!body.contains(range.startContainer))return dismiss()
   const el=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement
   const css=doc.defaultView.getComputedStyle(el)
-  const values={block:el.closest('h2,blockquote')?.localName||'p',family:css.fontFamily.split(',')[0],size:Math.round(parseFloat(css.fontSize))}
+  const values={block:el.closest('h2,blockquote')?.localName||'p',family:css.fontFamily.split(',')[0].replace('HeroPretendard','P'),size:Math.round(parseFloat(css.fontSize))}
   for(const bar of [format,floating]){
    for(const field of bar.querySelectorAll('select')){
     const k=field.dataset.format
