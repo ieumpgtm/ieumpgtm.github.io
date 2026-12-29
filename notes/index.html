@@ -3206,9 +3206,9 @@ div.ieumStudio .textFields{padding-bottom:16px}
 div.ieumStudio .textFields textarea{font-size:13px;line-height:1.6}
 div.ieumStudio .postPanel{padding:8px 18px 20px;display:flex;flex-direction:column;min-height:0;flex:1}
 div.ieumStudio .postPanel .adminTabs{display:none}
-div.ieumStudio .postPanel .adminFilters{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;overflow:visible;position:relative;padding:0}
+div.ieumStudio .postPanel .adminFilters{display:grid;flex:0 0 auto;min-height:0;height:auto;align-content:start;grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr) 44px;gap:8px;overflow:visible;position:relative;padding:0}
 div.ieumStudio .postPanel .faqMode{display:none}
-div.ieumStudio .postPanel main{display:block;margin:0;overflow-y:auto;padding:0;min-height:0;width:100%;background:white;overscroll-behavior:contain}
+div.ieumStudio .postPanel main{display:block;flex:1 1 0;margin:0;overflow-y:auto;padding:0;min-height:0;width:100%;background:white;overscroll-behavior:contain}
 div.ieumStudio .postPanel main section{padding:0}
 div.ieumStudio .postPanel .adminFilters>div{display:flex;justify-content:space-between;grid-column:1/-1}
 div.ieumStudio .postPanel .adminFilters>div button{padding:6px 10px;font-size:12px}
@@ -3675,6 +3675,19 @@ body main #faq .labStory>.labPic+ul>li+li{margin-top:6px}
 body main #faq .labStory>ul.storyPoints>li+li{margin-top:16px}
 body main #faq .labStory>ul.storyPoints li{text-wrap:pretty;word-break:normal}
 body main #faq .labStory>table.guideMatrix{margin-block:32px}
+div.ieumStudio .awGrid{position:fixed;inset:auto;margin:0;padding:12px;background:white;border:1px solid #dedfe4;box-shadow:0 4px 18px #14213820;border-radius:10px}
+div.ieumStudio .awGrid:popover-open{display:grid;grid-template-columns:repeat(6,29px);gap:4px}
+div.ieumStudio .awGrid output{grid-column:1/-1;font:500 13px P,sans-serif;text-align:center;padding-bottom:6px}
+div.ieumStudio .awGrid button{min-width:0;min-height:0;width:29px;height:26px;border-radius:3px;background:white;padding:0;border:1px solid #cfd5dc}
+div.ieumStudio .awGrid button.chosen{background:#e2f7ee;border-color:#00a86b}
+#faq .labStory table.editorGrid{table-layout:auto;overflow-wrap:anywhere}
+#faq .labStory table.editorGrid th{white-space:normal;font-weight:700}
+#faq .labStory table.editorGrid :is(th,td){min-width:2em}
+#faq .labStory table.editorGrid td:nth-child(2){width:auto}
+#faq .labStory table.editorGrid tr:has(>:nth-child(3):last-child) td:nth-child(2){width:37%}
+#faq .labStory table.editorGrid tr:has(>:nth-child(3):last-child)>:first-child{width:16%}
+@media(max-width:540px){#faq .labStory table.editorGrid :is(th,td){padding:10px 4px;min-width:0}}
+
 body main #faq .labStory>ol.pgtSteps{--copy-line:25px;--copy-size:15px;padding:22px 20px;background:#f4f5f7;border-radius:16px}
 body main #faq .labStory>ol.pgtSteps li{color:#4e5968;text-wrap:pretty}
 body main #faq .labStory>ol.pgtSteps li+li{margin-top:14px}
@@ -3724,6 +3737,15 @@ body main #faq .labStory :is(p,blockquote,figcaption,.editorNote) :is(b,strong){
 body main #faq .labStory :is(span,b,i,u,strong,em)[style*="font-size"]{line-height:1.55}
 
 div.ieumStudio .awTools i{height:18px;border-left:1px solid #ddd;margin-inline:5px}
+div.ieumStudio .articleWriter .awTools[role=toolbar]{display:block;padding:0;overflow:visible}
+div.ieumStudio .awTools>:is(.awInsert,.awFormat){width:100%;display:flex;align-items:center;gap:3px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:5px 12px;box-sizing:border-box}
+div.ieumStudio .awTools>.awInsert{border-bottom:1px solid #edf0f3}
+div.ieumStudio .awTools>:is(.awInsert,.awFormat)>*{flex:none}
+div.ieumStudio .awTools .awFormat :is([data-op=bold],[data-format=spacing],[data-format=align]){border-left:1px solid #e4e7eb;border-radius:0;margin-left:2px}
+div.ieumStudio .awTools .awFormat select:is([data-format=spacing],[data-format=align],[data-format=leading]){width:63px}
+div.ieumStudio .awTools .awInsert [data-op=undo]{margin-left:auto}
+div.ieumStudio .awTools button:hover{background:#f3f5f7}
+
 div.ieumStudio .awPaper{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px clamp(18px,5vw,60px) 0;overflow:auto}
 div.ieumStudio .awPaper input{display:block;width:100%;height:36px;background:#f7f8fa;border:0;padding:8px;font:400 15px P,sans-serif;color:#252d37;margin:4px 0}
 div.ieumStudio .awPaper input.awTitle{font:700 24px/1.4 P,sans-serif;border:0;background:white;padding:0;border-radius:0;min-height:44px}
@@ -7802,7 +7824,7 @@ function artwork(key){
  return artCache.get(key)
 }
 const allowedTags=new Set('p div br h2 h3 strong b i em u s blockquote hr ul ol li a img figure figcaption span table thead tbody tr th td dl dt dd'.split(' '))
-const allowedClasses=new Set('storyPoints guideLimits pgtSteps guideMatrix blastFigure ivfCompare pgtFlow pgtQuestions editorPhoto editorNote'.split(' '))
+const allowedClasses=new Set('storyPoints guideLimits pgtSteps guideMatrix editorGrid blastFigure ivfCompare pgtFlow pgtQuestions editorPhoto editorNote'.split(' '))
 function cleanArticle(html,compact=false){
  const t=document.createElement('template')
  t.innerHTML=html
@@ -7819,6 +7841,11 @@ function cleanArticle(html,compact=false){
     if(/^(11|13|14|15|16|17|18|19|20|24|28|30|34|38)px$/.test(fontSize))out.style.fontSize=fontSize
     if(['P','Neo','sans-serif','serif','monospace'].includes(fontFamily))out.style.fontFamily=fontFamily
     if(/^rgb\(\d+, \d+, \d+\)$/.test(color))out.style.setProperty('color',color,'important')
+   }
+   if(tag==='span'&&['-1px','-0.5px','0px','0.5px','1px','2px'].includes(node.style.letterSpacing))out.style.letterSpacing=node.style.letterSpacing
+   if(['p','h2','h3','blockquote','li','figcaption','dt','dd','td','th','div'].includes(tag)){
+    if(['left','center','right','justify'].includes(node.style.textAlign))out.style.setProperty('text-align',node.style.textAlign,'important')
+    if(['1.2','1.4','1.6','1.8','2','2.2'].includes(node.style.lineHeight))out.style.setProperty('line-height',node.style.lineHeight,'important')
    }
    if(tag==='a'){
     const href=node.getAttribute('href')||''
@@ -7868,7 +7895,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  <select aria-label="아티클 불러오기"><option value="">새 아티클</option></select>
  <button data-op="draft">임시저장</button><button data-op="preview">미리보기</button><button data-op="publish">발행</button></div>
  <div class="awTools" role="toolbar" aria-label="본문 편집">
-<button data-op="photo">＋ 사진</button><button data-op="caption">사진 설명</button><button data-op="cover">표지</button> <i></i><button data-op="note">회색 박스</button><button data-op="steps">❶ 단계 목록</button><button data-op="qa">문답</button> <i></i><button data-op="bullets">• 목록</button><button data-op="link">링크</button><i></i>
+<button data-op="photo">＋ 사진</button><button data-op="caption">사진 설명</button><button data-op="cover">표지</button> <i></i><button data-op="note">회색 박스</button><button data-op="steps">❶ 단계 목록</button><button data-op="qa">문답</button><button data-op="table">표</button> <i></i><button data-op="bullets">• 목록</button><button data-op="link">링크</button><i></i>
  <button data-op="undo" aria-label="실행 취소">↶</button><button data-op="redo" aria-label="다시 실행">↷</button>
  <button data-op="code">HTML</button></div>
  <div class="awPaper"><input class="awTitle" aria-label="아티클 제목" placeholder="제목을 입력하세요" maxlength="140">
@@ -8035,8 +8062,27 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  const format=document.createElement('div')
  format.className='awFormat'
  format.innerHTML=Object.entries(groups).map(([k,g])=>'<select data-format="'+k+'" aria-label="'+labels[k]+'">'+Object.entries(g).map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select>').join('')+'<button data-op="bold" aria-label="굵게"><b>B</b></button><button data-op="italic" aria-label="기울임"><em>I</em></button><button data-op="underline" aria-label="밑줄"><u>U</u></button><button data-op="ink" aria-label="글자색">T</button>'
- tools.prepend(format)
- floating.append(format.cloneNode(true))
+ const insertRow=document.createElement('div')
+ insertRow.className='awInsert'
+ insertRow.append(...tools.childNodes)
+ tools.append(insertRow,format)
+
+
+ const paragraphTools={
+  spacing:['자간',['-1px','-0.5px','0px','0.5px','1px','2px']],
+  align:['정렬',['왼쪽','가운데','오른쪽','양쪽']],
+  leading:['행간',['1.2','1.4','1.6','1.8','2','2.2']]
+ }
+ for(const [key,[label,items]] of Object.entries(paragraphTools)){
+  const field=document.createElement('select')
+  field.setAttribute('aria-label',label)
+  field.dataset.format=key
+  field.add(new Option(label,''))
+  items.forEach((name,i)=>field.add(new Option(name,key==='align'?['left','center','right','justify'][i]:name)))
+  format.append(field)
+  if(key==="spacing")floating.append(format.cloneNode(true))
+ }
+ format.append(btn('bullets'))
  const palette=document.createElement('div')
  palette.className='awPalette'
  palette.popover='manual'
@@ -8049,7 +8095,36 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
   el.style.left=Math.max(5,Math.min(innerWidth-w-5,(r.left+r.right-w)/2))+'px'
   el.style.top=Math.max(4,Math.min(innerHeight-h-4,(above?r.top>h+10:r.bottom+h+10>innerHeight)?r.top-h-8:r.bottom+8))+'px'
  }
- function dismiss(){palette.hidePopover();floating.hidePopover()}
+ const grid=document.createElement('div')
+ grid.className='awGrid'
+ grid.popover='manual'
+ grid.innerHTML='<output>표 크기 선택 · 첫 행은 제목</output>'
+ panel.append(grid)
+ function highlight(rows,cols){
+  grid.firstChild.textContent=rows+'행 × '+cols+'열 · 제목 행 포함'
+  Array.from(grid.querySelectorAll('button')).forEach((cell,i)=>cell.classList.toggle('chosen',i%6<cols&&Math.floor(i/6)<rows))
+ }
+ grid.onmousedown=e=>e.preventDefault()
+ for(let rows=1;rows<=8;rows++)for(let cols=1;cols<=6;cols++){
+  const cell=document.createElement('button')
+  cell.type='button'
+  cell.setAttribute('aria-label',rows+'행 '+cols+'열')
+  cell.onpointerenter=cell.onfocus=()=>highlight(rows,cols)
+  cell.onclick=()=>{
+   dismiss()
+   const heading='<tr>'+'<th><br></th>'.repeat(cols)+'</tr>'
+   const row='<tr><th><br></th>'+'<td><br></td>'.repeat(cols-1)+'</tr>'
+   command('insertHTML','<table class="guideMatrix editorGrid"><thead>'+heading+'</thead><tbody>'+row.repeat(rows-1)+'</tbody></table><p><br></p>')
+   const table=Array.from(body.querySelectorAll('table.editorGrid')).reverse().find(t=>range&&range.comparePoint(t,0)<=0&&!t.textContent)
+   if(table){
+    const s=doc.getSelection()
+    s.collapse(table.querySelector('th'),0)
+    range=s.getRangeAt(0).cloneRange()
+   }
+  }
+  grid.append(cell)
+ }
+ function dismiss(){grid.hidePopover();palette.hidePopover();floating.hidePopover()}
  function syncFormat(){
   if(!body||preview||!code.hidden||!range||!body.contains(range.startContainer))return dismiss()
   const el=range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement
@@ -8058,6 +8133,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
   for(const bar of [format,floating]){
    for(const field of bar.querySelectorAll('select')){
     const k=field.dataset.format
+    if(!groups[k])continue
     field.value=values[k] in groups[k]?values[k]:Object.keys(groups[k])[0]
    }
    for(const button of bar.querySelectorAll('button')){
@@ -8073,6 +8149,45 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  function applyFormat(k,v){
   if(!range||!body.contains(range.startContainer))return
   palette.hidePopover()
+  if(paragraphTools[k]){
+   for(const control of panel.querySelectorAll('[data-format='+k+']'))control.value=''
+   if(!v)return
+   const selected=range.cloneRange()
+   const nodes=[]
+   const walker=doc.createTreeWalker(body,4)
+   while(walker.nextNode())if(selected.intersectsNode(walker.currentNode))nodes.push(walker.currentNode)
+   if(k==='spacing'){
+    if(selected.collapsed)return say('자간을 바꿀 글자를 먼저 선택해 주세요.')
+    const parts=nodes.map(n=>[n,n===selected.startContainer?selected.startOffset:0,n===selected.endContainer?selected.endOffset:n.length])
+    const spans=[]
+    for(const [n,start,end] of parts){
+     if(end<=start)continue
+     const r=doc.createRange()
+     r.setStart(n,start);r.setEnd(n,end)
+     const span=doc.createElement('span')
+     span.style.letterSpacing=v
+     r.surroundContents(span)
+     spans.push(span)
+    }
+    if(!spans.length)return
+    selected.setStartBefore(spans[0]);selected.setEndAfter(spans.at(-1))
+   }else{
+    const blocks=new Set()
+    for(const n of [selected.startContainer,...nodes]){
+     const el=n.nodeType===1?n:n.parentElement
+     const block=el.closest('p,h2,h3,blockquote,li,figcaption,dt,dd,td,th,div')
+     if(block&&block!==body&&body.contains(block))blocks.add(block)
+    }
+    if(!blocks.size)return say('글을 입력한 문단을 선택해 주세요.')
+    for(const block of blocks)block.style.setProperty(k==='align'?'text-align':'line-height',v,'important')
+   }
+   body.focus()
+   const selection=doc.getSelection()
+   selection.removeAllRanges();selection.addRange(selected)
+   range=selected.cloneRange()
+   change();syncFormat()
+   return
+  }
   if(k==='block')command('formatBlock',v)
   else{
    if(range.collapsed)return say('먼저 글자를 드래그해 주세요.')
@@ -8094,12 +8209,17 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
   })
  }
  palette.onclick=e=>{if(e.target.dataset.ink)applyFormat('ink',e.target.dataset.ink)}
- panel.addEventListener('pointerdown',e=>{if(!e.target.closest('.awFormat,.awPalette'))dismiss()})
+ panel.addEventListener('pointerdown',e=>{if(!e.target.closest('.awFormat,.awPalette,.awGrid,[data-op=table]'))dismiss()})
  panel.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()})
 
  panel.onclick=async e=>{
   const op=e.target.closest('button')?.dataset.op
   if(!ready||!op||loading)return
+  if(op==='table'){
+   if(grid.matches(':popover-open'))return grid.hidePopover()
+   dismiss();highlight(4,3)
+   return place(grid,e.target.closest('button').getBoundingClientRect(),false)
+  }
   if(op==='ink')return palette.matches(':popover-open')?palette.hidePopover():place(palette,e.target.closest('button').getBoundingClientRect(),false)
   if(op==='draft')return draft()
   if(op==='reset'){
