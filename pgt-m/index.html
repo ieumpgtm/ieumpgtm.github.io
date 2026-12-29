@@ -3722,6 +3722,11 @@ div.ieumStudio .articleWriter :is(.awActions,.awTools,.awStatus){display:flex;ga
 div.ieumStudio .articleWriter button{width:auto;flex:none;padding:0 10px;border:none;background:#f4f5f7;color:#343c48;font:500 13px P,sans-serif;border-radius:8px;height:36px;cursor:pointer;margin:0}
 div.ieumStudio .articleWriter button:hover{background:#eaeef3}
 div.ieumStudio .articleWriter button[data-op=publish]{background:#20242b;color:#fff;padding-inline:18px}
+@media(max-width:560px){
+ div.ieumStudio .articleWriter .awActions{flex-wrap:wrap}
+ div.ieumStudio .articleWriter .awActions>select{flex:1 1 calc(100% - 110px)}
+ div.ieumStudio .awActions [data-op=draft]{margin-left:auto}
+}
 div.ieumStudio .articleWriter select{min-width:0;flex:1;width:auto;text-overflow:ellipsis;height:38px;padding:0 8px;background:white;border-radius:8px;border:1px solid #e1e4e9;color:#232b34;font:500 14px P,sans-serif}
 div.ieumStudio .articleWriter .awTools{border-block:1px solid #e9ebee;padding-block:5px;overflow-x:auto;scrollbar-width:thin;gap:1px}
 div.ieumStudio .awTools button{background:white;font-size:14px;min-width:32px;padding-inline:8px}
@@ -7049,9 +7054,12 @@ window.openIeumStudio=async (query,initial,posts,board)=>{
  }
  const writer=window.makeArticleEditor(query,compress,on=>dirty=on,on=>busy=on)
  d.append(posts,prompts,writer)
+ let previousArea=[1,0]
+ writer.goBack=()=>selectArea(...previousArea)
  const discard=()=>!dirty||confirm('저장하지 않은 내용을 버리고 이동할까요?')
  function selectArea(g,k,first=false){
   if(!first&&(busy||(!writer.hidden&&!writer.flush())||!discard()))return
+  if(g===1&&k===4&&writer.hidden)previousArea=[group,chip]
   group=g;chip=k;dirty=false
   Array.from(top.children).forEach((b,j)=>b.setAttribute('aria-pressed',g===j))
   sub.replaceChildren(...names[g].map((n,j)=>{
@@ -7907,12 +7915,12 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  const panel=document.createElement('div')
  panel.className='articleWriter'
  panel.hidden=true
- panel.innerHTML=`<div class="awActions">
+ panel.innerHTML=`<div class="awActions"><button type="button" data-op="back">← 이전으로</button>
  <select aria-label="아티클 불러오기"><option value="">새 아티클</option></select>
  <button data-op="draft">임시저장</button><button data-op="preview">미리보기</button><button data-op="publish">발행</button></div>
  <div class="awTools" role="toolbar" aria-label="본문 편집">
 <button data-op="photo">＋ 사진</button><button data-op="caption">사진 설명</button><button data-op="cover">표지</button> <i></i><button data-op="note">회색 박스</button><i></i><span role="group" aria-label="목록" style="display:inline-flex;align-items:center;white-space:nowrap"><button data-op="bullets">• 목록</button><button data-op="steps">❶ 단계 목록</button></span><i></i><button data-op="qa">문답</button><button data-op="table">표</button> <i></i><button data-op="link">링크</button><i></i>
- <button data-op="undo" aria-label="실행 취소">↶</button><button data-op="redo" aria-label="다시 실행">↷</button>
+ <button data-op="undo" aria-label="실행 취소">↶ 실행 취소</button><button data-op="redo" aria-label="다시 실행">↷</button>
  <button data-op="code">HTML</button></div>
  <div class="awPaper"><input class="awTitle" aria-label="아티클 제목" placeholder="제목을 입력하세요" maxlength="140">
  <details><summary>분류 · 요약 · 표지</summary><div class="awLabel">분류</div><div class="awCategories" role="group" aria-label="분류 선택"></div><input hidden aria-label="분류" placeholder="분류 직접 입력" maxlength="30">
@@ -8286,6 +8294,12 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
    return place(grid,e.target.closest('button').getBoundingClientRect(),false)
   }
   if(op==='ink')return palette.matches(':popover-open')?palette.hidePopover():place(palette,e.target.closest('button').getBoundingClientRect(),false)
+  if(op==='back'){
+   dismiss()
+   if(preview)return togglePreview()
+   if(!code.hidden)return switchCode()
+   return panel.goBack()
+  }
   if(op==='draft')return draft()
   if(op==='reset'){
    if(confirm('이 브라우저의 초안을 지우고 처음 상태로 돌아갈까요?')){
