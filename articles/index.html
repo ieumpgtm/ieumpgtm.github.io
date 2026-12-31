@@ -2897,7 +2897,8 @@ body main #write #survey :is(#prescription,#opinion){background-color:#f5f6f8;bo
  }
 }
 
-#startPage .promos{margin:var(--home-gap) 0 max(10px,calc(var(--home-gap) - 24px));min-width:0;grid-column:1/-1;container-type:inline-size}
+#startPage .promos{margin:var(--home-gap) 0 calc(var(--home-gap) + 5px);min-width:0;grid-column:1/-1;container-type:inline-size}
+@media(min-width:821px){#startPage .promos{margin-bottom:calc(var(--home-gap) + 3px)}}
 #startPage .promoTrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;overscroll-behavior-x:contain}
 #startPage .promoTrack::-webkit-scrollbar{display:none}
 #startPage .promo{flex:none;width:100%;scroll-snap-align:start;display:flex;position:relative;overflow:hidden;align-items:center;text-align:left;border:0;background:linear-gradient(110deg,#faf7eb,#f8f3e6 80%,#fcf9ef);height:clamp(76px,23.1cqw,132px);padding:0 5.5%;border-radius:10px}
@@ -4744,8 +4745,6 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 </div>
 <h2 id="startClinicTitle">진행병원<a href="/hospitals" data-tab="hospitals">전체보기</a></h2>
 <div id="startClinics" class="directory" role="group" aria-labelledby="startClinicTitle"></div>
-<h2>자주 묻는 질문<a href="#insight">더보기 〉</a></h2>
-<div id="startQuestions"></div>
 <div class="promos" role="region" aria-label="이음 바로가기">
 <div class="promoTrack">
 <button class="promo installPromo" type="button"><span>홈 화면 추가<small>지금 모바일에서 추가해보세요!</small></span>
@@ -4795,6 +4794,8 @@ document.body.classList.toggle('atHome',resolvePage(location.hash).page===7)
 <div class="promoDots"><button aria-label="홈 화면 추가 안내 배너" aria-pressed="true"></button><button aria-label="계산기 배너" aria-pressed="false"></button><button aria-label="기록모아 배너" aria-pressed="false"></button></div>
 </div>
 
+<h2>자주 묻는 질문<a href="#insight">더보기 〉</a></h2>
+<div id="startQuestions"></div>
 </section>
 </main><footer><div class=footBrand><svg viewBox="30.6 61.35 79.49 25.1" fill="black" aria-hidden="true">    <path d="M34.61,61.35v24.86h-4.01v-24.86H34.61Z"/>    <path d="M55.89,64.83h-13.67v6.85h11.93v3.47h-11.93v7.59h13.67v3.47h-17.68v-24.86h17.68V64.83Z"/>    <path d="M59.23,76.32v-14.97h4.01v14.94c0,3.51,2.61,6.45,6.32,6.45s6.28-2.94,6.28-6.45v-14.94h4.01v14.97c0,5.61-4.95,10.13-10.29,10.13S59.23,81.93,59.23,76.32Z"/>    <path d="M87.73,68.1v18.11h-4.01v-24.86h4.41l8.76,13.87,8.79-13.87h4.41v24.86h-4.01v-18.11l-9.19,13.8L87.73,68.1Z"/>  </svg></div><p class=mission>가족에게 물려주고 싶은 것은 건강한 삶의 가능성입니다.<br>이음은 PGT-M을 준비하는 사람들의 정보와 경험을 연결하고,<br>더 건강한 세대를 위한 선택을 함께합니다.</p><div class="contactLinks">
 <button type="button" aria-expanded="false" aria-controls="emailBox" id="emailToggle">E-Mail</button><span aria-hidden="true">|</span><a href="/privacy/">Privacy</a><span aria-hidden="true">|</span><button id=manage>관리자</button>
@@ -10569,7 +10570,7 @@ const newest=sortArticles(stories.map((story,i)=>({story,i,date:dates[i]})).filt
 const rail=detail=>`<div class="labRail"><div>${detail?'<b>전체 아티클</b>':'<h2 style="margin:0">아티클</h2>'}<a class="labAllLink" href="/articles/">전체보기</a></div><div class="labCards">${newest.map(({story:[title],i,date})=>`<a href="/articles/?article=${i+1}"><div class="labPic" style="${storyCover(i,!detail&&i===8)}"></div>${detail?'<small>'+labelFor(i)+'</small>':''}<span class="railTitle">${title}</span><time>${date.replaceAll('-','. ')}</time></a>`).join('')}</div></div>`
 let box=document.querySelector('#faq .fqBox')
 
-document.querySelector('#startPage').insertAdjacentHTML('beforeend',rail(false))
+document.querySelector('#startPage .promos').insertAdjacentHTML('beforebegin',rail(false))
 const article=new URLSearchParams(location.search).get('article')
 const standalone=/^\/articles\/?$/.test(location.pathname)
 const seriesOf=n=>(savedArticles[n]?.series??defaultSeries(n)).trim()
