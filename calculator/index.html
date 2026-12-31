@@ -2739,6 +2739,7 @@ body #startPage #startClinics{margin-bottom:calc(var(--home-gap) - 2px)}
  #guideMode button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0001;color:#111827}
  body main section .process #guide{background:white;border-radius:24px 24px 0 0;margin:0;padding:8px 20px 0;display:block}
  body main section .process #guide li{display:grid;align-items:start;grid-template-columns:42px 1fr;gap:13px;padding:16px 0;margin:0;border:0;border-bottom:1px solid #f0f1f3}
+ body main section .process #guide li.summaryStep{padding-block:12px}
  body main section .process #guide li>svg{width:42px;height:42px;padding:12px;border-radius:12px;background:#eaf1ff;color:#4b86e2!important}
  body main section .process #guide li:nth-child(2)>svg,body main section .process #guide li:nth-child(7)>svg{background:#e4f8f0;color:#16a579!important}
  body main section .process #guide li:nth-child(3)>svg{background:#FF97561A;color:#FF9756!important}
@@ -6577,6 +6578,7 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
  window.setGuideSteps=items=>{steps.splice(0,steps.length,...items);draw()}
  const mini=compact.map(([index,label,text],i)=>{
   const li=steps[index].cloneNode(true)
+  li.classList.add('summaryStep')
   li.querySelector('h3').innerHTML='<small>0'+(i+1)+'</small> '+label
   li.querySelector('p').textContent=text
   return li
