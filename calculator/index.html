@@ -2738,8 +2738,7 @@ body #startPage #startClinics{margin-bottom:calc(var(--home-gap) - 2px)}
  #guideMode button{padding:6px clamp(9px,3vw,16px);font-size:12px;line-height:1.25;border:0;background:none;color:#727986;font-weight:600;border-radius:9999px}
  #guideMode button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0001;color:#111827}
  body main section .process #guide{background:white;border-radius:24px 24px 0 0;margin:0;padding:8px 20px 0;display:block}
- body main section .process #guide li{display:grid;align-items:start;grid-template-columns:42px 1fr;gap:13px;padding:16px 0;margin:0;border:0;border-bottom:1px solid #f0f1f3}
- body main section .process #guide li.summaryStep{padding-block:12px}
+ body main section .process #guide li{display:grid;align-items:start;grid-template-columns:42px 1fr;gap:13px;padding:12px 0;margin:0;border:0;border-bottom:1px solid #f0f1f3}
  body main section .process #guide li>svg{width:42px;height:42px;padding:12px;border-radius:12px;background:#eaf1ff;color:#4b86e2!important}
  body main section .process #guide li:nth-child(2)>svg,body main section .process #guide li:nth-child(7)>svg{background:#e4f8f0;color:#16a579!important}
  body main section .process #guide li:nth-child(3)>svg{background:#FF97561A;color:#FF9756!important}
@@ -3296,7 +3295,8 @@ body #startPage .startHero[data-slide="3"]:before{background:linear-gradient(120
 @media(prefers-reduced-motion:reduce){#startPage .startHero .notebook{transition:none}}
 #startPage .heroStage{overflow:hidden;border-radius:20px}
 #startPage .heroStage,#startPage .heroStage .startHero{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
-#startPage .heroStage.sliding .notebook{transition:none}
+#startPage .heroStage .notebook{transition:none}
+#startPage .heroStage .startHero.incomingPanel{position:absolute!important;inset:0;width:100%;pointer-events:none}
 @media(max-width:820px){#startPage .heroStage{border-radius:20px}}
 body #startPage .startHero.flexCopy a.studioCta{
  display:block!important;box-sizing:border-box;flex:none;width:auto;text-align:center;
@@ -6578,7 +6578,6 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
  window.setGuideSteps=items=>{steps.splice(0,steps.length,...items);draw()}
  const mini=compact.map(([index,label,text],i)=>{
   const li=steps[index].cloneNode(true)
-  li.classList.add('summaryStep')
   li.querySelector('h3').innerHTML='<small>0'+(i+1)+'</small> '+label
   li.querySelector('p').textContent=text
   return li
@@ -7481,7 +7480,7 @@ const original=publicPages.map(p=>p.slice())
 labels.push('아티클','계산기')
 original.push(['/articles/','','전체 아티클 | 이음','난자 채취부터 배아 동결까지 배아연구실의 일주일을 살펴보세요.'],['/calculator/','','hCG·출산 예정일 계산기 | 이음','두 번의 혈액검사로 hCG 수치 변화를 살펴보고, 출산 예정일도 계산해 보세요.'])
 const banner=i=>i>=publicPages.length?null:document.querySelectorAll('body>main>section')[resolvePage(publicPages[i][1]).page]?.querySelector('.hero,.startHero')
-const homeHero=banner(0)
+let homeHero=banner(0)
 const homeDefaults=[homeHero.querySelector('h1').innerHTML.replace(/<br>/g,'\n'),homeHero.querySelector('span').textContent]
 // 배너마다 따로 저장하는 값입니다. 1번은 예전 이름을 그대로 쓰고 2번과 3번은 숫자를 붙입니다.
 const artKeys=['image','imagePc','bg','ink','fit','alt','size','x','y']
@@ -7491,12 +7490,13 @@ const artURL=v=>v?/^data:image\//.test(v)?v:base+'/banner-'+v+'.webp':''
 const wideBanner=matchMedia('(min-width:821px)')
 function rollHome(c,selected){
  const arts=[1,2,3].map(n=>artOf(c,n)),pictures=[]
- function paintArt(n){
+ function paintArt(n,node){
+  const title=node.querySelector('h1'),desc=node.querySelector('span')
   const a=arts[n-1],own=a.fit==='plain'||!!(a.fit&&(a.image||a.imagePc)),pc=wideBanner.matches&&a.imagePc
-  homeHero.querySelector('.studioImage')?.remove()
-  homeHero.classList.toggle('customArt',own||!!a.bg)
-  if(a.bg)homeHero.style.setProperty('background',a.bg,'important')
-  else homeHero.style.removeProperty('background')
+  node.querySelector('.studioImage')?.remove()
+  node.classList.toggle('customArt',own||!!a.bg)
+  if(a.bg)node.style.setProperty('background',a.bg,'important')
+  else node.style.removeProperty('background')
   for(const el of [title,desc])if(a.ink)el.style.setProperty('color',a.ink,'important');else el.style.removeProperty('color')
   if(!own||a.fit==='plain')return
   const img=pictures[n]||=new Image(),src=artURL(pc||a.image||a.imagePc)
@@ -7507,27 +7507,24 @@ function rollHome(c,selected){
   img.style.objectPosition=(a.x??50)+'% '+(a.y??50)+'%'
   img.style.transform='scale('+(a.size||100)/100+')'
   if(a.fit!=='cover'){img.style.width='43%';img.style.left=(55+((a.x??50)-50)*1.1)+'%';img.style.top=((a.y??50)-50)+'%';img.style.objectPosition='center'}
-  homeHero.prepend(img)
+  node.prepend(img)
  }
  const tabs=document.createElement('div')
  tabs.className='heroSwitch'
  const slides=[1,...(c.second==='off'?[]:[2]),...(c.third==='on'?[3]:[])],count=slides.length
- const title=homeHero.querySelector('h1'),desc=homeHero.querySelector('span')
- let current=0,timer
- function show(position){
-  current=position
-  const n=preview?position:slides[position-1]
-  if(!preview)requestAnimationFrame(alignDots)
-  homeHero.dataset.slide=n
+ let current=1,timer
+ function render(node,n){
+  const title=node.querySelector('h1'),desc=node.querySelector('span')
+  node.dataset.slide=n
   const key=n===1?'':n
   const heading=c['heading'+key]||homeDefaults[0],copy=c['copy'+key]||homeDefaults[1]
-  homeHero.classList.toggle('flexCopy',!!(c['heading'+key]||c['copy'+key]||c.display==='custom'||arts[n-1].image||arts[n-1].imagePc))
-  paintArt(n)
+  node.classList.toggle('flexCopy',!!(c['heading'+key]||c['copy'+key]||c.display==='custom'||arts[n-1].image||arts[n-1].imagePc))
+  paintArt(n,node)
   title.textContent=heading;desc.textContent=copy
   const dest=c['dest'+key]
-  if(dest&&validLink(dest))homeHero.href=dest
-  else if(c.display)homeHero.removeAttribute('href')
-  else homeHero.href='#home'
+  if(dest&&validLink(dest))node.href=dest
+  else if(c.display)node.removeAttribute('href')
+  else node.href='#home'
   for(const [el,prop] of [[title,'heading'],[desc,'copy']]){
    const size=Number(c[prop+key+'Size']),weight=Number(c[prop+key+'Weight'])
    if(size>=11&&size<=48)el.style.fontSize=size+'px'
@@ -7535,6 +7532,8 @@ function rollHome(c,selected){
    if([400,500,600,700,800].includes(weight))el.style.fontWeight=weight
    else el.style.removeProperty('font-weight')
   }
+ }
+ function updateCounter(position){
   counter.textContent=position+'  |  '+count+'  ＋'
   counter.setAttribute('aria-label','전체 '+count+'개 중 '+position+'번 배너, 다음 배너 보기')
  }
@@ -7542,39 +7541,68 @@ function rollHome(c,selected){
  counter.type='button'
  counter.onclick=()=>{step(1);restart()}
  tabs.append(counter)
- if(preview){show(selected||1);return}
+ if(preview){render(homeHero,selected||1);updateCounter(slides.indexOf(selected||1)+1||1);return}
  const stage=document.createElement('div')
  stage.className='heroStage'
  homeHero.before(stage)
  stage.append(homeHero,tabs)
  function alignDots(){
+  const desc=homeHero.querySelector('span')
   const line=desc.getBoundingClientRect()
   if(line.height)tabs.style.top=(line.bottom-stage.getBoundingClientRect().top-parseFloat(getComputedStyle(desc).lineHeight)/2)+'px'
  }
  const sizes=new ResizeObserver(alignDots)
- sizes.observe(homeHero);sizes.observe(desc)
- show(1);alignDots()
- wideBanner.addEventListener('change',()=>paintArt(slides[current-1]))
+ // Each slide owns its image. Keep the incoming DOM node after the animation.
+ const panels=slides.map((n,i)=>i?homeHero.cloneNode(true):homeHero)
+ panels.forEach((node,i)=>render(node,slides[i]))
+ function observe(){
+  sizes.disconnect()
+  sizes.observe(homeHero);sizes.observe(homeHero.querySelector('span'))
+  updateCounter(current);alignDots()
+ }
+ observe()
+ wideBanner.addEventListener('change',()=>panels.forEach((node,i)=>paintArt(slides[i],node)))
  if(count===1){tabs.style.display="none";return}
- for(const n of slides.slice(1)){const a=arts[n-1],src=a.fit&&a.fit!=='plain'&&artURL(wideBanner.matches&&a.imagePc||a.image||a.imagePc);if(src)(pictures[n]=new Image()).src=src}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let drag=null,blocked=false,finish=null
+ function prepare(target){
+  const next=panels[target-1]
+  next.inert=true
+  next.setAttribute('aria-hidden','true')
+  next.classList.add('incomingPanel')
+  stage.append(next)
+  return next
+ }
+ function settle(next,target,commit){
+  const previous=homeHero
+  if(commit){
+   current=target
+   homeHero=next
+   previous.remove()
+  }else next.remove()
+  previous.style.removeProperty('transform')
+  next.style.removeProperty('transform')
+  next.inert=false
+  next.removeAttribute('aria-hidden')
+  next.classList.remove('incomingPanel')
+  stage.classList.remove('sliding')
+  finish=null
+  if(commit)observe()
+ }
  function move(n,dir){
-  if(finish)finish()
-  if(n===current||reduced.matches){show(n);return}
-  const old=homeHero.cloneNode(true)
-  old.inert=true
-  old.setAttribute('aria-hidden','true')
-  old.style.cssText+=';position:absolute;inset:0;width:100%;pointer-events:none'
+  if(drag)return
+  finish?.()
+  if(n===current)return
+  const next=prepare(n)
+  if(reduced.matches){settle(next,n,true);return}
   stage.classList.add('sliding')
-  stage.append(old)
-  show(n)
-  const opts={duration:280,easing:'ease-out'}
-  const out=old.animate([{transform:'none'},{transform:'translateX('+(-dir*100)+'%)'}],opts)
-  const incoming=homeHero.animate([{transform:'translateX('+(dir*100)+'%)'},{transform:'none'}],opts)
+  const opts={duration:280,easing:'ease-out',fill:'forwards'}
+  const out=homeHero.animate([{transform:'none'},{transform:'translateX('+(-dir*100)+'%)'}],opts)
+  const incoming=next.animate([{transform:'translateX('+(dir*100)+'%)'},{transform:'none'}],opts)
   finish=()=>{
-   incoming.onfinish=null;incoming.cancel();out.cancel();old.remove()
-   stage.classList.remove('sliding');finish=null
+   incoming.onfinish=null
+   settle(next,n,true)
+   incoming.cancel();out.cancel()
   }
   incoming.onfinish=finish
  }
@@ -7585,7 +7613,7 @@ function rollHome(c,selected){
    if(!drag&&!document.hidden&&homeHero.offsetWidth&&!homeHero.matches(':focus-visible'))step(1)
   },Number(c.delay||4)*1000)
  }
- homeHero.addEventListener('dragstart',e=>e.preventDefault())
+ stage.addEventListener('dragstart',e=>e.preventDefault())
  function begin(e){
   if(drag)return
   finish?.()
@@ -7613,13 +7641,7 @@ function rollHome(c,selected){
    d.dir=dir
    const from=current
    d.target=(from-1+dir+count)%count+1
-   show(d.target)
-   d.next=homeHero.cloneNode(true)
-   show(from)
-   d.next.inert=true
-   d.next.setAttribute('aria-hidden','true')
-   d.next.style.cssText+=';position:absolute;inset:0;width:100%;pointer-events:none'
-   stage.append(d.next)
+   d.next=prepare(d.target)
   }
   d.shift=Math.max(-d.width,Math.min(dx,d.width))
   homeHero.style.transform=offset(d.shift)
@@ -7640,12 +7662,8 @@ function rollHome(c,selected){
   const outgoing=slide(homeHero,end),incoming=slide(d.next,end+d.dir*d.width)
   finish=()=>{
    outgoing.onfinish=null
+   settle(d.next,d.target,commit)
    outgoing.cancel();incoming.cancel()
-   homeHero.style.removeProperty('transform')
-   d.next.remove()
-   if(commit)show(d.target)
-   stage.classList.remove('sliding')
-   finish=null
   }
   outgoing.onfinish=finish
   restart()
