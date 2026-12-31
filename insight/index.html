@@ -3471,7 +3471,7 @@ body main #faq .labHeading h1{margin:12px 0!important}
 body.reading main #faq :is(.labArchive .labHeading h1,.labArchive .labEntry h2,.labStory>h1){color:#111827!important}
 body main #faq .labArchive .labView{display:inline-flex;align-items:center;gap:6px;color:#606975;font:500 14px P,sans-serif;padding:10px 0}
 body main #faq .labArchive .labView{width:44px;height:44px;padding:0;justify-content:center;margin-right:-10px}
-#faq .labHeading{margin-bottom:14px}
+#faq .labHeading{margin-bottom:12px}
 body main #faq .labArchive .labEntry{margin-bottom:28px}
 #faq .labCompact .labEntry+.labEntry{border-top:1px solid #e6e9ee;padding-top:18px}
 @media(max-width:820px){
@@ -3480,7 +3480,7 @@ body main #faq .labArchive .labEntry{margin-bottom:28px}
  body main #faq .labStory>h2+p{margin-top:0}
 }
 #faq .labText{min-width:0}
-.labLabels{display:flex;gap:7px;margin:16px 0 10px}
+.labLabels{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 10px}
 .labLabels span{background:#f2f4f6;color:#657285;border-radius:7px;padding:4px 9px;font:500 13px P,sans-serif}
 .labLabels span:first-child{background:#eaf3ff;color:#226dd1}
 body main #faq .labEntry h2{color:#202833;font-weight:600!important;margin:0}
@@ -3491,7 +3491,7 @@ body main #faq .labArchive.labCompact .labEntry{display:flex;align-items:center;
 #faq .labCompact .labCover{order:2;flex:0 0 clamp(86px,23vw,156px);aspect-ratio:3/2;border-radius:12px}
 #faq .labCompact .labCover .labPic{background-size:134% 301%}
 body main #faq .labCompact .labEntry h2{font:600 clamp(17px,1.65vw + 1px,20px)/1.45 P,sans-serif!important;color:#333d4b}
-body main #faq .labCompact .labExcerpt,#faq .labCompact .labLabels span+span{display:none}
+body main #faq .labCompact .labExcerpt{display:none}
 #faq .labCompact .labLabels{margin:0 0 5px}
 #faq .labCompact .labLabels span:first-child{padding:0;color:#8290a2;background:none}
 #faq .labStory>strong{margin-top:12px}
@@ -3537,7 +3537,7 @@ body main #faq .labArchive.labCompact .labEntry{margin-bottom:28px}
 body main #faq .labStory :is(.guideSources,.guideNote,.guideLimits) b{color:#333d4b!important}
 .guideSources>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font:400 14px/1.6 P,sans-serif}
 #faq .guideSources a{background:white;flex:none;color:#424b57;border:1px solid #dfe3e8;border-radius:25px;padding:6px 10px;text-decoration:none;font:600 12px P,sans-serif}
-#faq .guideSources>.sourceHead+div{margin-top:12px}
+#faq .guideSources>.sourceHead+div{margin-top:6px}
 #faq .guideSources>div[hidden]{display:none}
 #faq .guideSources .sourceToggle{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;background:none;border:0;color:#424b57;font:500 14px P,sans-serif;padding:6px 4px;cursor:pointer}
 .sourceToggle:after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
@@ -3885,7 +3885,7 @@ div.ieumStudio .articleWriter .awActions [data-op=back]{margin-right:auto;backgr
 
 body main #faq .labStory .guideSources .sourceHead b{font-size:16px}
 body main #faq .labStory .guideSources>div:not(.sourceHead){font-size:14px}
-body main #faq .labStory .guideSources a{font-size:11px}
+body main #faq .labStory .guideSources a{font-size:11px;display:inline-flex;align-items:center;justify-content:center;line-height:16px;padding:3px 10px}
 #faq .labStory .labRail .labCards>a:not([class]){text-decoration:none}
 #faq .labStory .labCards .railTitle{font-weight:500;color:#111827}
 #faq .labStory .labCards>a:active .railTitle{text-decoration:underline;text-underline-offset:3px}
@@ -4000,7 +4000,7 @@ body main #faq .labStory>ul>li>:is(b,strong):first-child{color:#000!important}
 .ieumNotice *{box-sizing:border-box}
 .ieumNotice>summary{display:flex!important;align-items:center;justify-content:space-between;padding:13px 14px!important;margin:0!important;list-style:none;cursor:pointer;background:#fff!important}
 .ieumNotice>summary::-webkit-details-marker{display:none}.ieumNotice>summary::after,.ieumNotice>summary::before{display:none!important}
-.ieumNotice>summary b{display:block;font-size:15px;line-height:21px;font-weight:650;color:#191f28}
+.ieumNotice>summary b{display:block;font-size:14px;line-height:21px;font-weight:650;color:#191f28}
 .ieumNotice>summary small{display:block;font-size:13px;line-height:19px;color:#6b7482;margin-top:1px}
 .ieumNotice>summary svg{width:22px;height:22px;fill:none;stroke:#6b7482;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ieumNotice[open]>summary svg{transform:rotate(180deg)}
@@ -4059,9 +4059,9 @@ body main #faq .labStory>ul>li>:is(b,strong):first-child{color:#000!important}
 .ieumNotice .ntT i{width:auto;font-size:14px;line-height:20px}
 .ieumNotice .ntT strong{font-size:14px;line-height:20px;letter-spacing:-.5px;word-break:keep-all!important}
 .ieumNotice .ntT p{font-size:13px;line-height:19px;letter-spacing:-.5px;margin-left:-14px!important}
-.ieumNotice .ntP{height:178px;padding:12px 8px 0;border-radius:12px}
-.ieumNotice .ph{width:100%;max-width:200px;border-width:2.5px;border-radius:22px 22px 0 0}
-.ieumNotice .bar{height:36px;padding:3px 11px 0}.ieumNotice .eh b{font-size:12px}.ieumNotice .eh svg{width:15px}.ieumNotice .mn{width:12px}.ieumNotice .m3{height:10px}.ieumNotice .m3::after{top:2px}
+.ieumNotice .ntP{height:170px;padding:12px 8px 0;border-radius:12px}
+.ieumNotice .ph{width:97%;max-width:194px;border-width:2.5px;border-radius:22px 22px 0 0}
+.ieumNotice .bar{height:32px;padding:0 11px}.ieumNotice .eh b{font-size:12px}.ieumNotice .eh svg{width:15px}.ieumNotice .mn{width:12px}.ieumNotice .m3{height:10px}.ieumNotice .m3::after{top:2px}
 .ieumNotice .scr{padding:11px 8px}
 .ieumNotice .mrow{height:auto;min-height:34px;padding:6px 8px;margin-bottom:7px;border-radius:8px}
 .ieumNotice .mrow span{font-size:12px;line-height:16px;letter-spacing:-.6px;word-break:keep-all!important}
@@ -4075,7 +4075,7 @@ body main #faq .labStory>ul>li>:is(b,strong):first-child{color:#000!important}
 .ieumNotice .cur{width:18px;height:18px;right:6px;bottom:-13px}
 }
 @media(max-width:760px){
-.ieumNotice .ntP{height:200px}
+.ieumNotice .ntP{height:192px}
 .ieumNotice .ntT{gap:5px}.ieumNotice .ntT i{width:10px}.ieumNotice .ntT p{margin-left:-15px!important}
 .ieumNotice .btn{white-space:nowrap;letter-spacing:-.8px;font-size:11.5px}
 }
@@ -4093,7 +4093,7 @@ body #startPage .labRail .labCards>a .labPic{aspect-ratio:auto;height:0;padding-
 body main #faq .labStory .storyTopics>b{color:#666!important;font:650 18px/1.5 ArticleHeading,sans-serif!important}
 #faq .storyTopics{margin:48px 0;color:#778293;font:600 15px/1.5 P,sans-serif}
 #faq .topicChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-body main #faq :is(.labStory,.topicIndex) .topicChips a{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid #dfe4eb;border-radius:30px;font:400 15px/1.5 ArticleHeading,sans-serif!important;color:#4e5968!important;text-decoration:none!important;transition:background .15s}
+body main #faq :is(.labStory,.topicIndex) .topicChips a{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid #dfe4eb;border-radius:30px;font:400 15px/1.5 ArticleHeading,sans-serif!important;color:#4e5968!important;text-decoration:none!important;transition:background .15s}
 body main #faq :is(.labStory,.topicIndex) .topicChips a:is(:hover,:focus-visible,:active){color:#c7450d!important;background:#fff1e8;border-color:#ffcdb2}
 #faq .topicIndex{max-width:900px;margin:24px auto 72px;color:#191f28;word-break:keep-all;overflow-wrap:anywhere}
 #faq .topicBack{color:#586577;font:500 15px P,sans-serif;text-decoration:none}
@@ -4111,7 +4111,7 @@ body main #faq .topicIndex .topicRow b{color:#242f40!important;display:block;mar
 #faq .topicRow:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:820px){
  #faq .topicHead{margin:22px 0 36px}
- body main #faq :is(.labStory,.topicIndex) .topicChips a{font-size:14px!important;padding:8px 12px}
+ body main #faq :is(.labStory,.topicIndex) .topicChips a{font-size:13px!important;padding:5px 10px}
  #faq .topicRow{grid-template-columns:minmax(0,1fr) 29%;gap:14px;padding:22px 0}
  #faq .topicRow .labPic{border-radius:10px;aspect-ratio:1.2}
  body main #faq .topicIndex .topicRow b{font-size:17px;margin:5px 0}
@@ -4135,6 +4135,15 @@ dialog.bannerConfirm::backdrop{background:#10172780}
 dialog.bannerConfirm form{display:flex;gap:10px;margin-top:20px}
 dialog.bannerConfirm button{flex:1;border:0;background:#f2f4f6;color:#333d4b;font:600 15px P,sans-serif;padding:14px 0;border-radius:12px}
 dialog.bannerConfirm button:last-child{background:#ff601c;color:white}
+
+#faq .labStory .labRail .labCards{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:0}
+#faq .labStory .labRail .labCards>a:nth-child(n){display:block;flex:0 0 calc((100% - 24px)/2.3);scroll-snap-align:start}
+#faq .labSearch{margin-left:auto;margin-right:-10px;width:44px;height:44px;display:grid;place-items:center;background:none;border:none;color:#606975;cursor:pointer}
+#articleSearch:not([hidden]){display:flex;gap:10px;align-items:center;margin-bottom:20px}
+#articleSearch input[type=search]{min-width:0;flex:1;border:1px solid #dfe4eb;border-radius:12px;padding:11px;font:400 16px P,sans-serif}
+#articleSearch button{border:0;border-radius:12px;background:#191f28;color:white;padding:12px;cursor:pointer}
+#articleSearch a{font-size:14px;color:#424b57}
+#aid :is(.docGroup.routeMore,.ieumNotice)>summary{box-sizing:border-box;height:48px;font-size:14px!important}
 #faq #guideSearch .guideField{border-radius:12px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
@@ -4254,12 +4263,12 @@ body main #faq .imHub .imPosts b{display:block;font:600 16px/1.45 P,sans-serif!i
 /* 아티클 시리즈 (휴대폰): 가로 그림 뒤로 겹친 회색 카드 */
 body main #faq .imHub .imSeriesTitle{margin:38px 0 10px;padding:0;font:600 var(--menu-title-size)/1.35 P,sans-serif!important;letter-spacing:-.03em;color:#191f28!important}
 body main #faq .labArchive :is(.labHeading h1,.imSeriesTitle){font-size:calc(var(--menu-title-size) + 2px)!important}
-#faq .imHub .imSeries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:12px}
+#faq .imHub .imSeries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:4px}
 #faq .imHub .imSeries a{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 10px 16px;text-align:center}
 /* 구분선: 가로줄은 이어지고 세로줄은 가운데에서 끊깁니다 */
 #faq .imHub .imSeries a:nth-child(even)::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:#e5e8ec}
 #faq .imHub .imSeries a:nth-child(2n+3)::after{content:"";position:absolute;left:0;top:0;width:200%;height:1px;background:#e5e8ec}
-#faq .imHub .imSeries .labPic{display:grid;place-items:center;width:calc(92% - 31.28px);max-width:175px;height:auto;aspect-ratio:1.3;margin:0 0 30px;background-size:155% 301%;border:0;border-radius:0;transform:translateX(-6px);
+#faq .imHub .imSeries .labPic{display:grid;place-items:center;width:calc(86% - 31.28px);max-width:175px;height:auto;aspect-ratio:1.3;margin:0 0 30px;background-size:155% 301%;border:0;border-radius:0;transform:translateX(-6px);
  box-shadow:6px 6px 0 0 #d9dde3,12px 12px 0 0 #eceef1}
 #faq .imHub .imSeries .imSoon{background:#f3f5f8;font:500 13px P,sans-serif;color:#5f6b7a}
 body main #faq .imHub .imSeries b{display:block;font:600 16px/1.4 P,sans-serif!important;letter-spacing:-.03em;color:#191f28!important}
@@ -4296,7 +4305,7 @@ body main #faq .imHub .imSeries b{display:block;font:600 16px/1.4 P,sans-serif!i
  #faq .imHub .imSeries .imDesc{display:none}
  #faq .imHub .imSeries .imCount{display:block;margin:auto 0 0;padding:10px 18px 21px;color:rgba(255,255,255,.86)}
 }
-#faq .imHub .imNext{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;min-height:48px;margin:18px 0 0;padding:10px;border:0;border-radius:5px;background:#f5f5f5;color:#151515;font:600 15px/1.4 P,sans-serif;cursor:pointer}
+#faq .imHub .imNext{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;min-height:48px;margin:8px 0 0;padding:10px;border:0;border-radius:5px;background:#f5f5f5;color:#151515;font:600 15px/1.4 P,sans-serif;cursor:pointer}
 #faq .imHub .imNext span{color:#777;font-weight:400}
 #faq .imHub .imNext strong{color:#151515;font-weight:700}
 #faq .imHub .imNext:active{background:#ebedf0}
@@ -6567,7 +6576,8 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
  const compact=[
   [0,'유전 상담','검사 가능 여부와 진행 일정을 상담해요.'],
   [1,'지도 제작','가족 검체로 맞춤형 검사법을 만들어요.'],
-  [4,'채취·배양·검사','배아를 키워 유전자 변이를 확인해요.'],
+  [2,'채취·배양','난자를 채취해 수정하고 배아로 키워요.'],
+  [4,'배아 유전자 검사','유전질환 변이가 있는지 배아를 검사해요.'],
   [5,'이식·임신 확인','선별된 배아 이식 후 결과를 확인해요.']
  ]
  const steps=Array.from(guide.children)
@@ -6579,7 +6589,7 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
   return li
  })
  const mobile=matchMedia('(max-width:820px)')
- let short=false
+ let short=true
  const overview=$('#policy .overview'), count=overview.querySelector('.count'), rules=$('#policy .rules')
  const card=document.createElement('div')
  card.className='policyCard'
@@ -6599,9 +6609,9 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
  layoutPolicy()
  function draw(){
   guide.replaceChildren(...(mobile.matches&&short?mini:steps))
-  Array.from(toggle.children).forEach((b,i)=>b.setAttribute('aria-pressed',Boolean(i)===short))
+  Array.from(toggle.children).forEach((b,i)=>b.setAttribute('aria-pressed',(i===0)===short))
  }
- ;['전체','요약'].forEach((label,i)=>toggle.append(action(label,()=>{short=Boolean(i);draw();toggle.children[Number(short)].focus({preventScroll:true})})))
+ ;['요약','전체'].forEach((label,i)=>toggle.append(action(label,()=>{short=i===0;draw();toggle.children[i].focus({preventScroll:true})})))
  intro.after(toggle)
  mobile.addEventListener('change',draw)
  draw()
@@ -7506,11 +7516,12 @@ function rollHome(c,selected){
  }
  const tabs=document.createElement('div')
  tabs.className='heroSwitch'
- const count=c.third==='on'?3:2
+ const slides=[1,...(c.second==='off'?[]:[2]),...(c.third==='on'?[3]:[])],count=slides.length
  const title=homeHero.querySelector('h1'),desc=homeHero.querySelector('span')
  let current=0,timer
- function show(n){
-  current=n
+ function show(position){
+  current=position
+  const n=preview?position:slides[position-1]
   if(!preview)requestAnimationFrame(alignDots)
   homeHero.dataset.slide=n
   const key=n===1?'':n
@@ -7529,8 +7540,8 @@ function rollHome(c,selected){
    if([400,500,600,700,800].includes(weight))el.style.fontWeight=weight
    else el.style.removeProperty('font-weight')
   }
-  counter.textContent=n+'  |  '+count+'  ＋'
-  counter.setAttribute('aria-label','전체 '+count+'개 중 '+n+'번 배너, 다음 배너 보기')
+  counter.textContent=position+'  |  '+count+'  ＋'
+  counter.setAttribute('aria-label','전체 '+count+'개 중 '+position+'번 배너, 다음 배너 보기')
  }
  const counter=document.createElement('button')
  counter.type='button'
@@ -7548,8 +7559,9 @@ function rollHome(c,selected){
  const sizes=new ResizeObserver(alignDots)
  sizes.observe(homeHero);sizes.observe(desc)
  show(1);alignDots()
- wideBanner.addEventListener('change',()=>paintArt(current))
- for(let n=2;n<=count;n++){const a=arts[n-1],src=a.fit&&a.fit!=='plain'&&artURL(wideBanner.matches&&a.imagePc||a.image||a.imagePc);if(src)(pictures[n]=new Image()).src=src}
+ wideBanner.addEventListener('change',()=>paintArt(slides[current-1]))
+ if(count===1){tabs.style.display="none";return}
+ for(const n of slides.slice(1)){const a=arts[n-1],src=a.fit&&a.fit!=='plain'&&artURL(wideBanner.matches&&a.imagePc||a.image||a.imagePc);if(src)(pictures[n]=new Image()).src=src}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let drag=null,blocked=false,finish=null
  function move(n,dir){
@@ -8217,6 +8229,7 @@ const drafts=new WeakMap()
  const pane=find('.editPane'),fields=find('.textFields'),panels=[...form.querySelectorAll('details')]
  find('.slidePicker').after(panels[1])
  find('.slideKeys').after(find('.thirdRow'))
+ find('.thirdRow').insertAdjacentHTML('beforebegin','<label class="secondRow thirdRowStyle">2번 배너 노출<select name="second"><option value="">사용</option><option value="off">사용 안 함</option></select></label>')
  const names=[['배너','검색제목','푸터'],['PGT-M','진행병원','지원사업','자주 묻는 질문','아티클'],['메모장','함께기록'],[]]
  const special=()=>group===1||group===0&&chip===2
  // Keep saved text0–text2 keys stable while showing the new heading first.
@@ -8789,11 +8802,12 @@ const drafts=new WeakMap()
   const home=index===0&&!special()
   find('.copyTitle').textContent=home?selected+'번 배너 문구':'배너 문구'
   find('.artTitle').textContent=home?selected+'번 배너 이미지와 배경':'이미지와 배경'
+  find('.secondRow').hidden=!home||selected!==2
   find('.thirdRow').hidden=!home||selected!==3
   find('.artTiles').hidden=!home;find('.oneFile').hidden=home;if(home)thumb.hidden=true
   form.querySelectorAll('.shared').forEach(el=>el.hidden=!home)
   keys.forEach((b,j)=>{
-   const off=j===2&&f.third.value!=='on'
+   const off=(j===1&&f.second.value==='off')||(j===2&&f.third.value!=='on')
    b.classList.toggle('off',off);b.title=off?'홈에 보이지 않는 배너':''
   })
  }
@@ -10608,7 +10622,7 @@ const i=article==='2'?0:Number(article)-1
 if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))){
  const [title,tags,a,b,...copy]=archive?[chosen?.name||'전체 아티클']:stories[i]
  const params=new URLSearchParams(location.search)
- if(standalone&&(!archive||['page','tag','view','series'].some(k=>params.has(k)))){
+ if(standalone&&(!archive||['page','tag','view','series','q'].some(k=>params.has(k)))){
   headBar.classList.add('articleBack')
  }
  window.ieumArticleTitle=title+' | 이음'
@@ -10641,11 +10655,13 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
  }
  if(archive){
   const compact=new URLSearchParams(location.search).get('view')==='list'
-  const filtered=tag?newest.filter(({i,story})=>keywords(i).includes(tag)||story[1].split('|').includes(tag)):newest
-  const tagQuery=tag?'&tag='+encodeURIComponent(tag):''
+  const q=(new URLSearchParams(location.search).get('q')||'').trim().slice(0,100)
+  const normalize=v=>v.normalize('NFC').toLowerCase().replace(/\s+/g,'')
+  const filtered=tag?newest.filter(({i,story})=>keywords(i).includes(tag)||story[1].split('|').includes(tag)):q?newest.filter(({i,story})=>normalize([story[0],story[1],briefs[i],seriesOf(i),...keywords(i)].join(' ')).includes(normalize(q))):newest
+  const tagQuery=tag?'&tag='+encodeURIComponent(tag):q?'&q='+encodeURIComponent(q):''
 /* 이음 아티클 첫 화면 시작: 전체 글 + 시리즈. 전체보기를 누르면 아래의 원래 목록이 나옵니다 */
   const hubQuery=new URLSearchParams(location.search)
-  if(!['page','tag','view','series'].some(k=>hubQuery.has(k))){
+  if(!['page','tag','view','series','q'].some(k=>hubQuery.has(k))){
    const posts=newest.map(({story,i,date})=>`<a href="/articles/?article=${i+1}"><span class="labPic" style="${storyCover(i)}"></span><b>${story[0]}</b><time datetime="${date}">${date.replaceAll('-','. ')}</time></a>`).join('')
    const seriesArt={'처음 만나는 PGT':1,'자주 묻는 질문 시리즈':1,'시험관 한 걸음씩':2,'배아연구실의 일주일':3,'임신 후 이야기':4,'지원사업 챙기기':5}
    const seriesPic=g=>seriesArt[g.name]?'<span class="labPic"></span>':g.items.length?`<span class="labPic" style="${storyCover(g.items[0].i)}"></span>`:'<span class="labPic imSoon">준비 중</span>'
@@ -10704,11 +10720,24 @@ if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))
   }
   box.className='labArchive'+(compact?' labCompact':'')
   box.innerHTML=`<div class="labHeading"><h1>전체 아티클</h1>
+   <button class="labSearch" type="button" aria-label="아티클 검색" aria-controls="articleSearch" aria-expanded="${!!q}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
    <a class="labView" aria-label="${compact?'카드 보기':'리스트 보기'}" title="${compact?'카드 보기':'리스트 보기'}" href="/articles/?page=${current}${tagQuery}${compact?'':'&view=list'}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${compact?'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z':'M3 5h1M8 5h13M3 12h1M8 12h13M3 19h1M8 19h13'}"/></svg></a></div>
+   <form id="articleSearch" action="/articles/" role="search" ${q?'':'hidden'}>
+    <input type="hidden" name="page" value="1">${compact?'<input type="hidden" name="view" value="list">':''}
+    <input type="search" name="q" maxlength="100" aria-label="검색어" placeholder="키워드를 입력해 주세요" value="${escText(q)}">
+    <button type="submit">검색</button>${q?'<a href="/articles/?page=1'+(compact?'&view=list':'')+'">초기화</a>':''}
+   </form>
+   ${q?'<p role="status">'+(filtered.length?'검색 결과 '+filtered.length+'건':'검색 결과가 없어요. 다른 키워드로 검색해 보세요.')+'</p>':''}
    ${filtered.slice(offset,offset+limit).map(({story:[name,tags,a,b,excerpt],i,date})=>`<a class="labEntry" href="/articles/?article=${i+1}">
     <div class="labCover"><div class="labPic" style="${storyCover(i)}"></div></div>
-    <div class="labText"><div class="labLabels"><span>${labelFor(i)}</span>${i<4?'<span>'+(tags.startsWith('난자 채취|')?'수정 확인':tags.split('|')[0])+'</span>':''}</div>
-    <h2>${name}</h2><p class="labExcerpt">${briefs[i]}</p><time datetime="${date}">${date.replaceAll('-','. ')}</time></div></a>`).join('')}${pager}`
+    <div class="labText"><div class="labLabels"><span>${labelFor(i)}</span>${seriesOf(i)?'<span>'+escText(seriesOf(i))+'</span>':''}</div>
+    <h2>${name}</h2><p class="labExcerpt">${briefs[i]}</p><time datetime="${date}">${date.replaceAll('-','. ')}</time></div></a>`).join('')}${filtered.length?pager:''}`
+  const trigger=box.querySelector('.labSearch'),form=box.querySelector('#articleSearch')
+  trigger.onclick=()=>{
+   form.hidden=!form.hidden
+   trigger.setAttribute('aria-expanded',String(!form.hidden))
+   if(!form.hidden)form.elements.q.focus()
+  }
   return
  }
  box.innerHTML=`<div class="labStory" data-article="${i+1}"><strong>${seriesOf(i)?'<a class="seriesJump" href="'+seriesURL(seriesOf(i))+'">'+escText(seriesOf(i))+' ›</a>':labelFor(i)}</strong><h1${i===3?' class="pgtTitle"':''}>${title}</h1><div class="labMeta">${dates[i].replaceAll('-','.')}　${escText(savedArticles[i]?.author||'이음 에디터')}<button id="labShare">공유하기 ↗</button></div><div class="labPic" style="${storyCover(i,true)}"></div>${summaryList([a,b,...(savedArticles[i]?.extraSummaries||(!savedArticles[i]&&i===2?[extraDayFive]:[])).map(escText)])}${savedArticles[i]?cleanArticle(savedArticles[i].html):i===2?dayFiveBody:copy.map(block).join('')}<p class="articleAiNote">* 이 아티클은 이음 편집 매뉴얼을 학습한 AI가 ${guideLinks(savedArticles[i]?.refs??defaultRefs(i))?'학회와 공공기관, 병원 자료 등을 참고해 ':''}작성하고 담당 에디터가 검수했어요.</p><div class="storyTopics"><b>태그</b><div class="topicChips">${chips(keywords(i))}</div></div>${guideLinks(savedArticles[i]?.refs??defaultRefs(i))}${rail(true)}</div>`
@@ -10904,7 +10933,7 @@ body.ieumInner:not(#a#b#c) main :is(.pageSwitch,#memo #mTabs,#aid #aidKinds,#wri
  body.ieumInner:not(#a#b#c) #hRail .directory button{display:block!important;position:relative!important;width:100%!important;min-height:60px!important;height:auto!important;margin:0!important;padding:8px 30px 8px 52px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:left!important;line-height:1.4!important}
  body.ieumInner:not(#a#b#c) .ieumRows button:after,body.ieumInner:not(#a#b#c) .ieumRows button:before,body.ieumInner:not(#a#b#c) #hRail .directory button:after,body.ieumInner:not(#a#b#c) #hRail .directory button:before,body.ieumInner:not(#a#b#c) #hRail .directory button em{content:none!important;display:none!important}
  body.ieumInner:not(#a#b#c) .ieumRows .mono{position:absolute!important;left:0!important;top:11px!important;width:44px!important;height:44px!important;border-radius:15px!important;display:grid!important;place-items:center!important;background:linear-gradient(125deg,var(--sky))!important;color:#fff!important;font:700 13px/1 P,sans-serif!important}
- body.ieumInner:not(#a#b#c) #hRail .directory .mono{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;width:44px!important;height:44px!important;border-radius:14px!important;display:grid!important;place-items:center!important;background:linear-gradient(125deg,var(--sky))!important;color:rgba(255,255,255,.85)!important;font:900 13px/1 P,sans-serif!important}
+ body.ieumInner:not(#a#b#c) #hRail .directory .mono{position:absolute!important;left:0!important;top:50%!important;transform:translateY(-50%)!important;width:44px!important;height:44px!important;border-radius:14px!important;display:grid!important;place-items:center!important;background:linear-gradient(125deg,var(--sky))!important;color:rgba(255,255,255,.8)!important;font:800 13px/1 P,sans-serif!important}
  body.ieumInner:not(#a#b#c) .ieumRows b,body.ieumInner:not(#a#b#c) #hRail .directory button>b{display:block!important;font-size:15.5px!important;font-weight:600!important;line-height:1.4!important;color:#191f28!important;margin:0!important;white-space:nowrap!important}
  body.ieumInner:not(#a#b#c) .ieumRows .hospitalKind,body.ieumInner:not(#a#b#c) #hRail .directory .hospitalKind{position:absolute!important;right:0!important;top:24px!important;background:none!important;padding:0!important;margin:0!important;font:400 13px/1.4 P,sans-serif!important;color:#6b7684!important}
  body.ieumInner:not(#a#b#c) .ieumRows .specialty,body.ieumInner:not(#a#b#c) #hRail .directory .specialty{display:inline!important;font-size:13px!important;line-height:1.4!important;color:#6b7684!important;margin:0!important;padding:0!important;white-space:normal!important}
@@ -10991,7 +11020,7 @@ body.ieumInner:not(#a#b#c) main :is(.pageSwitch,#memo #mTabs,#aid #aidKinds,#wri
  body.ieumInner:not(#a#b#c) #write .recordHospital{background:#f0f2f5!important;border-radius:14px!important;padding:10px 10px 10px 14px!important;margin:0 0 22px!important;font-size:14px!important}
  body.ieumInner:not(#a#b#c) #write .recordHospital strong{font-size:14px!important;font-weight:600!important}
  body.ieumInner:not(#a#b#c) #write .recordHospital button{background:#fff!important;border-radius:8px!important;padding:7px 11px!important;font-size:13px!important;font-weight:500!important;color:#4e5968!important}
- body.ieumInner:not(#a#b#c) #write .recordBar{position:fixed!important;inset:auto 0 0!important;z-index:12!important;margin:0!important;padding:10px 20px calc(18px + env(safe-area-inset-bottom))!important;border-top:1px solid #edeff2!important;background:#fff!important}
+ body.ieumInner:not(#a#b#c) #write .recordBar{position:fixed!important;inset:auto 0 0!important;z-index:12!important;margin:0!important;padding:10px 20px calc(9px + env(safe-area-inset-bottom) / 2)!important;border-top:1px solid #edeff2!important;background:#fff!important}
  body.ieumInner:not(#a#b#c) #write .recordBar button{height:50px!important;border-radius:14px!important;font-size:15px!important;font-weight:600!important}
  body.ieumInner:not(#a#b#c) #write .recordBar button:not(:first-child):not(:disabled){background:#000!important}
  body.ieumInner:not(#a#b#c) #write .recordBar button:first-child{flex:0 0 104px!important}
@@ -11410,7 +11439,100 @@ dialog.recordFollow::backdrop{background:#11182766}
  paint(resolvePage(location.hash).page)
  if(current>=0)profile()
 })()
-</script><!-- 이음 전체 메뉴 시작 -->
+</script><style id="ieumHomeClinicStyle">
+/* 카드 사이 간격은 둘 다 12px, 모서리 둥글기는 진행병원 14px, 아티클 12px */
+body:not(#a#b#c#d) #startPage #startClinics,body:not(#a#b#c#d) #startPage .labCards{gap:12px!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h]{border-radius:14px!important}
+body:not(#a#b#c#d) #startPage .labCards .labPic{border-radius:12px!important}
+/* PC: 간격이 준 만큼 아티클 카드 3개가 한 줄을 꽉 채우게 */
+@media(min-width:821px){body:not(#a#b#c#d) #startPage .labCards>a{flex-basis:calc((100% - 24px)/3)!important}}
+/* 홈 여백: 구역 사이 38px, 진행병원과 아티클 제목 아래 16px (아티클 아래는 한 줄 제목 기준 38px) */
+body:not(#a#b#c#d) #startPage .shortcuts{margin-bottom:38px!important}
+body:not(#a#b#c#d) #startPage #startClinicTitle{margin-bottom:12px!important}
+body:not(#a#b#c#d) #startPage #startClinics{margin-bottom:0!important}
+body:not(#a#b#c#d) #startPage .labRail{margin-top:23px!important}
+body:not(#a#b#c#d) #startPage .labRail>div:first-child{margin-bottom:5px!important}
+body:not(#a#b#c#d) #startPage .promos{margin-top:16px!important;margin-bottom:28px!important}
+@media(min-width:821px){body:not(#a#b#c#d) #startPage .labRail{margin-top:25px!important}body:not(#a#b#c#d) #startPage .labRail>div:first-child{margin-bottom:7px!important}}
+body:not(#a#b#c#d) #startPage #homeFilters{padding-top:6px!important}
+body:not(#a#b#c#d) #startPage #startQuestions{padding-bottom:8px!important}
+/* 아티클 날짜: 제목 쪽으로 1px 위로 */
+body:not(#a#b#c#d) #startPage .labCards time{margin-top:8px!important}
+/* 홈 제목 3개: '전체 아티클' 제목과 같은 색 */
+body:not(#a#b#c#d) #startPage #startClinicTitle,body:not(#a#b#c#d) #startPage .labRail h2,body:not(#a#b#c#d) #startPage >h2{color:#111827!important}
+/* 아이콘 메뉴 순서: 아티클을 질문 뒤 맨 끝으로 */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(6){order:1!important}
+/* 휴대폰 아이콘 메뉴: 6개의 양 끝을 배너에 맞추고 글씨 높이를 똑같이 */
+@media(max-width:820px){
+body:not(#a#b#c#d) #startPage .shortcuts{grid-template-columns:repeat(6,min(13.2vw,64px))!important;justify-content:space-between!important}
+body:not(#a#b#c#d) #startPage .shortcuts a,body:not(#a#b#c#d) #startPage .shortcuts a:last-child{justify-items:center!important;line-height:18px!important;white-space:nowrap!important}
+}
+/* 휴대폰: 진행병원 카드가 한 화면에 딱 3개 보이게, 옆으로 밀면 나머지 */
+@media(max-width:820px){body:not(#a#b#c#d) #startPage #startClinics{margin-right:0!important;padding-right:0!important;scroll-snap-type:x mandatory!important}body:not(#a#b#c#d) #startPage #startClinics button[data-h]{flex:0 0 calc((100% - 24px)/3)!important}}
+/* 카드 순서: 서울대, 세브란스, 서울아산, 서울역차, 함춘, 대구차, 미라클 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="0"]{order:0!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="1"]{order:1!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="3"]{order:2!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="2"]{order:3!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="4"]{order:4!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="5"]{order:5!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="6"]{order:6!important}
+/* 카드: 테두리와 그림자 없이 병원마다 다른 옅은 색 바탕 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="0"]{background:#f2f4f6!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="1"]{background:#e7f3fc!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="2"]{background:#fff2eb!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="3"]{background:#e8f6f3!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="4"]{background:#f2f0fa!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="5"]{background:#fff2eb!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="6"]{background:#faf0f2!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h]{border:1px solid transparent!important;box-shadow:none!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h]::before,body:not(#a#b#c#d) #startPage #startClinics button[data-h]::after{display:none!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h]:focus-visible{outline:2px solid #191f28!important;outline-offset:-3px!important}
+/* 병원 아이콘: 기존 건물 그림은 숨기고 같은 자리에 새 아이콘을 보여 줍니다 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h]>svg{position:absolute!important;top:12%!important;left:9.6%!important;right:auto!important;bottom:auto!important;width:30%!important;max-width:36px!important;height:auto!important;aspect-ratio:1!important;margin:0!important;opacity:1!important;filter:none!important;transform:none!important;background:center/contain no-repeat!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h]>svg>*{display:none!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="0"]>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='14' width='28' height='14' rx='3' fill='%23b4d1fd'/%3E%3Crect x='8' y='3' width='16' height='25' rx='3' fill='%235f9af9'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M16 7.8v7M12.5 11.3h7'/%3E%3Cpath fill='%23fff' d='M13 28v-6.5h6v6.5'/%3E%3C/svg%3E")!important} /* 서울대학교병원 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="1"]>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='14' width='28' height='14' rx='3' fill='%23a6d8f7'/%3E%3Crect x='8' y='3' width='16' height='25' rx='3' fill='%2345a6e8'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M16 7.8v7M12.5 11.3h7'/%3E%3Cpath fill='%23fff' d='M13 28v-6.5h6v6.5'/%3E%3C/svg%3E")!important} /* 세브란스병원 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="2"]>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='14' width='28' height='14' rx='3' fill='%23ffd2b3'/%3E%3Crect x='8' y='3' width='16' height='25' rx='3' fill='%23ff9d63'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M16 7.8v7M12.5 11.3h7'/%3E%3Cpath fill='%23fff' d='M13 28v-6.5h6v6.5'/%3E%3C/svg%3E")!important} /* 서울역차병원 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="3"]>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='14' width='28' height='14' rx='3' fill='%23b3e2d9'/%3E%3Crect x='8' y='3' width='16' height='25' rx='3' fill='%234fb8a6'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M16 7.8v7M12.5 11.3h7'/%3E%3Cpath fill='%23fff' d='M13 28v-6.5h6v6.5'/%3E%3C/svg%3E")!important} /* 서울아산병원 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="4"]>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='14' width='28' height='14' rx='3' fill='%23d3cdf1'/%3E%3Crect x='8' y='3' width='16' height='25' rx='3' fill='%239a8fd8'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M16 7.8v7M12.5 11.3h7'/%3E%3Cpath fill='%23fff' d='M13 28v-6.5h6v6.5'/%3E%3C/svg%3E")!important} /* 함춘여성의원 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="5"]>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='14' width='28' height='14' rx='3' fill='%23ffd2b3'/%3E%3Crect x='8' y='3' width='16' height='25' rx='3' fill='%23ff9d63'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M16 7.8v7M12.5 11.3h7'/%3E%3Cpath fill='%23fff' d='M13 28v-6.5h6v6.5'/%3E%3C/svg%3E")!important} /* 대구차병원 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="6"]>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='14' width='28' height='14' rx='3' fill='%23f0c8d0'/%3E%3Crect x='8' y='3' width='16' height='25' rx='3' fill='%23d98a9a'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M16 7.8v7M12.5 11.3h7'/%3E%3Cpath fill='%23fff' d='M13 28v-6.5h6v6.5'/%3E%3C/svg%3E")!important} /* 미라클여성의원 */
+/* 병원 이름과 특징: 아래쪽에 모읍니다 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h] .brandTop,body:not(#a#b#c#d) #startPage #startClinics button[data-h] .clinicKey{position:absolute!important;top:auto!important;left:10.6%!important;right:auto!important;margin:0!important;text-shadow:none!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h] .brandTop{bottom:calc(min(31.5%,40px) - 1px)!important;width:80%!important}
+@media(min-width:821px){body:not(#a#b#c#d) #startPage #startClinics button[data-h] .brandTop{bottom:calc(min(31.5%,40px) - 1.2px)!important}}
+/* 병원 이름: 이전 글씨 그림은 숨기고 프리텐다드 세미볼드(600)로 보여 줍니다 */
+body:not(#a#b#c#d) #startPage #startClinics button[data-h] .brandTop>*{display:none!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h] .brandTop::before{display:block!important;font-family:ArticleHeading,P,sans-serif!important;font-size:14.6cqw!important;font-weight:600!important;line-height:.9!important;letter-spacing:-.03em!important;color:#191f28!important;white-space:nowrap!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="0"] .brandTop::before{content:"서울대학교병원"!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="1"] .brandTop::before{content:"세브란스병원"!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="2"] .brandTop::before{content:"서울역차병원"!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="3"] .brandTop::before{content:"서울아산병원"!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="4"] .brandTop::before{content:"함춘여성의원"!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="5"] .brandTop::before{content:"대구차병원"!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h="6"] .brandTop::before{content:"미라클여성의원"!important}
+body:not(#a#b#c#d) #startPage #startClinics button[data-h] .clinicKey{font-family:ArticleHeading,P,sans-serif!important;bottom:min(11%,14px)!important;font-size:clamp(8px,11cqw,14px)!important;color:#6b7684!important;font-weight:500!important}
+/* 홈 아이콘 메뉴 그림: PC에만 보이는 진행병원, 지원사업까지 8개를 순서대로 */
+body:not(#a#b#c#d) #startPage .shortcuts>a>i>svg{width:50%!important;height:50%!important;background:center/contain no-repeat!important;filter:none!important;box-shadow:none!important}
+body:not(#a#b#c#d) #startPage .shortcuts>a>i>svg>*{display:none!important}
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(1)>i>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none'%3E%3Cpath stroke='%23D2C7FD' stroke-width='2.6' d='M14 6.5H34M15 24H33M14 41.5H34'/%3E%3Cpath stroke='%23BAABFB' stroke-width='4.6' d='M35 3C35 14.5 13 12.5 13 24S35 33.5 35 45'/%3E%3Cpath stroke='%23917EF4' stroke-width='4.6' d='M13 3C13 14.5 35 12.5 35 24S13 33.5 13 45'/%3E%3C/g%3E%3C/svg%3E")!important} /* PGT-M */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(2)>i>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='21' width='40' height='22' rx='3' fill='%23A9C6F5'/%3E%3Cpath fill='%237FA8EC' d='M8.5 27h4v4h-4zM8.5 34h4v4h-4zM35.5 27h4v4h-4zM35.5 34h4v4h-4z'/%3E%3Cpath fill='%235B8BE3' d='M16 8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v35H16z'/%3E%3Cpath fill='%23fff' d='M22.2 10.5h3.6v4h4v3.6h-4v4h-3.6v-4h-4v-3.6h4z'/%3E%3Cpath fill='%23DCE8FC' d='M20.5 32a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v11h-7z'/%3E%3C/svg%3E")!important} /* 진행병원 */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(3)>i>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.8 1.6 44.4 44.4'%3E%3Crect x='8' y='8' width='32' height='36' rx='4' fill='%234FAE93'/%3E%3Crect x='12.5' y='13' width='23' height='26.5' rx='1.5' fill='%23D3EFE6'/%3E%3Cpath fill='%232F8A72' d='M16 8a2 2 0 0 1 2-2h2.2a4 4 0 0 1 7.6 0H30a2 2 0 0 1 2 2v5.5H16z'/%3E%3Cpath fill='%234FAE93' d='M24 33.2l-6.3-6.2a4.2 4.2 0 0 1 6.3-5.5 4.2 4.2 0 0 1 6.3 5.5z'/%3E%3C/svg%3E")!important} /* 함께기록 */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(4)>i>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-0.9 -1.9 34.8 34.8'%3E%3Crect x='5' y='4' width='23' height='26' rx='4' fill='%23FFD26B'/%3E%3Cpath stroke='%23E79E32' stroke-width='3' d='M10 1V8M16 1V8M22 1V8'/%3E%3Cpath stroke='%23fff' stroke-width='2' d='M10 14h13M10 19h13M10 24h8'/%3E%3C/svg%3E")!important} /* 메모 */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(5)>i>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23C9577C' d='M5 21L24 8l19 13v16H5z'/%3E%3Ccircle cx='24' cy='17' r='12.5' fill='%23F9D275'/%3E%3Cpath fill='none' stroke='%23B9791B' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' d='M18 12.5l3 8.5 3-8.5 3 8.5 3-8.5M17 16.2h14'/%3E%3Cpath fill='%23F2A3BA' d='M5 21l19 13 19-13v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z'/%3E%3Cpath fill='%23E67C9B' d='M6 42.2L24 29.5l18 12.7a3 3 0 0 1-2 .8H8a3 3 0 0 1-2-.8z'/%3E%3C/svg%3E")!important} /* 지원사업 */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(6)>i>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23F48852' d='M4 13h40v28H27l-3 2-3-2H4z'/%3E%3Cpath fill='%23FFDCC9' d='M7 8h12a5 5 0 0 1 5 5v26a5 5 0 0 0-5-3H7z'/%3E%3Cpath fill='%23FFA577' d='M41 8H29a5 5 0 0 0-5 5v26a5 5 0 0 1 5-3h12z'/%3E%3Crect x='10.5' y='13' width='9.5' height='8' rx='1' fill='%23FFA577'/%3E%3Cpath stroke='%23FFA577' stroke-width='2.6' stroke-linecap='round' d='M11.8 25.8h7M11.8 30.5h4.5'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M29.2 15h7.6M29.2 20.2h7.6M29.2 25.4h4.5'/%3E%3C/svg%3E")!important} /* 아티클 */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(7)>i>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='4' width='30' height='40' rx='4' fill='%2366A9FA'/%3E%3Crect x='13.5' y='9' width='21' height='9.5' rx='1.5' fill='%23E0F1FF'/%3E%3Cpath stroke='%233D83E0' stroke-width='2.6' stroke-linecap='round' d='M26.5 13.75h4'/%3E%3Cpath fill='%23fff' d='M13.5 23h5v5h-5zM21.5 23h5v5h-5zM13.5 32.5h5v5h-5zM21.5 32.5h5v5h-5z'/%3E%3Cpath fill='%233D83E0' d='M29.5 23h5v14.5h-5z'/%3E%3C/svg%3E")!important} /* 계산기 */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(8)>i>svg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23DCCBFB' d='M22 17h19a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3h-1v6l-7-6H22a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3z'/%3E%3Cpath fill='%23A67BEF' d='M7 4h25a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H18l-8 7v-7H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' d='M15.3 13.5a4.3 4.3 0 1 1 6.3 3.8c-1.5.8-2.1 1.5-2.1 2.9'/%3E%3Ccircle cx='19.5' cy='25.3' r='2.1' fill='%23fff'/%3E%3C/svg%3E")!important} /* 질문 */
+/* 아티클 아이콘: 4초마다 책장이 한 장 넘어갑니다 */
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(6)>i{position:relative!important}
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(6)>i::before,body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(6)>i::after{content:""!important;display:block!important;position:absolute!important;left:25%!important;top:25%!important;width:50%!important;height:50%!important;margin:0!important;pointer-events:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFEAE0' d='M7 8h12a5 5 0 0 1 5 5v26a5 5 0 0 0-5-3H7z'/%3E%3Crect x='10.5' y='13' width='9.5' height='8' rx='1' fill='%23FFA577'/%3E%3Cpath stroke='%23FFA577' stroke-width='2.6' stroke-linecap='round' d='M11.8 25.8h7M11.8 30.5h4.5'/%3E%3C/svg%3E") center/contain no-repeat!important;transform-origin:50% 50%!important;animation:ieumPageIn 4s .8s infinite both}
+body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(6)>i::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFBD98' d='M41 8H29a5 5 0 0 0-5 5v26a5 5 0 0 1 5-3h12z'/%3E%3Cpath stroke='%23fff' stroke-width='2.6' stroke-linecap='round' d='M29.2 15h7.6M29.2 20.2h7.6M29.2 25.4h4.5'/%3E%3C/svg%3E")!important;animation-name:ieumPageOut}
+@keyframes ieumPageOut{0%{transform:perspective(90px) rotateY(0);opacity:0}2%{transform:perspective(90px) rotateY(-4deg);opacity:1;animation-timing-function:ease-in}14%{transform:perspective(90px) rotateY(-90deg);opacity:1}14.1%,100%{transform:perspective(90px) rotateY(-90deg);opacity:0}}
+@keyframes ieumPageIn{0%,14%{transform:perspective(90px) rotateY(90deg);opacity:0}14.1%{transform:perspective(90px) rotateY(90deg);opacity:1;animation-timing-function:ease-out}27%{transform:perspective(90px) rotateY(3deg);opacity:1}30%,100%{transform:perspective(90px) rotateY(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(6)>i::before,body:not(#a#b#c#d) #startPage .shortcuts>a:nth-child(6)>i::after{display:none!important}}
+</style>
+<!-- 이음 전체 메뉴 시작 -->
 <style id="ieumMenuStyle">
 body:not(#a#b#c#d) dialog.menuDrawer.ieumMenu{width:100%!important;max-width:100%!important;padding:env(safe-area-inset-top) 0 calc(32px + env(safe-area-inset-bottom))!important;background:#fff!important;color:#191F28!important;letter-spacing:-.02em!important;outline:0!important}
 body:not(#a#b#c#d) dialog.menuDrawer.ieumMenu>.menuTop{display:flex!important;justify-content:flex-end!important;align-items:center!important;position:sticky!important;top:0!important;z-index:2!important;height:50px!important;min-height:0!important;margin:0!important;padding:0 13px!important;background:#fff!important;border:0!important}
