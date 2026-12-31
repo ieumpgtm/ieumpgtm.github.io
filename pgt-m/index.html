@@ -3869,7 +3869,7 @@ div.ieumStudio .awArchive b{font-size:20px;font-weight:700!important}
 div.ieumStudio .awArchive>div:first-child button{background:#f1f3f5;border-radius:24px;padding:9px 13px;font-size:13px}
 div.ieumStudio .awArchive>div:first-child button:last-child{margin-left:auto;background:#20252e;color:white}
 div.ieumStudio .awArchive input{background:#f1f3f5;border-radius:10px;padding:0 16px;height:46px;width:100%;font-size:15px}
-div.ieumStudio .awRows{margin-top:14px;border-top:1px solid #e3e7ec;line-height:3}
+div.ieumStudio .awRows{margin-top:18px;line-height:3}
 div.ieumStudio .awRows button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;height:auto;text-align:left;padding:12px 4px 12px 0;border-bottom:1px solid #e3e7ec;border-radius:0;line-height:1.55;font-size:15px;font-weight:550!important;overflow-wrap:anywhere}
 div.ieumStudio .awRows button:after{content:"";flex:none;width:7px;height:7px;border:solid #606978;border-width:2px 2px 0 0;transform:rotate(45deg)}
 body.adminPage div.ieumStudio .awArchive .awRows button{background:transparent!important}
@@ -3929,10 +3929,16 @@ body main #faq .seriesPage .seriesHero{margin-top:-12px}
 :is(#faq,#startPage) :is(.labCards a,.labEntry,.seriesJump,.seriesPost,.seriesOther,.labAllLink){-webkit-tap-highlight-color:transparent}
 :is(#faq,#startPage) .labCards>a:active .railTitle,#faq .labEntry:active h2{text-decoration:underline;text-underline-offset:3px}
 :is(body>header,nav,.menuDrawer,.logo,.pageSwitch,.recordSteps,#mTabs,#aidKinds,#aidTabs,.hospitalMenu,.clinicStrip,#startQuestions,#faqDock,#fqPreview,#faq .fqBox,.labCards,.labPic,.labEntry,.labStory img,#startPage h2,.shortcuts){-webkit-tap-highlight-color:transparent}
-div.ieumStudio .awRows details{margin:0 0 20px}
-div.ieumStudio .awRows summary{cursor:pointer;font:600 16px/1.5 P,sans-serif;padding:14px 0;border-bottom:1px solid #e3e7ec;overflow-wrap:anywhere}
-div.ieumStudio .awRows summary span{color:#687587;margin-left:8px;font:500 13px P,sans-serif;white-space:nowrap}
-div.ieumStudio .awRows details button{gap:9px}
+div.ieumStudio .awRows details{margin:0 0 16px;border:1px solid #dfe4eb;border-radius:14px;overflow:hidden;background:white}
+div.ieumStudio .awRows summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:14px 18px;background:#f3f5f8;color:#202a39;transition:background .15s}
+div.ieumStudio .awRows details[open] summary{border-bottom:1px solid #e3e7ec}
+div.ieumStudio .awRows summary:hover{background:#edf1f6}
+div.ieumStudio .awRows summary:focus-visible{outline:2px solid #df561d;outline-offset:-3px}
+div.ieumStudio .awRows .awSeriesHeading{font:650 16px/1.55 ArticleHeading,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+div.ieumStudio .awRows .awSeriesHeading span{display:inline-block;vertical-align:middle;margin-left:9px;color:#b6410c;background:#ffebde;border-radius:20px;padding:3px 10px;font:600 12px/1.5 ArticleHeading,sans-serif;white-space:nowrap}
+div.ieumStudio .awRows details button{gap:9px;padding:14px 18px}
+div.ieumStudio .awRows details button:last-child{border-bottom:0}
+body.adminPage div.ieumStudio .awArchive .awRows details button:hover{background:#fff9f5!important}
 div.ieumStudio .awRows button span:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
 div.ieumStudio .awRows .awDraftBadge{flex:none;background:#fff0e7;color:#b73600;border-radius:6px;font:600 12px/1.5 P,sans-serif;padding:3px 7px}
 dialog.awCaptionDialog{width:min(400px,92vw);margin:auto;padding:22px;background:white;border:none;border-radius:18px;color:#191f28;font:600 16px P,sans-serif}
@@ -7941,10 +7947,11 @@ const drafts=new WeakMap()
  }
  function renderList(){
   const term=search.value.trim().toLowerCase()
-  const groups=new Map()
+  const groups=new Map(),totals=new Map()
   const ranks=new Map(writer.publicOrder().map((item,i)=>[String(item.i+1),i]))
   for(const item of writer.archiveItems().sort((a,b)=>(ranks.get(a.key)??-1)-(ranks.get(b.key)??-1))){
    const name=item.series.trim()||'미분류'
+   totals.set(name,(totals.get(name)||0)+1)
    if(!(item.title+' '+name).toLowerCase().includes(term))continue
    if(!groups.has(name))groups.set(name,[])
    groups.get(name).push(item)
@@ -7953,10 +7960,11 @@ const drafts=new WeakMap()
   for(const [name,items] of groups){
    const group=document.createElement('details'),heading=document.createElement('summary')
    group.open=true
-   heading.textContent=name
-   const count=document.createElement('span')
-   count.textContent=items.length+'건'
-   heading.append(count);group.append(heading)
+   const title=document.createElement('div'),count=document.createElement('span')
+   title.className='awSeriesHeading'
+   count.textContent='총 '+totals.get(name)+'건'
+   title.append(name,count)
+   heading.append(title);group.append(heading)
    for(const item of items){
     const row=action('',()=>editArticle(item.key))
     const label=document.createElement('span')
