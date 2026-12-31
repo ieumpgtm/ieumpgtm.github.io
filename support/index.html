@@ -7579,27 +7579,69 @@ function rollHome(c,selected){
  }
  homeHero.addEventListener('dragstart',e=>e.preventDefault())
  homeHero.addEventListener('pointerdown',e=>{
-  if(!e.isPrimary||e.button!==0)return
+  if(!e.isPrimary||e.button!==0||drag)return
+  finish?.()
   blocked=false
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,width:stage.clientWidth}
  })
- homeHero.addEventListener('pointermove',e=>{
-  if(drag?.id!==e.pointerId)return
-  const dx=Math.abs(e.clientX-drag.x)
-  if(dx>8&&dx>Math.abs(e.clientY-drag.y)){
+ const offset=x=>'translate3d('+x+'px,0,0)'
+ function track(e){
+  const d=drag
+  if(!d||d.id!==e.pointerId)return
+  const dx=e.clientX-d.x,dy=e.clientY-d.y
+  if(!blocked){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<7)return
+   if(Math.abs(dx)<=Math.abs(dy)){drag=null;return}
    blocked=true
    homeHero.setPointerCapture(e.pointerId)
+   stage.classList.add('sliding')
   }
- })
- homeHero.addEventListener('pointercancel',()=>{drag=null})
- window.addEventListener('pointerup',e=>{
-  if(drag?.id!==e.pointerId)return
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  const dir=dx<0?1:-1
+  if(dir!==d.dir){
+   d.next?.remove()
+   d.dir=dir
+   const from=current
+   d.target=(from-1+dir+count)%count+1
+   show(d.target)
+   d.next=homeHero.cloneNode(true)
+   show(from)
+   d.next.inert=true
+   d.next.setAttribute('aria-hidden','true')
+   d.next.style.cssText+=';position:absolute;inset:0;width:100%;pointer-events:none'
+   stage.append(d.next)
+  }
+  d.shift=Math.max(-d.width,Math.min(dx,d.width))
+  homeHero.style.transform=offset(d.shift)
+  d.next.style.transform=offset(d.shift+dir*d.width)
+ }
+ homeHero.addEventListener('pointermove',track)
+ function release(e){
+  const d=drag
+  if(!d||d.id!==e.pointerId)return
   drag=null
-  if(Math.abs(dx)>Math.max(30,Math.abs(dy)*1.2)){
-   blocked=true;step(dx<0?1:-1);restart()
+  if(!d.next)return
+  const distance=Math.abs(d.shift)
+  const commit=e.type==='pointerup'&&(distance>d.width*.24||
+   (distance>24&&distance/Math.max(1,e.timeStamp-d.time)>.45))
+  const end=commit?-d.dir*d.width:0
+  const options={duration:reduced.matches?0:Math.min(300,145+Math.abs(end-d.shift)*.4),easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards'}
+  const slide=(node,x)=>node.animate([{transform:node.style.transform},{transform:offset(x)}],options)
+  const outgoing=slide(homeHero,end),incoming=slide(d.next,end+d.dir*d.width)
+  finish=()=>{
+   outgoing.onfinish=null
+   outgoing.cancel();incoming.cancel()
+   homeHero.style.removeProperty('transform')
+   d.next.remove()
+   if(commit)show(d.target)
+   stage.classList.remove('sliding')
+   finish=null
   }
- })
+  outgoing.onfinish=finish
+  restart()
+ }
+ window.addEventListener('pointerup',release)
+ window.addEventListener('pointercancel',release)
+ homeHero.addEventListener('lostpointercapture',release)
  homeHero.addEventListener('click',e=>{
   if(blocked&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
  },true)
