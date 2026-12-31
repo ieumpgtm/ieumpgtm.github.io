@@ -6569,10 +6569,10 @@ document.querySelectorAll('.docToggle button').forEach(button=>{
  toggle.id='guideMode'
  const compact=[
   [0,'유전 상담','검사 가능 여부와 진행 일정을 상담해요.'],
-  [1,'지도 제작','가족 검체로 맞춤형 검사법을 만들어요.'],
-  [2,'채취·배양','난자를 채취해 수정하고 배아로 키워요.'],
+  [1,'유전자 지도 제작','가족 검체로 맞춤형 검사법을 만들어요.'],
+  [2,'채취·배양','채취한 난자를 수정하고 배반포 단계까지 배양해요.'],
   [4,'배아 유전자 검사','유전질환 변이가 있는지 배아를 검사해요.'],
-  [5,'이식·임신 확인','선별된 배아 이식 후 결과를 확인해요.']
+  [5,'이식·임신 확인','선별된 배아 이식 후 임신 결과를 확인해요.']
  ]
  const steps=Array.from(guide.children)
  window.setGuideSteps=items=>{steps.splice(0,steps.length,...items);draw()}
