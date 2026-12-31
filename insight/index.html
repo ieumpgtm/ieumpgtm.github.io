@@ -3108,7 +3108,9 @@ body .menuDrawer .menuQuick button{font-size:13px;min-height:38px}
 body .menuDrawer>div:first-child button{height:38px;width:38px}
 body main .customArt{position:relative;isolation:isolate;overflow:hidden}
 body main .customArt>.art,body #startPage .customArt .notebook{visibility:hidden!important}
-body #startPage .startHero.customArt:before,body #startPage .startHero.customArt:after{display:none!important}
+body #startPage .startHero.customArt:before,body #startPage .startHero.customArt:not(:has(.studioImage)):after{display:none!important}
+body #startPage .startHero.customArt:has(.studioImage):after{display:block!important;z-index:1;pointer-events:none}
+body #startPage .startHero.customArt:has(.studioImage)>:is(h1,span,.studioCta){z-index:2}
 body main .customArt>img.studioImage{position:absolute!important;top:0;left:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:0;margin:0;padding:0}
 body main .customArt>article{position:relative;z-index:1}
 body main .customAction :is(.heroBtns,article>a:not(.studioCta),.heroMark){display:none!important}
@@ -3147,7 +3149,7 @@ div.ieumStudio h3{color:#2145a1;font-size:17px}
 body #startPage .startHero.flexCopy{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;padding:6%;box-sizing:border-box}
 body #startPage .startHero.flexCopy>:is(h1,span,a.studioCta){position:relative!important;inset:auto!important;margin:0;z-index:2;max-width:100%;white-space:pre-line}
 body #startPage .startHero.flexCopy .heroMark{display:none}
-body #startPage .startHero.flexCopy:has(.studioImage) :is(h1,span){text-shadow:0 1px 5px #0005}
+body #startPage .startHero :is(h1,span,.studioCta){text-shadow:none!important}
 body #startPage .startHero.flexCopy:has(.artRight) :is(h1,span){max-width:53%}
 body main .customArt>img.studioImage.artRight{transform-origin:center}
 div.ieumStudio section{flex:1 1 auto}
@@ -3311,7 +3313,7 @@ body dialog.sheet.faqEditor footer button.deleteFaq{color:#b33434;background:#f3
  body #startPage .startHero:not(.customArt){background:#d9dade}
  body #startPage .startHero:not(.customArt)[data-slide="2"]{background:#bedbf1}
  body #startPage .startHero .notebook,body #startPage .startHero:before,body #startPage .startHero img.studioImage{left:58%!important;width:42%!important;right:0;mask-image:none;background-position:center;background-size:contain}
- body #startPage .startHero[data-slide="3"]:before,body #startPage .startHero:after{background:none}
+ body #startPage .startHero[data-slide="3"]:before{background:none}
  body #startPage .startHero:not(.customArt) :is(h1,span){color:#191f28!important;text-shadow:none}
  body #startPage .heroSwitch{left:calc(min(4vw,52px) - 16px);right:auto;top:auto!important;bottom:10%;transform:none}
  body #startPage .heroSwitch button:before{background:#848a92}
@@ -4126,6 +4128,12 @@ body main #faq .labStory[data-article="10"] table.editorGrid{width:100%!importan
 body main #faq .labStory[data-article="10"] table.editorGrid :is(td,th){width:auto!important;vertical-align:top;background:white!important;border:0!important;border-bottom:1px solid #e2e5eb!important;padding:13px 4px!important;text-align:right;font-size:clamp(12px,3.4vw,15px)!important;font-variant-numeric:tabular-nums}
 body main #faq .labStory[data-article="10"] table.editorGrid th:first-child{width:39%!important;text-align:left}
 body main #faq .labStory[data-article="10"] table.editorGrid th span{color:#747b85;font-weight:400}
+
+dialog.bannerConfirm{width:min(340px,90vw);box-sizing:border-box;border:0;background:white;color:#191f28;padding:24px;border-radius:18px;font:600 17px/1.5 P,sans-serif;word-break:keep-all;margin:auto}
+dialog.bannerConfirm::backdrop{background:#10172780}
+dialog.bannerConfirm form{display:flex;gap:10px;margin-top:20px}
+dialog.bannerConfirm button{flex:1;border:0;background:#f2f4f6;color:#333d4b;font:600 15px P,sans-serif;padding:14px 0;border-radius:12px}
+dialog.bannerConfirm button:last-child{background:#ff601c;color:white}
 #faq #guideSearch .guideField{border-radius:12px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
@@ -8846,15 +8854,32 @@ const drafts=new WeakMap()
  const upload=c=>!isHome()&&c.fit&&c.fit!=='plain'?picture:''
  // 새로 올린 그림 중 실제로 쓰는 것만 고릅니다.
  const freshArt=c=>Object.fromEntries(Object.entries(isHome()?pics:{}).filter(([k])=>{const fit=c['fit'+(k.match(/\d$/)?.[0]||'')];return fit&&fit!=='plain'}))
+ function confirmBannerSave(label){
+  const dialog=document.createElement('dialog')
+  dialog.className='bannerConfirm'
+  dialog.setAttribute('aria-label','저장 확인')
+  dialog.innerHTML='<div></div><form method="dialog"><button value="cancel">취소</button><button value="publish">저장하고 공개</button></form>'
+  dialog.firstElementChild.textContent=label+' 변경 내용을 홈페이지에 바로 공개할까요?'
+  document.body.append(dialog)
+  return new Promise(resolve=>{
+   dialog.onclose=()=>{dialog.remove();resolve(dialog.returnValue==='publish')}
+   dialog.showModal()
+  })
+ }
  find('.publish').onclick=async()=>{
   try{
    const config=read()
    if(!dirty){status.textContent='변경한 내용이 없어요.';return}
-   if(!confirm((special()?names[group][chip]:labels[index])+' 변경 내용을 바로 공개할까요?'))return
+   if(busy)return
+   if(!await confirmBannerSave(special()?names[group][chip]:labels[index])){
+    status.textContent='저장을 취소했어요. 수정한 내용은 그대로 있어요.'
+    return
+   }
    lock(true,'저장 중…')
    const fresh=freshArt(config),keep=pics
    const pictures=Object.fromEntries(Object.entries(fresh).map(([k,v])=>[k,v.split(',')[1]]))
    const data=await query('pageSave',{path:path(),config,previous:rows[0]?.id||0,picture:upload(config).split(',')[1],...Object.keys(pictures).length?{pictures}:{}})
+   if(!data?.[0]?.id||data[0].id===rows[0]?.id)throw Error('새 저장 이력을 확인하지 못했어요. 변경 내용은 유지했어요.')
    pending=isHome()?selected:0
    loaded(data,'저장했어요. 홈페이지에 반영됐어요.')
    // 서버가 그림 번호를 돌려주지 않으면 저장된 것처럼 보이지 않게 알립니다.
