@@ -3574,7 +3574,6 @@ body main #faq .labStory .guideSources>div:not(.sourceHead){font-size:15px}
 @media(min-width:821px){
  body main #faq .labStory>ul{margin:34px 0 30px;padding-bottom:34px}
  body main #faq .labStory>ul>li{font-weight:700}
- body main #faq .labStory>ul>li+li{margin-top:1px}
 }
 .guideLimits li{counter-increment:step;padding:0}
 .guideLimits li+li{margin-top:24px}
@@ -3702,7 +3701,7 @@ body main #faq .labStory .guideLimits li>b:before{top:calc((var(--copy-line) - 1
 body main #faq .labStory .guideLimits li+li{margin-top:var(--copy-line)}
 body main #faq .labStory>ul>li{display:list-item;list-style:disc;padding-left:.25em;font:inherit;line-height:26px;color:#333}
 body main #faq .labStory>ul>li::marker{font-size:.8em}
-body main #faq .labStory>ul>li+li{margin-top:1px}
+
 body main #faq .labStory>.labPic+ul{padding:0 0 0 24px;margin:32px 0 40px;border:0;font:550 16px/26px P,sans-serif;letter-spacing:-.04em;color:#333}
 body main #faq .labStory>.labPic+ul>li{padding:0;font:inherit;font-variation-settings:"wght" 550;word-break:normal}
 body main #faq .labStory>.labPic+ul>li+li{margin-top:6px}
@@ -3985,7 +3984,9 @@ body main #faq .labStory>:has(+figure){margin-bottom:0!important}
 body main #faq .labStory figure.editorPhoto img[alt^="평소처럼 해도 되는 일"]{aspect-ratio:auto;object-fit:contain;object-position:50% 50%}
 body main #faq .labStory>p.articleDisclaimer{font-size:13px!important;color:#818995!important;line-height:1.65!important}
 body main #faq .labStory>ul.warningList>li{font-weight:600!important;line-height:1.75!important}
-body main #faq .labStory>ul.warningList>li+li{margin-top:5px!important}
+body main #faq .labStory>:is(ul,ol):not(.guideLimits,.pgtSteps,.labPic+ul)>li{line-height:1.8!important}
+body main #faq .labStory>:is(ul,ol):not(.guideLimits,.pgtSteps,.labPic+ul)>li+li{margin-top:7px!important}
+body main #faq .labStory>ul>li>:is(b,strong):first-child{color:#000!important}
 @media(min-width:821px){#memo #mList #notes:is(.expanded,:not(.expanded)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .recordFollow .followRow{border-radius:0!important}
 .recordFollow .followRow small{font-size:14px!important}
@@ -4240,7 +4241,7 @@ body main #faq .imHub .imPosts b{display:block;font:600 17px/1.45 P,sans-serif!i
 #faq .imHub .imPosts time{display:block;margin-top:10px;color:#778293;font:400 13px/1.5 P,sans-serif}
 /* 아티클 시리즈 (휴대폰): 가로 그림 뒤로 겹친 회색 카드 */
 body main #faq .imHub .imSeriesTitle{margin:35px 0 10px;padding:0;font:600 var(--menu-title-size)/1.35 P,sans-serif!important;letter-spacing:-.03em;color:#191f28!important}
-body main #faq .imHub:is(.labArchive) :is(.labHeading h1,.imSeriesTitle){font-size:calc(var(--menu-title-size) + 2px)!important}
+body main #faq .labArchive :is(.labHeading h1,.imSeriesTitle){font-size:calc(var(--menu-title-size) + 2px)!important}
 #faq .imHub .imSeries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:12px}
 #faq .imHub .imSeries a{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 10px 16px;text-align:center}
 /* 구분선: 가로줄은 이어지고 세로줄은 가운데에서 끊깁니다 */
@@ -9668,6 +9669,7 @@ const initialSeries=[
 const defaultSeries=n=>n===3?'처음 만나는 PGT':originals[n]?'배아연구실의 일주일':''
 function seriesName(value){
  const key=value.replace(/\s/g,'')
+ if(key==='임신·출산지원챙기기')return '지원사업 챙기기'
  if(['자주묻는질문시리즈','처음만나는PGT'].includes(key))return initialSeries[0][0]
  return ['처음만나는시험관','시험관한걸음씩'].includes(key)?initialSeries[1][0]:value
 }
@@ -9796,6 +9798,7 @@ const savedArticles={}
 function storyCover(n,detail=false){
  const article=savedArticles[n]
  const image=!detail&&photoOK(article?.thumbnail||'')?article.thumbnail:article?.cover
+ if(n===9&&!detail&&photoOK(image||''))return 'background:#f6eddc center/contain no-repeat url('+image+')'
  return photoOK(image||'')?'background:center/cover no-repeat url('+image+')':originalCover(n<4?n:0)
 }
 window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
@@ -10530,6 +10533,16 @@ const archive=article==='all'||(standalone&&!article)
 const i=article==='2'?0:Number(article)-1
 if((archive||stories[i])&&(standalone||location.pathname.startsWith('/insight'))){
  const [title,tags,a,b,...copy]=archive?[chosen?.name||'전체 아티클']:stories[i]
+ const params=new URLSearchParams(location.search)
+ if(standalone&&(!archive||['page','tag','view','series'].some(k=>params.has(k)))){
+  const logo=document.querySelector('header .logo')
+  logo.setAttribute('aria-label','뒤로가기')
+  logo.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" style="width:26px!important;height:26px!important" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>'
+  logo.onclick=()=>{
+   if(history.length>1&&document.referrer.startsWith(location.origin+'/'))history.back()
+   else location.assign('/articles/')
+  }
+ }
  window.ieumArticleTitle=title+' | 이음'
  const list=box
  box=document.createElement('div')
