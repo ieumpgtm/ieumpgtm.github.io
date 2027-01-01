@@ -11212,16 +11212,21 @@ body.ieumInner:not(#a#b#c) main :is(.pageSwitch,#memo #mTabs,#aid #aidKinds,#wri
  body.ieumInner:not(#a#b#c) .ieumStrong li:last-child{margin-bottom:0!important}
  body.ieumInner:not(#a#b#c) .ieumSeg{margin:22px 0 0!important}
  body.ieumInner:not(#a#b#c) .ieumSrc{font-size:13px!important;line-height:1.5!important;color:#6b7684!important;margin:15px 0 10px!important}
- body.ieumInner:not(#a#b#c) .ieumBig{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:1fr!important;margin:0 0 18px!important}
- body.ieumInner:not(#a#b#c) .ieumBig div{font-size:13px!important;line-height:1.5!important;color:#6b7684!important;min-width:0!important}
- body.ieumInner:not(#a#b#c) .ieumBig div+div{border-left:1px solid #e5e8eb!important;padding-left:14px!important}
- body.ieumInner:not(#a#b#c) .ieumBig strong{display:block!important;font-size:19px!important;line-height:1.4!important;font-weight:700!important;color:#191f28!important;white-space:nowrap!important;letter-spacing:-.04em!important}
+ body.ieumInner:not(#a#b#c) #profile .ieumPart{padding-bottom:21px!important}
+ body.ieumInner:not(#a#b#c) #profile .ieumSrc:has(+.ieumBig){margin:16px 0!important}
+ body.ieumInner:not(#a#b#c) #profile .ieumBig+.ieumKv div:first-child{border-top:0!important}
+ body.ieumInner:not(#a#b#c) #profile .ieumBig{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;padding:22px 0!important;border-block:1px solid #edeff2!important;margin:0!important}
+ body.ieumInner:not(#a#b#c) #profile .ieumBig div{min-width:0;text-align:left!important;font-size:13px!important;line-height:1.5!important;color:#6b7684!important;overflow-wrap:anywhere}
+ body.ieumInner:not(#a#b#c) #profile .ieumBig div+div{border-left:1px solid #e5e8eb!important;padding-left:clamp(8px,3vw,16px)!important}
+ body.ieumInner:not(#a#b#c) #profile .ieumBig div:not(:last-child){padding-right:clamp(8px,3vw,16px)!important}
+ body.ieumInner:not(#a#b#c) #profile .ieumBig small{text-align:right!important}
+ body.ieumInner:not(#a#b#c) #profile .ieumBig strong{text-align:right!important;display:block!important;margin-top:4px!important;font-size:19px!important;line-height:1.4!important;font-weight:700!important;color:#191f28!important;letter-spacing:-.04em!important}
  body.ieumInner:not(#a#b#c) .ieumBig small,body.ieumInner:not(#a#b#c) .ieumKv small{display:block!important;font-size:12px!important;line-height:1.4!important;font-weight:400!important;color:#6b7684!important}
  body.ieumInner:not(#a#b#c) .ieumKv{margin:0!important;border-bottom:1px solid #edeff2!important}
- body.ieumInner:not(#a#b#c) .ieumKv div{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:16px!important;padding:12px 0!important;border-top:1px solid #edeff2!important;font-size:14px!important;line-height:1.5!important;color:#6b7684!important}
+ body.ieumInner:not(#a#b#c) .ieumKv div{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:16px!important;padding:17px 0!important;border-top:1px solid #edeff2!important;font-size:14px!important;line-height:1.5!important;color:#6b7684!important}
  body.ieumInner:not(#a#b#c) .ieumKv dt{margin:0!important}
- body.ieumInner:not(#a#b#c) .ieumKv dd{margin:0!important;font-weight:600!important;color:#191f28!important;text-align:right!important}
- body.ieumInner:not(#a#b#c) .ieumNote{font-size:12.5px!important;line-height:1.5!important;color:#6b7684!important;margin:14px 0 0!important}
+ body.ieumInner:not(#a#b#c) .ieumKv dd{margin:0!important;font:700 19px/1.4 P,sans-serif!important;letter-spacing:-.04em!important;color:#191f28!important;text-align:right!important}
+ body.ieumInner:not(#a#b#c) .ieumNote{font-size:12.5px!important;line-height:1.5!important;color:#6b7684!important;margin:21px 0 0!important}
  body.ieumInner:not(#a#b#c) .ieumNone{background:#f0f2f5!important;border-radius:14px!important;text-align:center!important;padding:26px 16px 24px!important;margin:12px 0 0!important;font-size:15px!important;font-weight:600!important;color:#191f28!important;line-height:1.5!important}
  body.ieumInner:not(#a#b#c) .ieumNone p{font-size:13.5px!important;font-weight:400!important;color:#4e5968!important;margin:2px 0 0!important}
  body.ieumInner:not(#a#b#c) .ieumNone button{height:36px!important;margin:14px 0 0!important;padding:0 16px!important;border:0!important;border-radius:99px!important;background:#fff!important;box-shadow:none!important;font:600 13.5px/36px P,sans-serif!important;color:#191f28!important}
@@ -11241,7 +11246,7 @@ body.ieumInner:not(#a#b#c) main :is(.pageSwitch,#memo #mTabs,#aid #aidKinds,#wri
  body.ieumInner:not(#a#b#c) .ieumPost dd{margin:0!important;font-size:15px!important;line-height:1.45!important;font-weight:600!important;color:#191f28!important}
  body.ieumInner:not(#a#b#c) .ieumPost>p{font-size:14px!important;line-height:1.55!important;color:#333d4b!important;border-top:1px solid #edeff2!important;margin:13px 0 0!important;padding:12px 0 0!important;white-space:pre-line!important;overflow-wrap:anywhere!important}
  body.ieumInner:not(#a#b#c) .ieumMore{display:block!important;width:100%!important;height:44px!important;margin:10px 0 0!important;border:1px solid #dfe3e8!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;font:500 14px/42px P,sans-serif!important;color:#4e5968!important}
- body.ieumInner:not(#a#b#c) .ieumOther{margin-top:40px!important;padding-bottom:16px!important}
+ body.ieumInner:not(#a#b#c) .ieumOther{margin-top:32px!important;padding-bottom:16px!important}
  body.ieumInner:not(#a#b#c) .ieumOther .ieumRows{margin-top:6px!important}
 /* ===== 7. 함께기록: 입력 디자인은 그대로 ===== */
  body.ieumInner:not(#a#b#c) #results{display:none!important}
