@@ -4149,6 +4149,11 @@ dialog.bannerConfirm button:last-child{background:#ff601c;color:white}
 /* The viewport alone clips the outer corners during every slide. */
 body main #startPage .heroStage>.startHero{border-radius:0!important}
 #startPage .heroStage{isolation:isolate;clip-path:inset(0 round 20px)}
+body.adminPage div.ieumStudio>.studioHead{padding:10px 20px 2px}
+div.ieumStudio .awPaper .awKeywordField{display:block;margin:8px 0 16px}
+div.ieumStudio .awKeywordField small{display:block;margin:4px 0 8px;line-height:1.5;word-break:keep-all}
+div.ieumStudio .isPreview .awKeywordField{display:none!important}
+body.adminPage div.ieumStudio>.subChips.scrollCollapsed{display:none!important}
 #faq #guideSearch .guideField{border-radius:12px;overflow:hidden;padding-inline:5px 14px}
 #startPage .hcgPromo{background:linear-gradient(110deg,#fff1db,#ffe4bd);text-decoration:none}
 #startPage .hcgPromo svg{position:absolute;right:6%;height:90%;width:auto}
@@ -8451,6 +8456,15 @@ const drafts=new WeakMap()
  releases.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>window.siteView(null,null,i===0))
  d.append(releases)
  const top=find('.primaryTabs'),sub=find('.subChips')
+ // Collapse the secondary navigation only for vertical content scrolling.
+ const revealSub=()=>sub.classList.remove('scrollCollapsed')
+ top.addEventListener('click',revealSub,true)
+ d.addEventListener('scroll',e=>{
+  const el=e.target
+  if(!el.matches?.('section,.postPanel main,.awPaper,.screenBody,.releaseList')||!el.clientHeight||sub.hidden)return
+  if(el.scrollTop<=2)revealSub()
+  else if(el.scrollTop>60&&!sub.matches(":has(:focus-visible)"))sub.classList.add('scrollCollapsed')
+ },true)
  posts.hidden=true
  const prompts=document.createElement('section')
  prompts.hidden=true
@@ -8899,6 +8913,7 @@ const drafts=new WeakMap()
   group=g;chip=k;dirty=false
   const tab=menus.findIndex(m=>m.some(([,a,b])=>a===g&&b===k))
   Array.from(top.children).forEach((b,j)=>b.setAttribute('aria-pressed',tab===j))
+  revealSub()
   sub.replaceChildren(...menus[tab].map(([n,a,c])=>{
    const b=action(n,()=>selectArea(a,c));b.setAttribute('aria-pressed',a===g&&c===k);return b
   }))
@@ -9991,13 +10006,16 @@ function articleGaps(values){
 function applyArticleGaps(node,values){
  for(const [key,value] of Object.entries(articleGaps(values)))node.style.setProperty('--gap-'+key,value+'px')
 }
+function articleKeywords(value){
+ return [...new Set(String(value||'').slice(0,200).split(/[,，\n]/).map(t=>t.trim().replace(/^#+/,'').trim()).filter(Boolean))]
+}
 function articleInfo(c,n){
  let meta={}
  const html=(c.html||c.articleMeta||'').replace(/<!--ieum-meta:([A-Za-z0-9+/=]+)-->$/,(_,v)=>{
   try{meta=JSON.parse(decodeURIComponent(atob(v)))||{}}catch{}
   return ''
  })
- return {html,gaps:articleGaps(meta.gaps),series:typeof meta.series==='string'?seriesName(meta.series):defaultSeries(n),author:typeof meta.author==='string'?meta.author:'이음 에디터',refs:Array.isArray(meta.refs)?meta.refs.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&typeof r[1]==='string'):defaultRefs(n)}
+ return {html,keywords:articleKeywords(meta.keywords),gaps:articleGaps(meta.gaps),series:typeof meta.series==='string'?seriesName(meta.series):defaultSeries(n),author:typeof meta.author==='string'?meta.author:'이음 에디터',refs:Array.isArray(meta.refs)?meta.refs.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&typeof r[1]==='string'):defaultRefs(n)}
 }
 function guideLinks(rows){
  const links=rows.filter(([name,url])=>name&&validLink(url)).map(row=>row.map(escText))
@@ -10135,6 +10153,8 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  const [title,category]=panel.querySelectorAll('input:not([type=file])')
  const paper=get('.awPaper')
  paper.insertBefore(title,get('iframe'))
+ title.insertAdjacentHTML('afterend','<label class="awLabel awKeywordField">키워드 <small>쉼표로 구분해 주세요. 비워 두면 기존 태그를 사용해요.</small><input class="awKeywords" maxlength="200" placeholder="예) 난자 채취, 배아 이식, 피검사"></label>')
+ const keywordInput=get('.awKeywords')
  for(const section of paper.querySelectorAll(':scope>details'))section.open=false
  const rows=new Map()
  let id='',version=0,coverData='',preview=false,dirty=false,timer,ready=false,body,doc,range,loading=false
@@ -10250,7 +10270,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
  let storedGaps
  const readGaps=()=>storedGaps
  function setGaps(values){storedGaps=articleGaps(values);applyArticleGaps(body,storedGaps)}
- const metaTag=()=>'<!--ieum-meta:'+btoa(encodeURIComponent(JSON.stringify({gaps:readGaps(),series:seriesName(series.value.trim()),author:by.value.trim()||'이음 에디터',refs:refsValue()})))+'-->'
+ const metaTag=()=>'<!--ieum-meta:'+btoa(encodeURIComponent(JSON.stringify({keywords:articleKeywords(keywordInput.value),gaps:readGaps(),series:seriesName(series.value.trim()),author:by.value.trim()||'이음 에디터',refs:refsValue()})))+'-->'
  const data=()=>({date:when.value.slice(0,10)||day.value,...(when.value?{publishAt:new Date(when.value+':00+09:00').toISOString()}:{}),title:title.value.trim(),category:category.value.trim(),...summaryFields(),cover:coverData,html:cleanArticle(code.hidden?body.innerHTML:code.value,true)+metaTag()})
  function draft(){
   clearTimeout(timer)
@@ -10324,6 +10344,7 @@ window.makeArticleEditor=(query,compress,mark,lockEditor)=>{
   lines.forEach(appendSummary);renumber()
   const info=articleInfo(c,n)
   setGaps(info.gaps)
+  keywordInput.value=info.keywords.join(',')
   series.value=info.series;syncSeries();by.value=info.author;day.max=today();day.value=c.date||dates[n]||today()
   when.value=Date.parse(c.publishAt)>Date.now()?new Date(Date.parse(c.publishAt)+32400000).toISOString().slice(0,16):''
   if(day.value>day.max)day.max=day.value
@@ -10821,6 +10842,7 @@ const articleTopics={
  9:['배아 이식','피검사','임신','시험관 시술']
 }
 const keywords=n=>{
+ if(savedArticles[n]?.keywords?.length)return savedArticles[n].keywords
  const known=articleTopics[n+1]
  if(known)return known
  const data=savedArticles[n]
